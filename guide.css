@@ -2,7 +2,9 @@
 .intro{padding:clamp(54px,10vw,120px) 0 28px;max-width:48rem}
 .intro h1{font-size:clamp(42px,8vw,84px);line-height:1.12;margin:16px 0}
 .intro p,.intro-copy{max-width:43em;color:var(--muted)}
-.event-link{display:block;padding:24px;border-left:3px solid var(--accent);background:var(--panel);color:var(--ink);text-decoration:none}
-.event-link:hover{background:#18283f}
-.event-link small,.event-link strong{display:block}
-.event-link strong{font-size:clamp(20px,4vw,30px)}
+.event{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.event summary{cursor:pointer;padding:18px 22px;font-weight:650;color:var(--ink)}
+.event summary::marker{color:var(--accent)}
+.event summary:focus-visible{outline:2px solid var(--accent)}
+.event>div{padding:0 22px 22px}
+.event h3,.event table{margin-top:18px}
