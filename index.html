@@ -2,49 +2,423 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>观星入门 · 流星雨观测手册</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a141d">
+  <title>一起去看流星雨 · 观星手册</title>
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="seasons.css">
+  <link rel="stylesheet" href="meteors.css">
+  <link rel="stylesheet" href="photo.css">
+  <script src="seasons.js" defer></script>
+  <script src="meteors.js" defer></script>
+  <script src="photo.js" defer></script>
 </head>
-<body>
-<nav><div class="nav-inner"><span class="brand">✦ 观星手册</span><div class="navlinks"><a href="#basics">观星入门</a><a href="#observations">观测场次</a></div></div></nav>
-<main class="wrap">
-  <header class="intro"><div class="eyebrow">流星雨观测手册</div><h1>一起去看流星雨</h1><p>每年差不多的日子，地球都会穿过同一群尘埃。今晚看到的那一道光，可能来自一颗沿轨道飞行了许多年的小颗粒。出发前，我们先学会读一场流星雨。</p></header>
-  <section id="basics"><div class="section-head"><h2>看懂一场流星雨</h2></div>
-    <div class="grid3">
-      <article class="panel"><h3>它从哪里来？</h3><p>彗星或小行星留下的颗粒沿轨道散布。地球穿过它们时，颗粒高速进入大气，划出短暂的光迹。双子座、英仙座等名字指的是光迹看似发散的星座方向。</p></article>
-      <article class="panel"><h3>哪一晚值得等？</h3><p>活动期是一段日期，极大是其中流量最高的时段。预报里的 ZHR 是理想暗空、辐射点在天顶时的标准每小时流量。同一场雨，晴朗暗夜里看到的数量通常比城市灯光下多。</p></article>
-      <article class="panel"><h3>往哪里看？</h3><p>先用亮星辨认辐射点，再把目光移向旁边开阔的暗天空，那里更容易看到较长的轨迹。用肉眼放宽视野，给眼睛约 20—30 分钟适应黑暗。</p></article>
+<body id="top">
+<a class="skip-link" href="#basics">跳到正文</a>
+<header class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 25 25"><path d="M12.5 1Q13.8 11.2 24 12.5Q13.8 13.8 12.5 24Q11.2 13.8 1 12.5Q11.2 11.2 12.5 1Z" fill="currentColor"/></svg>观星手册</a>
+    <nav class="navlinks" aria-label="章节">
+      <a href="#seasons">四季星空</a><a href="#meteors">流星原理</a><a href="#basics">怎么观测</a><a href="#photo">摄影</a><a href="#observations">场次</a>
+    </nav>
+  </div>
+</header>
+<div class="mast">
+  <div class="mast-inner">
+    <div class="mast-copy">
+      <h1>一起去看<br>流星雨</h1>
+      <p>从夏季银河和冬夜亮星讲起，沿着流星的轨迹找到辐射点，再一起选一个晚上，带上眼睛和相机去等它。</p>
+      <div class="mast-actions"><a class="primary-link" href="#seasons">从四季星空讲起</a><a href="#observations">直达观测场次 ↓</a></div>
     </div>
-  </section>
-  <section><div class="section-head"><h2>把预报变成一晚的计划</h2></div>
-    <div class="grid2 stack-mobile"><article class="panel"><h3>把三个时间放在一起</h3><p>先把极大时刻换算到当地时间，再看天何时全黑、月亮何时落下。若极大发生在白天，可以比较前后两个夜晚，选辐射点较高、月光较弱的几小时。</p></article>
-    <article class="panel"><h3>留下一份能比较的记录</h3><p>带上躺椅或地垫，让自己能持续看同一片天空。分段记起止时间、休息时间和云量；把轨迹向后延长能回到辐射点的流星单独计数。下次分享时，就能说清楚“我们在怎样的天空下，看了多久、数到几颗”。</p></article></div>
-  </section>
-  <section id="observations"><div class="section-head"><h2>观测场次</h2><p>选一场，查看那一夜的流量、当地天空方位和拍摄计划。</p></div>
-    <details class="event"><summary>2026 年双子座流星雨观测指南</summary>
-      <div><h3>12 月 11 日晚至 12 日凌晨 · 沽源计划</h3>
-      <p>这次看极大前的活动。预计极大在北京时间 14 日 22 时，参考峰值 ZHR 150。11 日傍晚是娥眉月，邻近张家口市区的月落约为 18:30；到晚 8 点开始寻星时，月光影响已小。</p>
-      <p>按平定堡镇参考位置，晚 10 点朝东偏北看，高约四拳，可以找到北河二附近的辐射点。午夜后它继续升高，适合躺靠着观察旁边开阔的天空。冬夜久坐容易受冷，准备隔冷垫和备用电池。</p>
-      <p><a href="observations/2026-geminids.html#brief">看两周流量图、逐时方位表和拍摄指南 →</a></p></div>
+    <figure class="mast-map">
+      <svg viewBox="0 0 560 380" role="img" aria-label="星空插画，标示北河二和北河三，三道流星划过不同的天区。">
+        <defs>
+          <radialGradient id="mast-sky"><stop stop-color="#2a4f60" stop-opacity=".85"/><stop offset="1" stop-color="#2a4f60" stop-opacity="0"/></radialGradient>
+          <linearGradient id="mast-trail"><stop stop-color="#f9d9a2" stop-opacity=".04"/><stop offset="1" stop-color="#f9d9a2"/></linearGradient>
+          <clipPath id="mast-frame"><circle cx="293" cy="179" r="151"/></clipPath>
+        </defs>
+        <circle cx="293" cy="179" r="171" fill="url(#mast-sky)"/>
+        <g fill="none" stroke="#93bdcc" stroke-opacity=".25">
+          <circle cx="293" cy="179" r="150"/><circle cx="293" cy="179" r="115"/><circle cx="293" cy="179" r="62"/>
+          <path d="M142 179h302m-151-151v302" stroke-dasharray="3 5"/>
+        </g>
+        <g clip-path="url(#mast-frame)">
+          <path d="M140 293l39-15 16 7 48-20 43 17 18-8 20 13 32-15 29 9 29-10 32 15v50H140Z" fill="#0b1923"/>
+          <path d="M140 312l33-10 39 6 47-15 29 9 36-6 31 10 43-8 47 10v34H140Z" fill="#0a141d"/>
+          <g fill="#cfe6e8" opacity=".53"><circle cx="307.0" cy="92.1" r="0.55"/><circle cx="395.4" cy="108.0" r="1"/><circle cx="291.0" cy="102.9" r="1.3"/><circle cx="245.6" cy="80.8" r="1.3"/><circle cx="424.1" cy="216.1" r="0.55"/><circle cx="298.4" cy="75.7" r="0.8"/><circle cx="323.5" cy="194.9" r="1.3"/><circle cx="194.8" cy="134.5" r="1"/><circle cx="345.4" cy="80.7" r="0.55"/><circle cx="353.6" cy="257.3" r="1"/><circle cx="301.2" cy="187.2" r="0.8"/><circle cx="191.7" cy="262.5" r="0.8"/><circle cx="367.2" cy="232.2" r="0.55"/><circle cx="297.6" cy="183.6" r="0.55"/><circle cx="209.5" cy="168.8" r="1"/><circle cx="187.6" cy="206.9" r="0.55"/><circle cx="347.7" cy="268.0" r="0.8"/><circle cx="205.4" cy="189.8" r="0.8"/><circle cx="378.3" cy="183.7" r="1"/><circle cx="216.8" cy="71.6" r="0.8"/><circle cx="237.4" cy="124.0" r="0.8"/><circle cx="206.7" cy="137.7" r="0.8"/><circle cx="249.3" cy="126.4" r="1.3"/><circle cx="278.6" cy="182.6" r="1"/><circle cx="312.4" cy="142.8" r="1"/><circle cx="394.2" cy="239.5" r="0.8"/><circle cx="193.9" cy="83.2" r="1.3"/><circle cx="390.8" cy="156.8" r="1"/><circle cx="289.2" cy="196.4" r="1"/><circle cx="231.9" cy="146.3" r="0.55"/><circle cx="250.7" cy="247.8" r="1.3"/><circle cx="364.9" cy="272.4" r="1.3"/><circle cx="188.7" cy="85.1" r="1"/><circle cx="188.9" cy="197.0" r="1"/><circle cx="354.6" cy="251.9" r="1"/><circle cx="294.8" cy="268.3" r="1"/><circle cx="228.5" cy="279.8" r="1"/><circle cx="323.2" cy="115.5" r="0.8"/><circle cx="370.4" cy="179.1" r="0.8"/><circle cx="378.3" cy="136.5" r="1"/><circle cx="361.6" cy="121.6" r="0.55"/><circle cx="381.6" cy="82.9" r="1.3"/><circle cx="188.0" cy="138.0" r="1"/><circle cx="338.9" cy="281.9" r="1"/><circle cx="271.3" cy="193.6" r="0.55"/><circle cx="401.0" cy="274.2" r="1.3"/><circle cx="295.4" cy="76.7" r="0.8"/><circle cx="374.7" cy="107.6" r="0.8"/><circle cx="264.5" cy="171.1" r="0.55"/><circle cx="254.9" cy="185.6" r="0.55"/><circle cx="311.9" cy="53.4" r="1"/><circle cx="378.4" cy="198.9" r="1"/><circle cx="274.5" cy="162.9" r="0.55"/><circle cx="372.7" cy="79.7" r="1.3"/><circle cx="203.4" cy="74.7" r="0.55"/><circle cx="346.3" cy="42.8" r="1"/><circle cx="235.4" cy="141.4" r="1.3"/><circle cx="355.3" cy="91.5" r="1.3"/><circle cx="370.7" cy="98.6" r="1"/><circle cx="369.6" cy="259.3" r="0.55"/><circle cx="341.2" cy="268.2" r="1.3"/><circle cx="325.9" cy="114.7" r="0.55"/><circle cx="179.7" cy="151.0" r="0.55"/><circle cx="292.1" cy="197.2" r="1"/><circle cx="310.6" cy="174.5" r="1.3"/><circle cx="371.0" cy="85.6" r="1"/><circle cx="324.7" cy="88.4" r="1"/><circle cx="167.5" cy="169.3" r="1"/><circle cx="357.3" cy="157.6" r="1"/><circle cx="358.7" cy="242.7" r="0.8"/><circle cx="401.3" cy="87.3" r="0.55"/><circle cx="372.7" cy="155.4" r="1.3"/><circle cx="213.2" cy="282.3" r="0.55"/><circle cx="151.4" cy="161.2" r="1"/><circle cx="281.9" cy="177.8" r="0.55"/><circle cx="357.6" cy="198.3" r="0.55"/><circle cx="342.4" cy="217.3" r="1"/><circle cx="360.6" cy="254.1" r="0.55"/><circle cx="166.7" cy="226.6" r="1.3"/><circle cx="259.1" cy="92.5" r="0.8"/><circle cx="178.9" cy="248.9" r="1.3"/><circle cx="362.3" cy="176.3" r="0.55"/><circle cx="168.4" cy="200.2" r="1"/><circle cx="229.7" cy="142.1" r="0.8"/><circle cx="356.3" cy="192.6" r="0.55"/><circle cx="221.2" cy="153.5" r="1.3"/><circle cx="179.3" cy="256.2" r="0.8"/><circle cx="283.6" cy="203.7" r="0.55"/><circle cx="403.5" cy="226.3" r="1.3"/><circle cx="267.9" cy="177.3" r="0.55"/><circle cx="261.2" cy="153.9" r="1"/><circle cx="243.8" cy="46.3" r="0.8"/><circle cx="223.4" cy="122.5" r="0.8"/><circle cx="218.6" cy="56.0" r="0.55"/><circle cx="210.1" cy="126.1" r="1.3"/><circle cx="200.0" cy="81.6" r="1"/><circle cx="344.6" cy="237.3" r="1.3"/><circle cx="278.9" cy="45.8" r="0.55"/></g>
+          <g stroke="url(#mast-trail)" stroke-linecap="round" fill="none"><path d="M273 123L207 71" stroke-width="2"/><path d="M341 142l62-31" stroke-width="1.7"/><path d="M340 204l65 38" stroke-width="2.3"/></g>
+          <path d="M256 186l64-22 63 30m-122 20l68-31 67 50" stroke="#adccdb" stroke-opacity=".45" fill="none"/>
+          <g fill="#f4e5c9"><circle cx="320" cy="164" r="3.1"/><circle cx="329" cy="183" r="2.7"/><circle cx="383" cy="194" r="2"/><circle cx="396" cy="233" r="2.1"/><circle cx="256" cy="186" r="1.7"/><circle cx="261" cy="214" r="1.9"/></g>
+        </g>
+        <g fill="#d5e2e4" font-size="14"><text x="343" y="161">北河二</text><text x="342" y="185">北河三</text></g>
+        <path d="M292 14v14m0 302v14m-164-165h14m302 0h14" fill="none" stroke="#ceae7d"/>
+        <text x="293" y="364" text-anchor="middle" fill="#b7c8d0" font-size="13">双子座天区插画</text>
+      </svg>
+    </figure>
+  </div>
+  <div class="mast-foot"><span>通用讲解后，可展开每一场的时间、月光和方位。</span><a href="#geminids-2026" data-open="geminids-2026">本次 · 12 月 11 日晚 · 河北沽源 ↘</a></div>
+</div>
+<main class="wrap">
+<section id="seasons" aria-labelledby="season-heading">
+  <div class="section-head">
+    <h2 id="season-heading">为什么夏观银河，冬观繁星？</h2>
+    <p>同在沽源，同是午夜，夏天抬头能沿着银河找到人马座方向的明亮核心区；到了冬天，猎户座和一圈亮星成了路标。把日期向后推半年，看看地球的夜空转向了哪里。</p>
+  </div>
+  <figure class="season-lab" aria-labelledby="season-figure-title">
+    <h3 id="season-figure-title">在太空看公转，在地面认星空</h3>
+    <div class="season-views">
+      <div class="season-view">
+        <h4>从太阳系上方看</h4>
+        <svg viewBox="0 0 360 300" role="img" aria-label="地球绕太阳公转，浅色半球朝向太阳，夜半球背向太阳；箭头标出夜半球中央的背日方向。">
+          <defs>
+            <radialGradient id="season-sun"><stop stop-color="#fff6ce"/><stop offset=".7" stop-color="#ffce74"/><stop offset="1" stop-color="#f7aa50"/></radialGradient>
+            <radialGradient id="season-aura"><stop stop-color="#f4af56" stop-opacity=".3"/><stop offset="1" stop-color="#f4af56" stop-opacity="0"/></radialGradient>
+            <marker id="season-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#94d8ff" stroke-width="1.5"/></marker>
+          </defs>
+          <g class="season-orbit-grid" fill="none" stroke="currentColor">
+            <circle cx="180" cy="146" r="117" stroke-dasharray="1 6"/><circle cx="180" cy="146" r="44" stroke-dasharray="1 6"/>
+            <path d="M16 146H332M180 26V266" stroke-dasharray="2 5"/>
+          </g>
+          <g stroke="#cdaa75" stroke-width="1.5" fill="none"><path d="M36 144h-18l7-5m-7 5 7 5"/></g>
+          <g class="season-label" fill="#e5bc86"><text x="12" y="126">银心方向</text></g>
+          <circle cx="180" cy="146" r="82" fill="none" stroke="#5d7691" stroke-width="1.5"/>
+          <path d="M238 204a82 82 0 0 0 17-24l1 9m-1-9-8 5" fill="none" stroke="#a9bdcb"/>
+          <circle cx="180" cy="146" r="38" fill="url(#season-aura)"/><circle cx="180" cy="146" r="11" fill="url(#season-sun)"/>
+          <text x="180" y="180" text-anchor="middle" class="season-label">太阳</text>
+          <g id="season-earth" transform="translate(98 146) rotate(180)">
+            <circle r="11" fill="#315478" stroke="#a9cfe3" stroke-width="1"/>
+            <path d="M0 -10.8 A10.8 10.8 0 0 0 0 10.8 Z" fill="#c1ced1"/>
+            <circle cx="10" cy="0" r="2.3" fill="#fff"/>
+            <path d="M14 0h35" fill="none" stroke="#94d8ff" stroke-width="2" marker-end="url(#season-arrow)"/>
+          </g>
+          <g class="season-label" transform="translate(88 285)"><path d="M0 -4h22" stroke="#94d8ff" stroke-width="2" marker-end="url(#season-arrow)"/><text x="32" y="0">午夜背向太阳的方向</text></g>
+        </svg>
+      </div>
+      <div class="season-view">
+        <h4>在沽源仰望 <span>北京时间 00:00</span></h4>
+        <svg id="season-skymap" viewBox="0 0 360 300" role="img" aria-label="沽源全天星图，圆心为天顶，外圈为地平线，东在左。">
+          <defs>
+            <radialGradient id="season-dome"><stop stop-color="#152c43"/><stop offset="1" stop-color="#0b1828"/></radialGradient>
+            <radialGradient id="season-coreglow"><stop stop-color="#ffdcab" stop-opacity=".36"/><stop offset="1" stop-color="#c39389" stop-opacity="0"/></radialGradient>
+            <clipPath id="season-skyclip"><circle cx="180" cy="148" r="115"/></clipPath>
+          </defs>
+          <circle cx="180" cy="148" r="115" fill="url(#season-dome)" stroke="#658098"/>
+          <g clip-path="url(#season-skyclip)">
+            <g id="season-milkyway"></g><g id="season-grain"></g>
+            <g fill="none" stroke="#8ba4bb" stroke-opacity=".24" stroke-dasharray="2 5">
+              <circle cx="180" cy="148" r="77"/><circle cx="180" cy="148" r="38"/><path d="M180 33v230M65 148h230"/>
+            </g>
+            <g id="season-sky-lines" fill="none"></g><g id="season-stars"></g>
+          </g>
+          <g class="season-compass" text-anchor="middle"><text x="180" y="23">北</text><text x="180" y="283">南</text><text x="49" y="153">东</text><text x="311" y="153">西</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="season-inputs">
+      <div class="season-date"><label for="season-date">观测日期</label> <output for="season-date" id="season-date-label">6 月 21 日</output></div>
+      <input id="season-date" type="range" min="1" max="365" value="172" aria-label="2026 年观测日期">
+      <div class="season-actions" role="group" aria-label="选择代表日期或播放全年变化">
+        <button type="button" data-season-day="79">春分</button><button type="button" data-season-day="172" aria-pressed="true">夏至</button><button type="button" data-season-day="266">秋分</button><button type="button" data-season-day="356">冬至</button>
+        <button type="button" id="season-play" aria-pressed="false">播放全年</button>
+      </div>
+      <p id="season-explanation">夏夜朝向人马座一侧。银心在沽源的南方低空，南面地平线开阔时更容易看清。</p>
+    </div>
+    <figcaption>太阳系图只表示方向，地球到银心约 2.6 万光年。星图按平定堡镇约 41.67°N、115.68°E 绘制，中心为天顶，外圈为地平线。亮星按赤经、赤纬定位，银河带与暗星密度为示意。</figcaption>
+  </figure>
+  <details class="season-notes"><summary>四季各看什么？怎样认出冬季大六边形？</summary>
+    <p>以中国北方中纬度为例，春夜可以找狮子座和室女座星系群；夏夜沿夏季大三角向南寻找银河；秋夜可用飞马座四边形定位仙女座星系；冬夜有猎户座、昴星团和冬季大六边形。暗弱星系和星云还需要暗空，有些目标要借助双筒镜或望远镜。</p>
+    <p>点“冬至”，图中金线连接六颗亮星：五车二、北河三、南河三、天狼星、参宿七和毕宿五。猎户座的参宿四在六边形里面。冬天也能看到较淡的银河；冬夜长，亮星醒目，实际透明度仍取决于云雾、湿度和光污染。</p>
+  </details>
+</section>
+<section id="meteors" class="meteor-lesson" aria-labelledby="mt-title">
+  <div class="section-head">
+    <h2 id="mt-title">一场流星雨，怎样从太空来到眼前？</h2>
+    <p>地球绕太阳一圈，也会回到一些熟悉的交会处。当它穿过母体天体留下的颗粒群，一段时间内便有更多流星体进入大气层。我们在地面看到的，是最后那一瞬的光。</p>
+  </div>
+  <div class="mt-lab">
+    <div class="mt-pair">
+      <figure class="mt-view">
+        <h3>太阳系里的交会</h3>
+        <svg viewBox="0 0 400 252" role="img" aria-label="示意太阳、地球公转轨道以及地球穿过流星体带的交会点">
+          <defs>
+            <radialGradient id="mt-space"><stop stop-color="#203b4d"/><stop offset="1" stop-color="#0a1725"/></radialGradient>
+            <radialGradient id="mt-sun-halo"><stop stop-color="#ffdca1" stop-opacity=".9"/><stop offset=".28" stop-color="#e3a252" stop-opacity=".35"/><stop offset="1" stop-color="#ffcb79" stop-opacity="0"/></radialGradient>
+            <linearGradient id="mt-world" x2=".9" y2=".55" gradientUnits="objectBoundingBox"><stop stop-color="#c3e9e9"/><stop offset=".48" stop-color="#72a8c2"/><stop offset=".53" stop-color="#314c66"/><stop offset="1" stop-color="#183147"/></linearGradient>
+          </defs>
+          <rect width="400" height="252" fill="url(#mt-space)"/>
+          <g id="mt-orbit-stars"></g>
+          <ellipse cx="166" cy="126" rx="102" ry="63" fill="none" stroke="#718ea0" stroke-dasharray="3 5"/>
+          <path id="mt-stream-path" d="M62 245 C105 205 242 178 268 126 S248 49 198 -14" fill="none" stroke="#bfad86" stroke-opacity=".25" stroke-dasharray="2 4"/>
+          <g id="mt-debris"></g>
+          <g transform="translate(166 126)">
+            <circle r="32" fill="url(#mt-sun-halo)"/><circle r="7" fill="#fce8b6"/>
+            <text x="0" y="26" text-anchor="middle">太阳</text>
+          </g>
+          <circle id="mt-meeting" cx="268" cy="126" r="17" fill="none" stroke="#ebc584" stroke-width="1.4" stroke-dasharray="3 4"/>
+          <path d="M280 116 l13 -16 h19" class="mt-leader"/><text x="315" y="104">交会处</text>
+          <g id="mt-parent"><path d="m-5 -1 2 -4 4 -1 5 4 -1 5 -6 2 -4 -3z" fill="#c4ab90" stroke="#efcf9c"/><text x="-11" y="5" text-anchor="end">母体</text></g>
+          <g id="mt-earth"><circle r="8" fill="url(#mt-world)" stroke="#abcdd9" stroke-width=".8"/><text y="-13" text-anchor="middle">地球</text></g>
+        </svg>
+        <figcaption>蓝色虚线是地球轨道。暖色颗粒构成流星体带，图中截取了交会处附近的一段。</figcaption>
+      </figure>
+      <figure class="mt-view">
+        <h3>放大一颗流星体</h3>
+        <svg viewBox="0 0 400 252" role="img" aria-label="流星体进入高层大气，短暂发光，光迹在到达地面之前消失">
+          <defs>
+            <linearGradient id="mt-atmo" x2="0%" y2="100%"><stop stop-color="#091424"/><stop offset=".5" stop-color="#132e46"/><stop offset=".8" stop-color="#446c84"/><stop offset="1" stop-color="#9b9d91"/></linearGradient>
+            <linearGradient id="mt-glint"><stop stop-color="#ffc87b" stop-opacity="0"/><stop offset=".6" stop-color="#ffdfac" stop-opacity=".7"/><stop offset="1" stop-color="#fcf8e2"/></linearGradient>
+            <radialGradient id="mt-fire"><stop stop-color="#fffce0"/><stop offset=".25" stop-color="#ffde93" stop-opacity=".85"/><stop offset="1" stop-color="#ffce72" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="252" fill="url(#mt-atmo)"/><g id="mt-atmo-stars"></g>
+          <path d="M-7 130 Q175 96 407 144" class="mt-atmo-line"/><path d="M-7 145 Q175 110 407 158" class="mt-atmo-line"/>
+          <path d="M0 210 Q172 159 400 219 V252 H0Z" fill="#14293c"/>
+          <path d="M0 217 Q172 166 400 226" fill="none" stroke="#81a8b4" stroke-opacity=".27"/>
+          <path d="M0 232 Q177 185 400 242" fill="none" stroke="#81a8b4" stroke-opacity=".15"/>
+          <path d="m295 146 13 -15 h17" class="mt-leader"/><text x="327" y="134">大气层</text>
+          <text x="22" y="226">地表</text>
+          <path id="mt-entry-path" d="M67 33 L236 156" fill="none" stroke="#bdcbd2" opacity=".34" stroke-dasharray="3 5"/>
+          <g id="mt-grain"><circle r="3.3" fill="#cbba9e" stroke="#e1d4c0"/><text x="12" y="-5">流星体</text></g>
+          <g id="mt-flash" transform="translate(220 145) rotate(36)" opacity="0">
+            <path d="M-76 0 Q-28 -2 0 -1 L0 1 Q-25 2 -76 0Z" fill="url(#mt-glint)"/><circle r="14" fill="url(#mt-fire)"/><circle r="2" fill="#fffae8"/>
+          </g>
+        </svg>
+        <figcaption>流星体高速进入大气，受热烧蚀，周围气体与烧蚀物质发光。画面放慢了短暂的发光过程。</figcaption>
+      </figure>
+    </div>
+    <div class="mt-console">
+      <div class="mt-picker" role="group" aria-label="选择形成过程的阶段">
+        <button type="button" data-mt-stage="0">释放颗粒</button><button type="button" data-mt-stage="1">颗粒分散</button><button type="button" data-mt-stage="2">地球交会</button><button type="button" data-mt-stage="3">大气发光</button>
+      </div>
+      <div class="mt-transport"><button id="mt-play" type="button" aria-pressed="false">播放过程</button>
+        <label>过程进度<input id="mt-phase" type="range" min="0" max="100" step=".1" value="0"></label></div>
+      <p id="mt-phase-note">彗星接近太阳时，升华的气体可以带出尘埃，留下沿相近轨道运行的微小颗粒。</p>
+    </div>
+  </div>
+  <p class="mt-body-note">留在太空的颗粒叫<strong>流星体</strong>，进入大气后看到的光迹叫<strong>流星</strong>。少数较大的碎片能落地，才称为<strong>陨石</strong>。普通流星雨里的小颗粒大多在高空耗尽。</p>
+  <details class="mt-aside"><summary>双子座流星雨的母体为什么特别？</summary><p>双子座流星体带与小行星 3200 法厄同有关。法厄同绕太阳一周约 1.4 年，近日点附近观测到的尾迹主要来自钠气体。流星体带可能源自过去剧烈的物质释放，形成细节仍在研究。上图使用通用的交会几何，轨道、尺度与持续时间均作了简化。</p><p><a href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">NASA 双子座流星雨</a> · <a href="https://www.nasa.gov/solar-system/asteroids/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/">法厄同的钠尾</a> · <a href="https://science.nasa.gov/blogs/parker-solar-probe/2023/06/14/scientists-shed-light-on-the-unusual-origin-of-a-familiar-meteor-shower/">流星体带研究</a></p></details>
+</section>
+<section id="radiant" class="meteor-lesson" aria-labelledby="mt-rad-title">
+  <div class="section-head">
+    <h2 id="mt-rad-title">沿着光迹倒回去，为什么会找到双子座？</h2>
+    <p>同一流星群的颗粒，以近乎平行的方向掠进大气。从地面看，透视让这些光迹仿佛从天空的一小片区域散开。先猜一猜它们从哪儿来，再打开反向延长线。</p>
+  </div>
+  <div class="mt-lab">
+    <div class="mt-pair">
+      <figure class="mt-view">
+        <h3>侧看入射方向</h3>
+        <svg viewBox="0 0 400 252" role="img" aria-label="从侧面看，几条空间路径近似平行，箭头指向大气">
+          <defs><linearGradient id="mt-side" x2="0%" y2="100%"><stop stop-color="#0c192a"/><stop offset="1" stop-color="#284859"/></linearGradient></defs>
+          <rect width="400" height="252" fill="url(#mt-side)"/><g id="mt-side-stars"></g>
+          <path d="M0 177 Q161 148 400 188" class="mt-atmo-line"/>
+          <path d="M0 220 Q172 182 400 226 V252 H0Z" fill="#112535"/>
+          <path d="M0 220 Q172 182 400 226" fill="none" stroke="#93b4bb" opacity=".6"/>
+          <g id="mt-parallels"></g>
+          <g transform="translate(184 201)"><circle cy="-6" r="2.8" fill="#fff0c8"/><path d="M-3 2 l3 -6 2 6" fill="none" stroke="#ead8ac" stroke-width="2"/></g>
+          <path d="m186 209 12 11 h13" class="mt-leader"/><text x="216" y="224">地面观察者</text>
+        </svg>
+        <figcaption>换到地面看时，同一束平行方向投影到观察者眼前的天空，形成右图的透视效果。</figcaption>
+      </figure>
+      <figure class="mt-view">
+        <h3>站在地面仰望</h3>
+        <svg viewBox="0 0 400 252" role="img" aria-label="模拟天空中流星轨迹的方向，向后延长可以找到双子座北河二附近的辐射点">
+          <rect width="400" height="252" fill="url(#mt-space)"/><g id="mt-gem-stars"></g>
+          <g fill="none" stroke="#89a8bf" opacity=".58" stroke-width="1"><path d="M174 77 L151 108 118 132 87 151 M151 108 L126 159 110 184 M196 94 L181 123 156 151 148 178 M181 123 L166 163 165 188 M151 108 L181 123"/></g>
+          <g fill="#d7e9f2"><circle cx="174" cy="77" r="2.9"/><circle cx="196" cy="94" r="3.4" fill="#f4cd96"/><circle cx="151" cy="108" r="2"/><circle cx="118" cy="132" r="1.6"/><circle cx="87" cy="151" r="2.2"/><circle cx="181" cy="123" r="2"/><circle cx="156" cy="151" r="1.8"/></g>
+          <text x="180" y="67">北河二</text><text x="204" y="99">北河三</text>
+          <g id="mt-projections"></g><g id="mt-observed"></g>
+          <g id="mt-rad-label" visibility="hidden"><circle cx="159" cy="76" r="6" fill="none" stroke="#ffdc98"/><path d="m154 71 -17 -19 h-10" class="mt-leader"/><text x="123" y="56" text-anchor="end">辐射点</text></g>
+        </svg>
+        <figcaption>以双子座群为例的方向示意，亮星和星座连线用于认星。各条亮迹代表一段观测时间中陆续看到的流星。</figcaption>
+      </figure>
+    </div>
+    <div class="mt-console"><div class="mt-picker" role="group" aria-label="辐射点演示">
+      <button type="button" id="mt-lines" aria-pressed="false">显示反向延长线</button>
+      <button type="button" id="mt-rad-play" aria-pressed="false">播放掠过过程</button>
+      <button type="button" id="mt-new">换一组轨迹</button>
+    </div></div>
+  </div>
+  <p class="mt-body-note">双子座群的辐射点在北河二附近，因此用双子座命名。看得越靠近辐射点，流星运动沿视线的分量往往越大，天空中的可见轨迹也往往越短。认准方向后，让目光移到旁边宽阔、少灯光的天空去等。</p>
+</section>
+<section id="basics" aria-labelledby="basics-title">
+  <div class="section-head"><h2 id="basics-title">把预报变成一晚的计划</h2>
+  <p>辐射点告诉我们这群流星看起来从哪里来。选观测时间，还要把流量预报、天黑和月光放到同一晚来看。</p></div>
+  <div class="field-reading">
+    <dl class="reading-steps">
+      <dt>找峰值，再换算到当地时间</dt>
+      <dd>活动期可以持续许多天，极大通常要用小时来定位。把预报时间从世界时换算到当地时间，再确认午夜前后的日期。</dd>
+      <dt>对照天黑、月落和辐射点高度</dt>
+      <dd>峰值若落在白天，比较相邻两晚。优先选已经天黑、月光干扰少、辐射点较高的时段，再看云量和附近灯光。</dd>
+      <dt>先认方向，再用肉眼看一大片天空</dt>
+      <dd>避开路灯和车灯，让眼睛适应黑暗约 20–30 分钟。找好辐射点后，把目光移到旁边开阔的暗天空，躺靠着看更舒服。</dd>
+      <dt>按时段留下记录</dt>
+      <dd>记起止时间、休息、云量，以及群内和偶发流星各几颗。下次比较时，把观测条件和看了多久一起说清楚。</dd>
+    </dl>
+    <figure class="rate-tool">
+      <h3>为什么同一个 ZHR，现场数到的数量会变？</h3>
+      <p>天顶每小时出现率（ZHR）把目视记录统一到辐射点在头顶、天空无遮挡且肉眼可见 6.5 等星的条件。</p>
+      <svg viewBox="0 0 400 154" role="img" aria-label="固定 ZHR 100 时，只考虑辐射点高度的简化数量对照。">
+        <text x="12" y="29" fill="#bacbd4" font-size="14">天顶参考</text><rect x="12" y="38" width="376" height="13" rx="4" fill="#7eb6cb"/>
+        <text x="388" y="29" text-anchor="end" fill="#e4f2f5" font-size="14">100 颗/小时</text>
+        <text x="12" y="91" fill="#bacbd4" font-size="14">当前高度</text><rect x="12" y="100" width="376" height="13" rx="4" fill="#263d4c"/>
+        <rect id="rate-bar" x="12" y="100" width="188" height="13" rx="4" fill="#edc182"/>
+        <text id="rate-value" x="388" y="91" text-anchor="end" fill="#f7d6a1" font-size="14">约 50 颗/小时</text>
+      </svg>
+      <label for="rate-height">辐射点高度 <output id="rate-readout" for="rate-height">30°</output></label>
+      <input id="rate-height" type="range" min="15" max="90" value="30">
+      <figcaption>假设 ZHR 为 100，用 100 × sin（高度角）演示辐射点高度一项的影响。现场数量还受云、月光、视野和观测时长影响。</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="photo" class="photo-chapter">
+  <header class="section-head">
+    <h2>用相机留住这一夜</h2>
+    <p>架起相机，把一小时的流云或星空拍成一组照片。每张曝光多久、两张之间等多久、最后以多快的速度播放，分别决定了照片的样子、拍到哪些瞬间，以及成片有多长。</p>
+  </header>
+
+  <article class="photo-block">
+    <h3>白天拍流云，夜里拍星空</h3>
+    <p>白天光线充足，拍完一张后可以等云走一段再拍。夜间星光微弱，常用较长曝光收集光线，连拍还能覆盖更多流星出现的瞬间。拖动同一只时钟，比较两台相机各拍完了几张。</p>
+    <div class="photo-scenes">
+      <figure class="photo-view">
+        <figcaption><strong>白天 · 流云</strong><output id="ph-day-state">等待中</output></figcaption>
+        <svg viewBox="0 0 400 130" role="img" aria-label="白昼云层掠过山脊" id="ph-clouds">
+          <defs><linearGradient id="ph-dawn" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#487aa1"/><stop offset="1" stop-color="#eed9b7"/></linearGradient></defs>
+          <rect width="400" height="130" fill="url(#ph-dawn)"/><circle cx="307" cy="33" r="15" fill="#fff2cd"/>
+          <g id="ph-cloud-layer" fill="#fff6e6" opacity=".8"><path d="M-73 49q15-20 31-8q13-25 33-5q23-6 34 12z M63 39q11-13 23-9q23-26 39-8q16-4 26 9q16-2 23 8z M210 64q13-17 25-11q19-20 38 0q10-6 26 11z M345 26q14-11 30-8q13-18 30 0q16-3 27 8z"/></g>
+          <path d="M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0" fill="#718c9a"/>
+          <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#3b5864"/>
+        </svg>
+        <svg id="ph-day-track" viewBox="0 0 400 46" role="img" aria-label="白天相机在共同时间轴上的曝光区间"></svg>
+        <div class="photo-shot"><span id="ph-day-recipe">曝光 0.01 秒 · 间隙 5 秒</span><b id="ph-day-frames">已拍 3 张</b></div>
+      </figure>
+      <figure class="photo-view">
+        <figcaption><strong>夜间 · 星空</strong><output id="ph-night-state">曝光中</output></figcaption>
+        <svg viewBox="0 0 400 130" role="img" aria-label="夜色中的同一座山与北方星空">
+          <defs><linearGradient id="ph-night" x2="0" y2="1"><stop stop-color="#0b1634"/><stop offset="1" stop-color="#41486a"/></linearGradient></defs>
+          <rect width="400" height="130" fill="url(#ph-night)"/><g id="ph-camera-stars"></g>
+          <path d="M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0" fill="#263650"/>
+          <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#142335"/>
+        </svg>
+        <svg id="ph-night-track" viewBox="0 0 400 46" role="img" aria-label="夜间相机在共同时间轴上的曝光区间"></svg>
+        <div class="photo-shot"><span id="ph-night-recipe">曝光 20 秒 · 间隙 0 秒</span><b id="ph-night-frames">已拍 0 张</b></div>
+      </figure>
+    </div>
+    <div class="photo-transport"><button type="button" id="ph-clock-play" aria-pressed="false">播放快门</button><label>现场时间 <output id="ph-clock-label">12 秒</output><input id="ph-clock" type="range" min="0" max="60" step=".1" value="12"></label></div>
+    <small>两排色条使用同一把 60 秒时间尺。白天的短曝光放宽到最小可见线宽，竖线标出当前时刻。</small>
+
+    <details class="photo-calc" open>
+      <summary>同样拍成 10 秒视频，现场要等多久？</summary>
+      <div class="photo-calc-body"><p>30 帧／秒播放 10 秒需要 300 张。试着加长白天的间隙，观察两台相机的用时如何改变。</p>
+        <div class="photo-controls-line"><label>成片时长 <output id="ph-sec-out">10 秒</output><input id="ph-sec" type="range" min="1" max="60" value="10"></label>
+          <label>播放帧率 <select id="ph-fps"><option>24</option><option>25</option><option selected>30</option><option>60</option></select> 帧／秒</label></div>
+        <div class="photo-pair">
+          <div><h4>白天相机</h4><label>单张曝光 <select id="ph-day-exp"><option value=".001">1/1000 秒</option><option value=".01" selected>1/100 秒</option><option value=".1">1/10 秒</option><option value="1">1 秒</option></select></label>
+            <label>拍完后等待 <output id="ph-day-gap-out">5 秒</output><input id="ph-day-gap" type="range" min="0" max="60" value="5"></label>
+            <strong id="ph-day-total" class="photo-time">24 分 58 秒</strong><span class="photo-meter"><i id="ph-day-bar"></i></span><small id="ph-day-details"></small>
+          </div>
+          <div><h4>夜间相机</h4><label>单张曝光 <output id="ph-night-exp-out">20 秒</output><input id="ph-night-exp" type="range" min="1" max="60" value="20"></label>
+            <label>拍完后等待 <output id="ph-night-gap-out">0 秒</output><input id="ph-night-gap" type="range" min="0" max="60" value="0"></label>
+            <strong id="ph-night-total" class="photo-time">1 小时 40 分</strong><span class="photo-meter"><i id="ph-night-bar"></i></span><small id="ph-night-details"></small>
+          </div>
+        </div>
+        <p id="ph-count"></p>
+        <small>拍摄时长等于所有照片的曝光时间，加上相邻照片之间的等待时间。占空比取单张曝光除以拍摄周期。计算忽略机内写入等耗时。</small>
+        <button id="ph-reset" type="button">恢复默认参数</button>
+      </div>
     </details>
-    <details class="event"><summary>2026 年英仙座流星雨观测指南</summary>
-      <div><h3>8 月 12 日晚至 13 日凌晨 · 沽源教学示例</h3>
-      <p>英仙座流星雨来自斯威夫特–塔特尔彗星留下的颗粒。IMO 给出的活动期是 7 月 17 日至 8 月 24 日，常规极大预计在北京时间 8 月 13 日 10—12 时，典型 ZHR 100。沽源那时已经天亮，所以讲解时选极大前一晚，重点看 13 日零时至凌晨 3 时。</p>
-      <p>13 日 01:36 是新月，观测窗口内月光影响很小。夏季后半夜要留意低云和镜头结露；拍摄前先检查镜片，目视记录则记下云遮住天空的时段。</p>
-      <h3>从仙后座找到英仙座</h3><p>先朝东北找形似 W 的仙后座，再向英仙座方向找两座相邻的疏散星团（双星团）。峰期辐射点靠近这片天区。晚 10 点它还偏低；到凌晨 2 点，面朝东北约 45°，抬头近五拳便是大致位置。找准后，可转向东边开阔的半空等长轨迹。</p>
-      <table><caption>平定堡镇示例 · 北京时间</caption><thead><tr><th>时刻</th><th>方向（真北起算）</th><th>高度</th></tr></thead><tbody>
-      <tr><td>12 日 22 时</td><td>北偏东 29°</td><td>21°</td></tr><tr><td>13 日 0 时</td><td>东北 40°</td><td>34°</td></tr>
-      <tr><td>13 日 2 时</td><td>东北 45°</td><td>49°</td></tr><tr><td>13 日 3 时</td><td>东北 44°</td><td>57°</td></tr></tbody></table>
-      <p class="muted">此场用作夏季教学示例。以北纬 41.67°、东经 115.68° 和极大附近赤经 48°、赤纬 +58°，按当地恒星时换算近似地平方位。流量引用当年的预报。</p>
-      <p><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 年历 · 英仙座小节</a> · <a href="https://www.timeanddate.com/moon/phases/china/zhangjiakou?year=2026">张家口月相</a> · <a href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/">NASA 英仙座资料</a></p></div>
-    </details>
-  </section>
+  </article>
+
+  <article class="photo-block">
+    <h3>把同一组照片播放，或叠在一起</h3>
+    <p>固定机位朝北，每张曝光 20 秒，连续拍 150 张。按顺序播放，星星缓缓移动；逐张取亮叠加，星点走过的弧线留在一张照片里。两幅图使用同一组星点和同一帧号。</p>
+    <div class="photo-scenes">
+      <figure class="photo-view"><figcaption><strong>延时 · 当前一张</strong></figcaption><svg id="ph-current" viewBox="0 0 400 170" role="img" aria-label="单帧中的星点"></svg></figure>
+      <figure class="photo-view"><figcaption><strong>星轨 · 累积到当前</strong></figcaption><svg id="ph-stacked" viewBox="0 0 400 170" role="img" aria-label="累积曝光形成的同心弧线"></svg></figure>
+    </div>
+    <div class="photo-transport"><button type="button" id="ph-stack-play" aria-pressed="false">播放序列</button><label>照片序列 <output id="ph-stack-label">第 1 / 150 张</output><input id="ph-stack" type="range" min="1" max="150" value="1"></label></div>
+    <div class="photo-actions"><button type="button" id="ph-stack-reset">回到首张</button><button type="button" id="ph-stack-full">看最终星轨</button></div>
+    <small>北天极附近的示意视野。拖到末帧时，50 分钟的周日视运动约扫过 12.5°。</small>
+  </article>
+
+  <article class="photo-block">
+    <h3>快门关上的那几秒，流星去了哪里？</h3>
+    <p>两台相机对准同一片天空，遇到同一批流星。色块表示快门开着，圆点表示拍到，叉号表示流星出现在等待期间。把上排的间隙降为零，再看两排的捕获数。</p>
+    <div class="photo-controls-line"><label>单张曝光 <output id="ph-catch-exp-out"></output><input id="ph-catch-exp" type="range" min="1" max="30" value="20"></label><label>上排间隙 <output id="ph-catch-gap-out"></output><input id="ph-catch-gap" type="range" min="0" max="30" value="10"></label></div>
+    <div class="photo-catch"><div><strong>当前设置</strong><output id="ph-hit-top"></output></div><svg id="ph-catch-a" viewBox="0 0 560 50" role="img" aria-label="有间隙的相机拍到的流星"></svg>
+      <div><strong>连续曝光</strong><output id="ph-hit-bottom"></output></div><svg id="ph-catch-b" viewBox="0 0 560 50" role="img" aria-label="连续曝光的相机拍到的流星"></svg></div>
+    <div class="photo-actions"><button type="button" id="ph-catch-new">换一组流星</button><button type="button" id="ph-catch-zero">设为零间隙</button></div>
+    <small>示例把 120 秒内的流星简化为瞬时事件，只计算快门的时间覆盖。星等、镜头视场和云量都会影响实际捕获。</small>
+  </article>
+  <h3>这一夜的底片，可以怎样用？</h3>
+  <dl class="photo-outputs">
+    <div><dt>流星单张</dt><dd>挑出划过流星的一张，保留当时的天空与地景。</dd></div>
+    <div><dt>流星合成</dt><dd>挑选多张流星帧，按需要对齐星空，用蒙版合成，并写明拍摄时段。</dd></div>
+    <div><dt>星空延时</dt><dd>按时序统一调色、连续播放，云和星空随时间移动。</dd></div>
+    <div><dt>星轨照片</dt><dd>固定机位，以地景为基准逐张取亮，累积出恒星在天空走过的轨迹。</dd></div>
+  </dl>
+</section>
+<section id="observations" aria-labelledby="observations-title">
+  <div class="section-head"><h2 id="observations-title">观测场次</h2><p>展开一场，查看当晚的时间、月光和寻星方向。</p></div>
+  <details class="event" id="geminids-2026">
+    <summary>2026 年双子座流星雨观测指南</summary>
+    <div>
+      <h3>12 月 11 日晚至 12 日凌晨 · 沽源计划</h3>
+      <p>预计极大在北京时间 14 日 22 时，参考峰值 ZHR 150。我们在前三晚看它上升。11 日是娥眉月，邻近张家口市区月落约 18:30，晚上 8 点开始认星时，月光影响已小。</p>
+      <p>晚 10 点用北河二找辐射点，朝东偏北、抬头约四拳。午夜后它继续升高，冬夜久坐记得带隔冷垫和相机备用电池。</p>
+      <p><a href="observations/2026-geminids.html#brief">打开沽源详页，拖动时间看方位 →</a> · <a href="observations/2026-geminids.html#activity">看两周流量图</a></p>
+    </div>
+  </details>
+<details class="event" id="perseids-2026">
+  <summary>2026 年英仙座流星雨观测指南</summary>
+  <div>
+    <h3>8 月 12 日晚至 13 日凌晨 · 沽源教学示例</h3>
+    <p>这场夏季流星雨来自斯威夫特–塔特尔彗星留下的颗粒。国际流星组织给出的活动期为 7 月 17 日至 8 月 24 日，常规极大预计在北京时间 8 月 13 日 10—12 时，典型极大 ZHR 约为 100。</p>
+    <h3>极大落在白天，挑哪几个小时？</h3>
+    <p>在沽源，可以选极大前一夜的 <strong>13 日 0—3 时</strong>。这三小时里，辐射点从约 34° 升到 57°。13 日 01:36 正逢新月，月光影响很小。若有低云，记下遮挡时段，再比较各时段看到的流星数。</p>
+    <h3>从仙后座的 W 找到辐射点</h3>
+    <p>凌晨 2 时面朝东北，把手臂伸直，从地平线向上量约五拳。先认出形似 W 的仙后座，再沿星图找仙后座与英仙座之间的双星团，辐射点就在附近。认好天区后，把视线移向东边开阔的半空，留心那些较长的光迹。</p>
+    <div class="table-wrap">
+      <table>
+        <caption>平定堡镇上空的辐射点 · 北京时间</caption>
+        <thead><tr><th scope="col">时刻</th><th scope="col">方位（真北起算）</th><th scope="col">高度</th></tr></thead>
+        <tbody>
+          <tr><td>12 日 22 时</td><td>北偏东 29°</td><td>21°</td></tr>
+          <tr><td>13 日 0 时</td><td>东北 40°</td><td>34°</td></tr>
+          <tr><td>13 日 2 时</td><td>东北 45°</td><td>49°</td></tr>
+          <tr><td>13 日 3 时</td><td>东北 44°</td><td>57°</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">方向取沽源平定堡镇（北纬 41.67°、东经 115.68°）估算，以极大附近的赤经 48°、赤纬 +58° 和当地恒星时换算，取整至 1°。夏夜拍摄请定时检查镜片是否结露。</p>
+    <p><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a> · <a href="https://www.timeanddate.com/moon/phases/china/zhangjiakou?year=2026">张家口月相</a> · <a href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/">NASA 英仙座资料</a></p>
+  </div>
+</details>
+</section>
 </main>
+<footer class="guide-footer"><a href="#top">返回页首 ↑</a><span class="ref-links"><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a><a href="https://science.nasa.gov/solar-system/meteors-meteorites/">NASA 流星与陨石</a></span></footer>
 <script>
-  // Preserve links shared before the observing guide moved to its own page.
-  if (['#seasons', '#meteors', '#photo', '#field'].includes(location.hash)) {
+  const heightControl = document.getElementById('rate-height');
+  heightControl.addEventListener('input', () => {
+    const height = Number(heightControl.value);
+    const fraction = Math.sin(height * Math.PI / 180);
+    document.getElementById('rate-readout').value = height + '°';
+    document.getElementById('rate-bar').setAttribute('width', 376 * fraction);
+    document.getElementById('rate-value').textContent = '约 ' + Math.round(100 * fraction) + ' 颗/小时';
+  });
+
+  function openLinkedObservation() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  document.querySelector('[data-open]').addEventListener('click', event => {
+    document.getElementById(event.currentTarget.dataset.open).open = true;
+  });
+  window.addEventListener('hashchange', openLinkedObservation);
+  openLinkedObservation();
+
+  if (['#field', '#brief'].includes(location.hash)) {
     location.replace('observations/2026-geminids.html' + location.hash);
   }
 </script>
-</body></html>
+</body>
+</html>

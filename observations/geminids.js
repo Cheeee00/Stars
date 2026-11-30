@@ -1,0 +1,165 @@
+// Beijing time 2026-12-11 20:00. Longitude east and azimuth clockwise from true north.
+(() => {
+  const oldSections = new Set(['#seasons', '#meteors', '#photo']);
+  if (oldSections.has(location.hash)) {
+    location.replace('../index.html' + location.hash);
+    return;
+  }
+
+  const get = (id) => document.getElementById(id);
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const rad = Math.PI / 180;
+  const latitude = 41.668 * rad;
+  const longitude = 115.6846;
+  const firstJD = Date.UTC(2026, 11, 11, 12) / 86400000 + 2440587.5;
+  const center = 190;
+  const radius = 145;
+  const slider = get('sky-time');
+  const play = get('sky-play');
+
+  function ground(positionRA, positionDec, julianDay) {
+    const stellarTime = 280.46061837 + 360.98564736629 * (julianDay - 2451545) + longitude;
+    const hourAngle = ((stellarTime - positionRA) % 360) * rad;
+    const dec = positionDec * rad;
+    const altitude = Math.asin(Math.sin(latitude) * Math.sin(dec)
+      + Math.cos(latitude) * Math.cos(dec) * Math.cos(hourAngle)) / rad;
+    const azimuth = Math.atan2(-Math.sin(hourAngle),
+      Math.tan(dec) * Math.cos(latitude) - Math.sin(latitude) * Math.cos(hourAngle)) / rad;
+    return { az: (azimuth + 360) % 360, alt: altitude };
+  }
+
+  function radiantAt(minutes) {
+    const julianDay = firstJD + minutes / 1440;
+    // Table 6 gives 108° on Dec 10 and 113° on Dec 15, evaluated at 00:00 UTC.
+    const ra = 108 + 1.5 + minutes / 1440;
+    return ground(ra, 33, julianDay);
+  }
+
+  function plot({ az, alt }) {
+    const distance = (90 - alt) / 90 * radius;
+    return [center + distance * Math.sin(az * rad), center - distance * Math.cos(az * rad)];
+  }
+
+  function path(points) {
+    return points.map((p, index) => (index ? 'L' : 'M') + p.map(n => n.toFixed(2)).join(' ')).join(' ');
+  }
+
+  function node(name, attributes, parent) {
+    const element = document.createElementNS(svgNS, name);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    parent.append(element);
+    return element;
+  }
+
+  const dialTicks = get('sky-dial-ticks');
+  for (let az = 0; az < 360; az += 5) {
+    const coords = [plot({ az, alt: -1 }), plot({ az, alt: az % 30 ? -2.5 : -4 })];
+    node('path', { d: path(coords), stroke: az % 30 ? '#47616b' : '#94b0ba' }, dialTicks);
+  }
+  const track = [];
+  for (let t = 0; t <= 480; t += 5) track.push(plot(radiantAt(t)));
+  get('radiant-track').setAttribute('d', path(track));
+
+  // Bright reference stars, approximate equatorial coordinates (degrees).
+  // Farther from the horizon than the rounding precision required for finding Gemini.
+  const referenceStars = [
+    [113.65, 31.89, 1.6], [116.33, 28.03, 1.9], [99.43, 16.40, 1.2], [100.98, 25.13, 1.3],
+    [84.05, -1.20, 1.4], [85.19, -1.94, 1.5], [83.00, -0.30, 1.4], [78.63, -8.20, 2],
+    [88.79, 7.41, 2], [81.28, 6.35, 1.4], [86.94, -9.67, 1.3], [101.29, -16.72, 2.5],
+    [114.83, 5.23, 2], [79.17, 46.00, 2], [68.98, 16.51, 2], [81.57, 28.61, 1.6],
+    [37.95, 89.26, 1.4], [51.08, 49.86, 1.6], [47.04, 40.96, 1.3],
+    [10.13, 56.54, 1.5], [14.18, 60.72, 1.3], [21.45, 60.24, 1.2]
+  ];
+  const stars = referenceStars.map(([ra, dec, size]) => ({
+    ra, dec, element: node('circle', { r: size, opacity: .82 }, get('reference-stars'))
+  }));
+
+  // Choose an example view center exactly 50° from the radiant, 40° above the horizon.
+  // Draw its ten-degree small-circle boundary on the sphere before projecting it.
+  function exampleGaze({ az, alt }) {
+    const altitude = 40 * rad;
+    const cosine = (Math.cos(50 * rad) - Math.sin(alt * rad) * Math.sin(altitude))
+      / (Math.cos(alt * rad) * Math.cos(altitude));
+    const bearing = (az + Math.acos(Math.max(-1, Math.min(1, cosine))) / rad) % 360;
+    const angle = 10 * rad;
+    const points = [];
+    for (let direction = 0; direction <= 360; direction += 10) {
+      const theta = direction * rad;
+      const h = Math.asin(Math.sin(altitude) * Math.cos(angle)
+        + Math.cos(altitude) * Math.sin(angle) * Math.cos(theta));
+      const a = bearing + Math.atan2(Math.sin(theta) * Math.sin(angle) * Math.cos(altitude),
+        Math.cos(angle) - Math.sin(altitude) * Math.sin(h)) / rad;
+      points.push(plot({ az: a, alt: h / rad }));
+    }
+    get('gaze-area').setAttribute('d', path(points) + ' Z');
+    return bearing;
+  }
+
+  function directionName(angle) {
+    const names = ['正北', '北偏东', '东北偏北', '东北', '东北偏东', '东偏北',
+      '正东', '东偏南', '东南偏东', '东南', '东南偏南', '南偏东',
+      '正南', '南偏西', '西南偏南', '西南', '西南偏西', '西偏南',
+      '正西', '西偏北', '西北偏西', '西北', '西北偏北', '北偏西'];
+    // Reserve cardinal names for values within 3°, then describe their nearest side.
+    const nearestCardinal = Math.round(angle / 90);
+    const delta = angle - nearestCardinal * 90;
+    const cardinalIndex = (nearestCardinal * 6) % 24;
+    if (Math.abs(delta) <= 3) return names[cardinalIndex];
+    if (Math.abs(delta) < 22.5) return names[(cardinalIndex + Math.sign(delta) + 24) % 24];
+    return names[Math.round(angle / 15) % 24];
+  }
+
+  function render() {
+    const minutes = Number(slider.value);
+    const radiant = radiantAt(minutes);
+    const [x, y] = plot(radiant);
+    get('radiant-marker').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+    const gazeBearing = exampleGaze(radiant);
+    for (const star of stars) {
+      const position = ground(star.ra, star.dec, firstJD + minutes / 1440);
+      const [sx, sy] = plot(position);
+      star.element.setAttribute('cx', sx);
+      star.element.setAttribute('cy', sy);
+    }
+    const totalMinutes = 20 * 60 + minutes;
+    const day = totalMinutes < 1440 ? '11' : '12';
+    const hour = Math.floor(totalMinutes / 60) % 24;
+    const clock = String(hour).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0');
+    const dayName = '12 月 ' + day + ' 日';
+    get('sky-clock').value = clock;
+    get('dial-date').textContent = dayName + ' · 北京时间';
+    slider.setAttribute('aria-valuetext', dayName + ' ' + clock);
+    const bearing = directionName(radiant.az);
+    get('dial-bearing').textContent = bearing + ' ' + Math.round(radiant.az) + '°';
+    get('dial-altitude').textContent = Math.round(radiant.alt) + '°';
+    get('dial-instruction').textContent = '面向' + bearing + '，抬头约' + Math.round(radiant.alt / 10)
+      + '拳，找相邻的北河二、北河三。辐射点靠近北河二。';
+    get('dial-gaze').textContent = '看流星可转向' + directionName(gazeBearing) + '，仰角约 40°。图中蓝区距辐射点约 50°，也可另选更暗的天区。';
+    const timelineX = 45 + (180 + minutes) / 660 * 282;
+    get('night-cursor').setAttribute('d', 'M' + timelineX + ' 10V96');
+  }
+
+  let timer;
+  function pause() {
+    window.clearInterval(timer);
+    timer = undefined;
+    play.textContent = '播放一夜';
+    play.setAttribute('aria-pressed', 'false');
+  }
+  play.addEventListener('click', () => {
+    if (timer !== undefined) { pause(); return; }
+    if (Number(slider.value) === 480) slider.value = '0';
+    render();
+    play.textContent = '暂停播放';
+    play.setAttribute('aria-pressed', 'true');
+    timer = window.setInterval(() => {
+      slider.stepUp();
+      render();
+      if (Number(slider.value) >= 480) pause();
+    }, 160);
+  });
+  slider.addEventListener('input', () => { pause(); render(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  window.addEventListener('pagehide', pause);
+  render();
+})();

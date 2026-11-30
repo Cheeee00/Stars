@@ -1,0 +1,60 @@
+.gem-guide {margin:0;background:#0b1722;color:#e6edea;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--muted:#b1c1c8;--line:#314450;--gold:#e7bd82;--ice:#acdad9}
+.gem-guide * {box-sizing:border-box}
+.gem-guide h1,.gem-guide h2,.gem-guide h3,.gem-guide p,.gem-guide dl,.gem-guide dd,.gem-guide figure {margin:0}
+.gem-guide a {color:var(--ice);text-underline-offset:.2em}
+.gem-bar {border-bottom:1px solid var(--line)}
+.gem-bar nav,.gem-guide main,.gem-foot {max-width:1020px;margin:auto;padding:0 clamp(18px,5vw,58px)}
+.gem-bar nav {position:static;display:flex;align-items:center;gap:clamp(12px,3vw,38px);height:56px;background:none;border:0}
+.gem-bar nav a,.gem-foot a {font-size:.85rem;text-decoration:none}
+.gem-bar nav a:first-child {margin-right:auto;color:#f5d5a7}
+.gem-mast {padding:clamp(52px,8vw,96px) 0 32px}
+.gem-kicker {font-size:.74rem;font-weight:650;letter-spacing:.12em;color:var(--gold)}
+.gem-guide h1 {margin:.25em 0 .5em;font-size:clamp(45px,8vw,90px);line-height:1.08;letter-spacing:-.055em;font-weight:650}
+.gem-guide h1 span {display:block;font-size:.45em;letter-spacing:.02em;color:#b8cdd2;line-height:1.6}
+.gem-lede,.gem-guide section>p {max-width:48em}
+.gem-facts {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:22px 0 0;border-top:1px solid var(--line);margin-top:28px!important}
+.gem-facts dt,.gem-readout dt,.gem-scale,.gem-note,.gem-guide figcaption {color:var(--muted);font-size:.8rem}
+.gem-facts dd,.gem-readout h3,.gem-facts dd {font-variant-numeric:tabular-nums}
+.gem-guide main>section {padding:clamp(35px,5vw,62px) 0;border-top:1px solid var(--line)}
+.gem-guide h2 {font-size:clamp(25px,4vw,42px);line-height:1.35;letter-spacing:-.035em;margin:4px 0 16px}
+.gem-title+p {color:#c1cfd1}
+.gem-guide .gem-dialpanel {margin:24px 0 15px;display:grid;grid-template-columns:1.2fr 1fr;background:#101f2b;border:1px solid #3a515c;border-radius:16px;overflow:hidden}
+.gem-skyframe {align-self:center;padding:8px 8px 18px;background:radial-gradient(ellipse at center,#1a303d80,transparent 69%)}
+.gem-skyframe svg {display:block;width:100%;height:auto;max-height:405px}
+.gem-legend {display:flex;justify-content:center;gap:18px;color:#b7c8ca;font-size:.73rem}
+.gem-legend i {display:inline-block;vertical-align:middle;margin-right:6px}
+.gold-mark {width:10px;height:10px;border:1.5px solid #efbd76;border-radius:100%}
+.blue-mark {width:15px;height:10px;border:1px solid #98c7cf;background:repeating-linear-gradient(125deg,transparent 0 3px,#8fc0ca 3px 4px)}
+.gem-readout {align-self:center;border-left:1px solid var(--line);padding:12px clamp(16px,3vw,34px)}
+.gem-readout h3 {font-size:clamp(38px,6vw,64px);letter-spacing:-.05em;line-height:1.2;margin:4px 0 14px}
+.gem-readout dl {display:flex;gap:24px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.gem-readout dd {font-size:clamp(17px,2.5vw,24px);color:#e7cfaa}
+.gem-readout p:not(.gem-kicker) {font-size:.9rem}
+.gem-readout p+p {margin-top:8px}
+.gem-controls {grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 24px;padding:16px clamp(14px,3vw,28px)}
+.gem-controls label,.gem-controls input,.gem-scale {grid-column:1}
+.gem-controls label {font-size:.78rem;color:var(--muted)}
+.gem-controls input {width:100%;accent-color:var(--gold);margin:5px 0;cursor:pointer}
+.gem-controls button {grid-column:2;grid-row:1/4;min-height:44px;border:1px solid #6b828a;border-radius:7px;background:#203440;color:#e6edea;padding:6px 16px;font:inherit;cursor:pointer}
+.gem-controls :focus-visible,.gem-guide a:focus-visible,.gem-details summary:focus-visible {outline:2px solid #ffd39e;outline-offset:3px}
+.gem-scale {display:flex;justify-content:space-between;font-size:.72rem;font-variant-numeric:tabular-nums}
+.gem-details {margin-top:17px;color:#c5d1d4}
+.gem-details summary {cursor:pointer;color:var(--ice)}
+.gem-details table {width:100%;max-width:42em;border-collapse:collapse;margin:12px 0;font-size:.88rem}
+.gem-details th,.gem-details td {text-align:left;border-bottom:1px solid var(--line);padding:8px 4px}
+.gem-details caption {text-align:left;font-size:.8rem;color:var(--muted)}
+.gem-details p,.gem-prep article p {font-size:.93rem}
+.gem-guide .gem-nightline,.gem-guide .gem-plot {margin:20px 0 15px;background:#111c2b;border:1px solid var(--line);border-radius:12px;padding:clamp(10px,2vw,22px)}
+.gem-nightline svg {display:block;width:100%;max-height:225px}
+.gem-plot img {display:block;width:100%;height:auto}
+.gem-guide figcaption {line-height:1.7;border-top:1px solid var(--line);padding:12px 0 0}
+.gem-prep {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px}
+.gem-prep h3 {color:#d8e4dd;font-size:1.1rem;margin-bottom:6px}
+.gem-foot {display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;padding-bottom:32px}
+@media (max-width:650px){
+  .gem-facts {grid-template-columns:1fr 1fr;gap:12px}.gem-facts div:last-child {grid-column:1/-1}
+  .gem-guide .gem-dialpanel,.gem-prep {grid-template-columns:1fr}
+  .gem-skyframe svg {max-height:325px}
+  .gem-readout {border-left:0;border-top:1px solid var(--line);padding:16px}
+  .gem-readout h3 {font-size:34px}.gem-controls {gap:0 14px}
+}

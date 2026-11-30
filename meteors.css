@@ -1,0 +1,25 @@
+.meteor-lesson { color:var(--ink,#e7edf0); }
+.meteor-lesson .mt-lab { border:1px solid #354958; background:#101d29; border-radius:16px; overflow:hidden; }
+.mt-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.mt-view { min-width:0; margin:0; padding:clamp(12px,2vw,22px); }
+.mt-view + .mt-view { border-left:1px solid #354958; }
+.mt-view h3 { margin:0 0 12px; font-size:1.08rem; }
+.mt-view svg { width:100%; height:auto; display:block; border-radius:9px; }
+.mt-view svg text { font:12px/1 system-ui,sans-serif; fill:#e6eded; paint-order:stroke; stroke:#111e2c; stroke-width:2.4px; stroke-linejoin:round; }
+.mt-view figcaption { margin:0; padding-top:10px; font-size:.86rem; line-height:1.7; color:#b3c4cb; }
+.mt-atmo-line { fill:none; stroke:#b9e0df; stroke-width:1; opacity:.28; }
+.mt-leader { fill:none; stroke:#c1b998; stroke-width:1; }
+.mt-console { padding:clamp(14px,2vw,22px); border-top:1px solid #354958; }
+.mt-console p { margin:12px 0 0; min-height:1.8em; color:#c8d6db; }
+.mt-picker,.mt-transport { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.mt-console button { padding:7px 13px; border-radius:8px; background:#162b3a; color:#dbe6e8; border:1px solid #435665; cursor:pointer; font:inherit; line-height:1.45; }
+.mt-console button:hover { border-color:#93b9c1; }
+.mt-console button[aria-pressed="true"] { color:#fae9bd; border-color:#c6a262; background:#303033; }
+.mt-transport { margin-top:14px; gap:16px; }
+.mt-transport label { display:flex; align-items:center; gap:12px; color:#b9cbd1; font-size:.86rem; flex:1; min-width:min(220px,100%); }
+.mt-transport input { flex:1; width:auto; min-width:40px; accent-color:#efc78b; }
+.mt-body-note { margin:18px 0 0; max-width:76ch; }
+.mt-aside { margin:18px 0 0; color:#b8c8cf; }
+.mt-aside summary { cursor:pointer; color:#e4c48d; }
+.mt-aside p { margin:.7em 0; max-width:78ch; }
+@media(max-width:660px) { .mt-pair { grid-template-columns:minmax(0,1fr); } .mt-view + .mt-view { border-left:0; border-top:1px solid #354958; } }
