@@ -194,13 +194,16 @@
       <p id="mt-phase-note">彗星接近太阳时，升华的气体可以带出尘埃，留下沿相近轨道运行的微小颗粒。</p>
     </div>
   </div>
-  <aside class="panel space" aria-labelledby="stream-crossing-title">
-    <h3 id="stream-crossing-title">每年回到同一个路口，车流会变少吗？</h3>
-    <p>把地球穿过流星体带想成过路口。地球绕太阳一圈约 1 年，法厄同绕一圈约 1.4 年。第二年地球回到同一个路口，法厄同可能还在轨道的另一段，但它过去留下的颗粒像车流一样，一直各自绕着太阳走。</p>
-    <p>去年撞进大气烧掉的那批颗粒，今年确实少了。地球只扫到流星体带的一小部分，其他颗粒还在沿轨道运行。今年经过同一个路口，正好驶过的可以是另一批「车」。<strong>今年能遇到多少流星体，要看地球穿过时那段颗粒带有多密。</strong>法厄同晚一步回来，单凭这一点推不出今年的流星会更少。</p>
-  </aside>
   <p class="mt-body-note">留在太空的颗粒叫<strong>流星体</strong>，进入大气后看到的光迹叫<strong>流星</strong>。少数较大的碎片能落地，才称为<strong>陨石</strong>。普通流星雨里的小颗粒大多在高空耗尽。</p>
-  <details class="mt-aside"><summary>双子座流星雨的母体为什么特别？</summary><p>双子座流星体带与小行星 3200 法厄同有关。法厄同绕太阳一周约 1.4 年，近日点附近观测到的尾迹主要来自钠气体。流星体带可能源自过去剧烈的物质释放，形成细节仍在研究。上图使用通用的交会几何，轨道、尺度与持续时间均作了简化。</p><p><a href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">NASA 双子座流星雨</a> · <a href="https://www.nasa.gov/solar-system/asteroids/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/">法厄同的钠尾</a> · <a href="https://science.nasa.gov/blogs/parker-solar-probe/2023/06/14/scientists-shed-light-on-the-unusual-origin-of-a-familiar-meteor-shower/">流星体带研究</a></p></details>
+  <details class="mt-aside" id="geminids-parent"><summary>双子座流星雨的母体为什么特别？</summary>
+    <p>双子座流星体带与小行星 3200 法厄同有关。法厄同绕太阳一周约 1.4 年，近日点附近观测到的尾迹主要来自钠气体。流星体带可能源自过去剧烈的物质释放，形成细节仍在研究。上图使用通用的交会几何，轨道、尺度与持续时间均作了简化。</p>
+    <section class="panel space" aria-labelledby="stream-crossing-title">
+      <h3 id="stream-crossing-title">每年回到同一个路口，车流会变少吗？</h3>
+      <p>把地球穿过流星体带想成过路口。地球绕太阳一圈约 1 年，法厄同绕一圈约 1.4 年。第二年地球回到同一个路口，法厄同可能还在轨道的另一段，但它过去留下的颗粒像车流一样，一直各自绕着太阳走。</p>
+      <p>去年撞进大气烧掉的那批颗粒，今年确实少了。地球只扫到流星体带的一小部分，其他颗粒还在沿轨道运行。今年经过同一个路口，正好驶过的可以是另一批「车」。<strong>今年能遇到多少流星体，要看地球穿过时那段颗粒带有多密。</strong>法厄同晚一步回来，单凭这一点推不出今年的流星会更少。</p>
+    </section>
+    <p><a href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">NASA 双子座流星雨</a> · <a href="https://www.nasa.gov/solar-system/asteroids/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/">法厄同的钠尾</a> · <a href="https://science.nasa.gov/blogs/parker-solar-probe/2023/06/14/scientists-shed-light-on-the-unusual-origin-of-a-familiar-meteor-shower/">流星体带研究</a></p>
+  </details>
 </section>
 <section id="radiant" class="meteor-lesson" aria-labelledby="mt-rad-title">
   <div class="section-head">
@@ -411,15 +414,20 @@
     document.getElementById('rate-value').textContent = '约 ' + Math.round(100 * fraction) + ' 颗/小时';
   });
 
-  function openLinkedObservation() {
+  function openLinkedSection() {
     const target = document.getElementById(location.hash.slice(1));
     if (target instanceof HTMLDetailsElement) target.open = true;
+    const disclosure = target?.closest('details');
+    if (disclosure && !disclosure.open) {
+      disclosure.open = true;
+      target.scrollIntoView();
+    }
   }
   document.querySelector('[data-open]').addEventListener('click', event => {
     document.getElementById(event.currentTarget.dataset.open).open = true;
   });
-  window.addEventListener('hashchange', openLinkedObservation);
-  openLinkedObservation();
+  window.addEventListener('hashchange', openLinkedSection);
+  openLinkedSection();
 
   if (['#field', '#brief'].includes(location.hash)) {
     location.replace('observations/2026-geminids.html' + location.hash);
