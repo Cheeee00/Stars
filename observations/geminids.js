@@ -1,4 +1,4 @@
-// Beijing time 2026-12-11 20:00. Longitude east and azimuth clockwise from true north.
+// Beijing time 2026-12-12 20:00. Longitude east and azimuth clockwise from true north.
 (() => {
   const oldSections = new Set(['#seasons', '#meteors', '#photo']);
   if (oldSections.has(location.hash)) {
@@ -11,7 +11,7 @@
   const rad = Math.PI / 180;
   const latitude = 41.668 * rad;
   const longitude = 115.6846;
-  const firstJD = Date.UTC(2026, 11, 11, 12) / 86400000 + 2440587.5;
+  const firstJD = Date.UTC(2026, 11, 12, 12) / 86400000 + 2440587.5;
   const center = 190;
   const radius = 145;
   const slider = get('sky-time');
@@ -31,7 +31,7 @@
   function radiantAt(minutes) {
     const julianDay = firstJD + minutes / 1440;
     // Table 6 gives 108° on Dec 10 and 113° on Dec 15, evaluated at 00:00 UTC.
-    const ra = 108 + 1.5 + minutes / 1440;
+    const ra = 108 + julianDay - (Date.UTC(2026, 11, 10) / 86400000 + 2440587.5);
     return ground(ra, 33, julianDay);
   }
 
@@ -122,7 +122,7 @@
       star.element.setAttribute('cy', sy);
     }
     const totalMinutes = 20 * 60 + minutes;
-    const day = totalMinutes < 1440 ? '11' : '12';
+    const day = totalMinutes < 1440 ? '12' : '13';
     const hour = Math.floor(totalMinutes / 60) % 24;
     const clock = String(hour).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0');
     const dayName = '12 月 ' + day + ' 日';

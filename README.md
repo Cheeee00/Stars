@@ -1,6 +1,6 @@
 # Stars · 流星雨观测手册
 
-Stars 是给第一次看流星雨的朋友用的中文科普网站。首页从四季星空讲到流星雨如何形成、如何辨认辐射点、如何挑观测时间以及怎样拍摄。页面底部按场次折叠，收录了 **2026 年双子座流星雨沽源实地计划**和 **2026 年英仙座流星雨教学示例**。双子座有独立详页，方便现场直接查方位和时段。
+Stars 是给第一次看流星雨的朋友用的中文科普网站。首页从四季星空讲到流星雨如何形成、如何辨认辐射点、如何挑观测时间以及怎样拍摄。页面底部按场次折叠，收录了 **2026 年 12 月 12 日晚至 13 日凌晨的双子座流星雨沽源实地计划**和 **2026 年英仙座流星雨教学示例**。双子座有独立详页，方便现场直接查方位和时段。
 
 ## 访问入口与当前状态
 
@@ -12,7 +12,7 @@ Stars 是给第一次看流星雨的朋友用的中文科普网站。首页从�
 | GitHub Pages | [cheeee00.github.io/Stars](https://cheeee00.github.io/Stars/) | 备用网页入口，随发布分支更新 |
 | GitHub 分支与评审 | [`guide/observation-pages`](https://github.com/Cheeee00/Stars/tree/guide/observation-pages) · [草稿 PR #1](https://github.com/Cheeee00/Stars/pull/1) | 网页源码、后续改动和评审 |
 
-截至 2026 年 12 月 1 日，Cloudflare Pages 项目名为 **`stars`**，生产分支为 **`guide/observation-pages`**，线上代码提交为 [`f268ecf`](https://github.com/Cheeee00/Stars/commit/f268ecffd1dfcc336c822eb631e532f20aace8b7)。自定义域名与 HTTPS 证书已生效。Cloudflare Pages 托管静态文件，DNS 中 `stars.orange0323.dpdns.org` 指向 `stars-17x.pages.dev`。私人 Portal 使用自己的 Tunnel 和 Access 登录。首次上线时，中国大陆六个公网测试节点有五个返回 HTTP 200，一个长沙节点未完成请求。这是当时的抽样结果。GitHub Pages 的发布源为同一分支的根目录。草稿 PR 合并并不会自动切换两个站点的发布分支。
+截至 2026 年 12 月 1 日，Cloudflare Pages 项目名为 **`stars`**，生产分支为 **`guide/observation-pages`**。自定义域名与 HTTPS 证书已生效。Cloudflare Pages 托管静态文件，DNS 中 `stars.orange0323.dpdns.org` 指向 `stars-17x.pages.dev`。私人 Portal 使用自己的 Tunnel 和 Access 登录。首次上线时，中国大陆六个公网测试节点有五个返回 HTTP 200，一个长沙节点未完成请求。这是当时的抽样结果。GitHub Pages 的发布源为同一分支的根目录。草稿 PR 合并并不会自动切换两个站点的发布分支。
 
 ## 仓库里有什么
 
@@ -26,7 +26,7 @@ Stars 是给第一次看流星雨的朋友用的中文科普网站。首页从�
 | [`meteors.js`](meteors.js) / [`meteors.css`](meteors.css) | 依次演示颗粒释放、分散、地球穿越颗粒带和大气发光。另一组图切换侧视与地面仰视，显示轨迹反向延长线 |
 | [`photo.js`](photo.js) / [`photo.css`](photo.css) | 白天流云与夜间星空共用曝光时间轴，包含拍摄用时、帧率、占空比、延时／星轨对照，以及曝光空档会漏掉流星的模拟 |
 | [`observations/2026-geminids.html`](observations/2026-geminids.html) / [`geminids.js`](observations/geminids.js) / [`geminids.css`](observations/geminids.css) | 沽源详页。地平星图随当地时间更新方位角、高度角与推荐视野，并联动当夜时间轴 |
-| [`observations/geminids-zhr.png`](observations/geminids-zhr.png) | 12 月 7—21 日活动图，区分 2004 年目视实测和 IMO 的 2026 年预计极大 |
+| [`observations/geminids-zhr.png`](observations/geminids-zhr.png) | 北京时间与 ZHR 曲线，含 12 月 7—21 日总览及观测夜放大图，区分 2004 年目视实测和 IMO 的 2026 年预计极大 |
 | [根目录微信验证 TXT](3f3491d6a0d5a09814ea13ff46146835.txt) | 微信恢复申请用的公开域名验证文件 |
 | [`meteor-observation-guide`](.agents/skills/meteor-observation-guide/SKILL.md) | 给下一位维护者或 Codex 的场次新增提示词、查证步骤和验收清单 |
 
