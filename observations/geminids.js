@@ -44,6 +44,10 @@
     return points.map((p, index) => (index ? 'L' : 'M') + p.map(n => n.toFixed(2)).join(' ')).join(' ');
   }
 
+  function altitudePoint(minutes, altitude) {
+    return [46 + minutes / 480 * 280, 118 - altitude / 90 * 102];
+  }
+
   function node(name, attributes, parent) {
     const element = document.createElementNS(svgNS, name);
     for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -57,8 +61,14 @@
     node('path', { d: path(coords), stroke: az % 30 ? '#47616b' : '#94b0ba' }, dialTicks);
   }
   const track = [];
-  for (let t = 0; t <= 480; t += 5) track.push(plot(radiantAt(t)));
+  const altitudeTrack = [];
+  for (let t = 0; t <= 480; t += 5) {
+    const position = radiantAt(t);
+    track.push(plot(position));
+    altitudeTrack.push(altitudePoint(t, position.alt));
+  }
   get('radiant-track').setAttribute('d', path(track));
+  get('altitude-curve').setAttribute('d', path(altitudeTrack));
 
   // Bright reference stars, approximate equatorial coordinates (degrees).
   // Farther from the horizon than the rounding precision required for finding Gemini.
@@ -137,6 +147,12 @@
     get('dial-gaze').textContent = '看流星可转向' + directionName(gazeBearing) + '，仰角约 40°。图中蓝区距辐射点约 50°，也可另选更暗的天区。';
     const timelineX = 45 + (180 + minutes) / 660 * 282;
     get('night-cursor').setAttribute('d', 'M' + timelineX + ' 10V96');
+    const [altitudeX, altitudeY] = altitudePoint(minutes, radiant.alt);
+    get('altitude-cursor').setAttribute('d', 'M' + altitudeX + ' 16V118');
+    const altitudeMarker = get('altitude-marker');
+    altitudeMarker.setAttribute('cx', altitudeX);
+    altitudeMarker.setAttribute('cy', altitudeY);
+    get('altitude-readout').value = day + ' 日 ' + clock + ' · ' + Math.round(radiant.alt) + '°';
   }
 
   let timer;

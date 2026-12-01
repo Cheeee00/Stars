@@ -46,6 +46,11 @@
 .gem-details p,.gem-prep article p {font-size:.93rem}
 .gem-guide .gem-nightline,.gem-guide .gem-plot {margin:20px 0 15px;background:#111c2b;border:1px solid var(--line);border-radius:12px;padding:clamp(10px,2vw,22px)}
 .gem-nightline svg {display:block;width:100%;max-height:225px}
+.gem-altitude-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.gem-altitude-head h3,.gem-height-explanation h3 {font-size:1.05rem}
+.gem-altitude-head output {font-size:.9rem;color:#f1c582;font-variant-numeric:tabular-nums}
+.gem-height-explanation {margin-top:20px;max-width:72ch}
+.gem-height-explanation h3 {margin-bottom:8px}
 .gem-plot img {display:block;width:100%;height:auto}
 .gem-guide figcaption {line-height:1.7;border-top:1px solid var(--line);padding:12px 0 0}
 .gem-prep {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:16px}
