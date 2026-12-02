@@ -12,6 +12,39 @@
   <script src="seasons.js" defer></script>
   <script src="meteors.js" defer></script>
   <script src="photo.js" defer></script>
+
+  <style>
+    #solar-geometry,#solar-year { margin-top:1.25rem; }
+    .sg-intro { padding:0 1.25rem 1rem; color:var(--muted); font-size:.92rem; }
+    .sg-views { display:grid; grid-template-columns:1fr 1fr; background:#0b1828; border-block:1px solid #293e51; }
+    .sg-view { min-width:0; padding:.65rem; }
+    .sg-view + .sg-view { border-left:1px solid #293e51; }
+    .sg-view h4 { color:#e4bd83; font-size:.95rem; margin:.35rem .5rem; }
+    .sg-view svg,.sg-chart svg { display:block; width:100%; height:auto; margin:auto; font-family:inherit; }
+    .sg-view svg { max-width:460px; }
+    .sg-chart { padding:.5rem 1rem; }
+    .sg-chart svg { max-width:780px; }
+    .sg-control { padding:.8rem 1.25rem; }
+    .sg-control input[type=range] { width:100%; margin:.6rem 0; display:block; }
+    .sg-row { display:flex; justify-content:space-between; gap:.5rem; align-items:baseline; }
+    .sg-row output { color:#efcb93; font-variant-numeric:tabular-nums; }
+    .sg-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:.75rem; padding:0 1.25rem 1rem; }
+    .sg-stats div { border-top:1px solid #33485c; padding-top:.6rem; min-width:0; }
+    .sg-stats small { display:block; font-size:.78rem; }
+    .sg-stats output { display:block; font-size:clamp(1.2rem,3vw,1.7rem); font-variant-numeric:tabular-nums; line-height:1.35; }
+    .sg-blue { color:#81c9ef; } .sg-gold { color:#f2c477; } .sg-purple { color:#d0a9ef; }
+    .sg-legend { display:flex; flex-wrap:wrap; gap:.4rem .9rem; padding:.25rem 1.25rem .9rem; font-size:.83rem; color:#c5d5e4; }
+    .sg-legend label { display:inline-flex; align-items:center; gap:.3rem; cursor:pointer; }
+    .sg-legend i { width:20px; border-top:2px dashed #81b9e9; display:inline-block; }
+    .sg-legend .sg-current { border-top:3px solid #f2c477; }
+    .sg-divider { border:0; border-top:1px solid #33485c; margin:0 1.25rem; }
+    .sg-angle-title { margin:.5rem 1.25rem 0; color:#c8d9e8; font-size:.95rem; }
+    @media(max-width:650px) {
+      .sg-views { grid-template-columns:1fr; } .sg-view + .sg-view { border-left:0; border-top:1px solid #293e51; }
+      .sg-view { padding:.35rem; } .sg-control,.sg-intro,.sg-stats,.sg-legend { padding-inline:.9rem; }
+      .sg-chart { padding:.25rem; }
+    }
+  </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -129,6 +162,70 @@
     <p>以中国北方中纬度为例，春夜可以找狮子座和室女座星系群；夏夜沿夏季大三角向南寻找银河；秋夜可用飞马座四边形定位仙女座星系；冬夜有猎户座、昴星团和冬季大六边形。暗弱星系和星云还需要暗空，有些目标要借助双筒镜或望远镜。</p>
     <p>点“冬至”，图中金线连接六颗亮星：五车二、北河三、南河三、天狼星、参宿七和毕宿五。猎户座的参宿四在六边形里面。冬天也能看到较淡的银河；冬夜长，亮星醒目，实际透明度仍取决于云雾、湿度和光污染。</p>
   </details>
+
+  <figure class="season-lab" id="solar-geometry" aria-labelledby="sg-title">
+    <h3 id="sg-title">太阳与北极星的高度角关系</h3>
+    <p class="sg-intro">固定北天极方向，改变纬度就改变当地地平线；改变日期就改变太阳赤纬。两个滑块独立，均以当地太阳正午为准。</p>
+    <div class="sg-views">
+      <div class="sg-view">
+        <h4>地球剖面 · 当地地平线</h4>
+        <svg id="sg-earth" viewBox="0 0 360 328" role="img" aria-label="地球剖面、当地地平线与太阳及北极星高度角"></svg>
+      </div>
+      <div class="sg-view">
+        <h4>方向夹角 · 为什么会有 90° ± 黄赤交角？</h4>
+        <svg id="sg-directions" viewBox="0 0 360 328" role="img" aria-label="北向自转轴与朝向太阳方向、太阳光传播方向的两个互补角"></svg>
+      </div>
+    </div>
+    <div class="sg-control">
+      <div class="sg-row"><label for="sg-lat">轴一：观测者纬度</label><output id="sg-lat-value" for="sg-lat sg-year-lat">41.67° N</output></div>
+      <input id="sg-lat" type="range" min="0" max="90" step=".01" value="41.67">
+      <div class="season-actions" role="group" aria-label="选择纬度">
+        <button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="23.44">北回归线</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="66.56">北极圈</button><button type="button" data-sg-lat="90">北极</button>
+      </div>
+      <div class="sg-row"><label for="sg-day">轴二：一年中的时间</label><output id="sg-day-value" for="sg-day">6 月 21 日</output></div>
+      <input id="sg-day" type="range" min="1" max="365" step="1" value="172">
+      <div class="season-actions" role="group" aria-label="选择代表日期">
+        <button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button>
+        <button type="button" id="sg-play" aria-pressed="false">播放全年</button>
+      </div>
+    </div>
+    <div class="sg-stats">
+      <div><small>北极星高度角（近似）</small><output id="sg-polar" class="sg-blue">41.67°</output></div>
+      <div><small>正午太阳高度角</small><output id="sg-sun-alt" class="sg-gold">71.77°</output></div>
+      <div><small>太阳赤纬 δ（随日期变化）</small><output id="sg-dec">+23.44°</output></div>
+      <div><small>黄赤交角 ε（全年固定）</small><output>23.44°</output></div>
+      <div><small>北极星与太阳视方向夹角 90°−δ</small><output id="sg-view-angle" class="sg-gold">66.56°</output></div>
+      <div><small>北向轴与太阳光传播夹角 90°+δ</small><output id="sg-ray-angle" class="sg-purple">113.44°</output></div>
+    </div>
+    <figcaption>北极星近似北天极，太阳方向与光线传播方向相反。因此夏至：传播夹角 90°+ε=113.44°；冬至：90°−ε=66.56°；春秋分：90°。黄赤交角本身不随季节变化，变化的是太阳赤纬（−ε 至 +ε）。剖面采用当地正午子午面，忽略大气折射；负高度表示在地平线以下。</figcaption>
+  </figure>
+  <figure class="season-lab" id="solar-year" aria-labelledby="sy-title">
+    <h3 id="sy-title">不同纬度的四季正午太阳高度</h3>
+    <div class="sg-control">
+      <div class="sg-row"><label for="sg-year-lat">观测地点纬度</label><output id="sg-year-lat-value" for="sg-year-lat">41.67° N</output></div>
+      <input id="sg-year-lat" type="range" min="0" max="90" step=".01" value="41.67">
+    </div>
+    <div class="sg-chart"><svg id="sg-alt-chart" viewBox="0 0 430 272" role="img" aria-label="全年太阳正午高度，橙色为当前纬度，五条蓝色虚线为参考纬度"></svg></div>
+    <div class="sg-legend" role="group" aria-label="显示或隐藏参考纬度">
+      <span><i class="sg-current"></i> 当前纬度</span>
+      <label><input type="checkbox" data-sg-ref="0" checked><i></i>赤道 0°</label>
+      <label><input type="checkbox" data-sg-ref="23.44" checked><i></i>北回归线 23.44°</label>
+      <label><input type="checkbox" data-sg-ref="45" checked><i></i>北纬 45°</label>
+      <label><input type="checkbox" data-sg-ref="66.56" checked><i></i>北极圈 66.56°</label>
+      <label><input type="checkbox" data-sg-ref="90" checked><i></i>北极 90°</label>
+    </div>
+    <div class="sg-stats">
+      <div><small>夏至</small><output id="sg-summer" class="sg-gold"></output></div>
+      <div><small>春秋分</small><output id="sg-equinox"></output></div>
+      <div><small>冬至</small><output id="sg-winter"></output></div>
+    </div>
+    <div class="sg-control"><button id="sg-reset" type="button">恢复沽源纬度及参考线</button></div>
+    <hr class="sg-divider">
+    <h4 class="sg-angle-title">全年方向夹角与黄赤交角</h4>
+    <div class="sg-chart"><svg id="sg-angle-chart" viewBox="0 0 430 235" role="img" aria-label="全年太阳光传播夹角和太阳视方向夹角，以及固定黄赤交角的上下限"></svg></div>
+    <div class="sg-legend"><span class="sg-purple">━━ 光线传播方向：90°+δ</span><span class="sg-gold">┅┅ 朝向太阳：90°−δ</span></div>
+    <figcaption>两个图共享纬度和日期；竖向标记为上图所选日期。高度公式 h=90°−|纬度−太阳赤纬|。采用 2026 年四节气代表日期分段插值的太阳黄经模型，并由黄赤交角 23.44° 计算赤纬，非精密星历。赤道在春秋分太阳最高，北回归线在夏至太阳直射，北极圈是理想几何极夜分界。</figcaption>
+  </figure>
 </section>
 <section id="meteors" class="meteor-lesson" aria-labelledby="mt-title">
   <div class="section-head">
@@ -432,6 +529,125 @@
   if (['#field', '#brief'].includes(location.hash)) {
     location.replace('observations/2026-geminids.html' + location.hash);
   }
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const root = $('solar-geometry');
+  if (!root) return;
+  const rad = Math.PI/180, eps = 23.44;
+  const nodes = [[-9,-90],[79,0],[172,90],[266,180],[356,270],[444,360]];
+  const seasons = [[79,'春分'],[172,'夏至'],[266,'秋分'],[356,'冬至']];
+  const refs = Array.from(document.querySelectorAll('[data-sg-ref]'));
+  const blue='#81c9ef', gold='#f2c477', purple='#d0a9ef', ink='#d5e3ef', muted='#9ab3cd';
+  let lat=41.67, day=172, timer;
+  const dec = d => {
+    const i=nodes.findIndex((p,i)=>i<nodes.length-1 && d>=p[0] && d<=nodes[i+1][0]);
+    const a=nodes[i], b=nodes[i+1];
+    const L=a[1]+(d-a[0])/(b[0]-a[0])*(b[1]-a[1]);
+    return Math.asin(Math.sin(L*rad)*Math.sin(eps*rad))/rad;
+  };
+  const altitude=(v,d)=>90-Math.abs(v-dec(d));
+  const fmt=v=>(Math.abs(v)<.005?0:v).toFixed(2)+'°';
+  const signed=v=>(v>.005?'+':'')+fmt(v);
+  const text=(x,y,s,c=ink,anchor='start',size=11)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+c+'">'+s+'</text>';
+  const pt=(x,y,a,r)=>[x+r*Math.cos(a*rad),y-r*Math.sin(a*rad)];
+  const line=(p,q,c,w=1.5,extra='')=>'<path d="M'+p.join(' ')+' L'+q.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+  const arc=(x,y,a,b,r,c,w=2)=>Math.abs(a-b)<.001?'': '<path d="M'+pt(x,y,a,r).join(' ')+' A'+r+' '+r+' 0 '+(Math.abs(b-a)>180?1:0)+' '+(b<a?1:0)+' '+pt(x,y,b,r).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+  const circle=(x,y,r,c,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+extra+'/>';
+  const marker=(id,c)=>'<marker id="'+id+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="'+c+'"/></marker>';
+  const bg=(h)=>'<rect width="360" height="'+h+'" rx="8" fill="#0b1828"/>';
+  const mark=id=>'marker-end="url(#'+id+')"';
+  function earth(delta,h) {
+    const cx=125,cy=193,R=68;
+    const [x,y]=pt(cx,cy,lat,R), base=delta>lat?lat+90:lat-90;
+    const n=pt(x,y,lat+90,91), s=pt(x,y,lat-90,91);
+    let svg='<defs><radialGradient id="sg-globe" cx=".35" cy=".35" r=".7"><stop stop-color="#32799b"/><stop offset="1" stop-color="#17374e"/></radialGradient>'+marker('sg-north-arrow',blue)+marker('sg-sun-arrow',gold)+'</defs>'+bg(328);
+    svg+=circle(cx,cy,R,'url(#sg-globe)','stroke="#6693b6"');
+    svg+=line([cx,43],[cx,280],blue,1,'stroke-dasharray="4 5" opacity=".55"')+line([32,cy],[211,cy],muted,1,'stroke-dasharray="4 5"');
+    svg+=text(cx-9,cy-R-7,'北极',muted,'end')+text(28,cy+16,'赤道',muted)+text(cx,cy+24,'地球',ink,'middle',13);
+    svg+=line([cx,cy],pt(cx,cy,lat,R+32),muted,1.3,'stroke-dasharray="4 4"')+arc(cx,cy,0,lat,25,muted,1.3);
+    svg+=text(cx+37*Math.cos(lat*rad/2),cy-37*Math.sin(lat*rad/2)+3,fmt(lat),muted,'middle',10);
+    svg+=line(n,s,ink,1.6)+text(n[0],n[1]-5,'北',ink,'middle',10)+text(s[0],s[1]+12,'南',ink,'middle',10);
+    svg+=line([x,y],[x,35],blue,2,mark('sg-north-arrow'));
+    svg+=line([x,y],pt(x,y,delta,136),gold,2.2,mark('sg-sun-arrow')+(h<0?' stroke-dasharray="5 4"':''));
+    svg+=arc(x,y,lat+90,90,27,blue,2.2)+arc(x,y,base,delta,41,gold,2.2);
+    const pa=pt(x,y,90+lat/2,42),ha=pt(x,y,(base+delta)/2,57);
+    svg+=text(pa[0]-4,pa[1]-3,fmt(lat),blue,'end',11)+text(ha[0]+4,ha[1]+4,fmt(h),gold,base>90?'end':'start',11);
+    svg+=circle(x,y,4.3,'#fff')+text(x+8,y+16,'观测者',ink,'start',10);
+    svg+=line([13,15],[32,15],blue,2)+text(38,19,'北极星方向',blue)+line([203,15],[222,15],gold,2)+text(228,19,'朝向太阳',gold);
+    svg+=line([18,303],[39,303],ink,2)+text(45,307,'当地地平线',ink)+text(343,307,h<0?'太阳在地平线下':Math.abs(lat-delta)<.01?'太阳直射天顶':delta>lat?'正午太阳在北侧':'正午太阳在南侧',gold,'end');
+    $('sg-earth').innerHTML=svg;
+  }
+  function directions(delta) {
+    const x=180,y=154;
+    let svg='<defs>'+marker('sg-axis-arrow',blue)+marker('sg-view-arrow',gold)+marker('sg-ray-arrow',purple)+'</defs>'+bg(328);
+    svg+=line([19,y],[341,y],muted,1,'stroke-dasharray="4 4" opacity=".65"');
+    svg+=line([x,y],[x,32],blue,2,mark('sg-axis-arrow'))+text(x,22,'北极星 / 北向自转轴',blue,'middle',12);
+    svg+=line([x,y],pt(x,y,eps,145),muted,1,'stroke-dasharray="3 5"')+line([x,y],pt(x,y,-eps,145),muted,1,'stroke-dasharray="3 5"');
+    svg+=text(342,91,'+ε 夏至',muted,'end',10)+text(342,225,'−ε 冬至',muted,'end',10);
+    svg+=line([x,y],pt(x,y,delta,145),gold,2.2,mark('sg-view-arrow'));
+    svg+=line([x,y],pt(x,y,delta+180,145),purple,2.2,mark('sg-ray-arrow'));
+    svg+=arc(x,y,90,delta,50,gold,2.1)+arc(x,y,90,delta+180,75,purple,2.1)+arc(x,y,0,delta,110,muted,1.5);
+    const a=pt(x,y,(90+delta)/2,63),b=pt(x,y,(270+delta)/2,90);
+    svg+=text(a[0]+5,a[1]+3,fmt(90-delta),gold,'start',12)+text(b[0]-3,b[1]-3,fmt(90+delta),purple,'end',12);
+    svg+=circle(x,y,4,'#e3edf5')+text(x+5,y+17,'赤道面',muted,'start',10)+text(340,244,'太阳赤纬 δ = '+signed(delta),muted,'end',11);
+    svg+=line([19,264],[39,264],gold,2)+text(46,268,'朝向太阳：90°−δ',gold);
+    svg+=line([19,285],[39,285],purple,2)+text(46,289,'光线传播：90°+δ',purple);
+    svg+=text(180,313,'黄赤交角 ε = 23.44°（固定）；虚线为太阳方向极限',ink,'middle',10);
+    $('sg-directions').innerHTML=svg;
+  }
+  const X=d=>34+(d-1)*341/364;
+  const poly=(fn,Y,c,w,dash='')=>'<polyline points="'+Array.from({length:365},(_,i)=>X(i+1).toFixed(2)+','+Y(fn(i+1)).toFixed(2)).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" fill="none" '+dash+'/>';
+  const grid=(ticks,Y,bottom)=>ticks.map(h=>line([34,Y(h)],[375,Y(h)],muted,h===0?1.2:.65,'stroke-dasharray="3 4" opacity="'+(h===0?.85:.45)+'"')+text(29,Y(h)+3,fmt(h).replace('.00',''),muted,'end',10)).join('')+seasons.map(([d,n])=>line([X(d),14],[X(d),bottom],muted,.7,'stroke-dasharray="3 4" opacity=".25"')+text(X(d),bottom+15,n,ink,d===356?'end':'middle',11)).join('');
+  function chart() {
+    const Y=h=>15+(90-h)*1.82;
+    let svg=grid([-30,0,30,60,90],Y,Y(-30));
+    for (const r of refs) if(r.checked){
+      const v=+r.dataset.sgRef;
+      svg+=poly(d=>altitude(v,d),Y,'#81b9e9',1.4,'stroke-dasharray="5 4" opacity=".83"');
+      svg+=text(380,Y(altitude(v,365))+3,v+'°','#81b9e9','start',9);
+    }
+    svg+=poly(d=>altitude(lat,d),Y,gold,2.8);
+    svg+=seasons.map(([d])=>circle(X(d),Y(altitude(lat,d)),3.2,gold)).join('');
+    svg+=line([X(day),15],[X(day),Y(-30)],ink,1,'stroke-dasharray="2 3" opacity=".65"')+circle(X(day),Y(altitude(lat,day)),4,gold,'stroke="#0b1828"');
+    svg+=text(205,268,'一年中的时间 · 当地太阳正午',muted,'middle',10);
+    $('sg-alt-chart').innerHTML=svg;
+    const A=h=>15+(120-h)*2.9;
+    svg=grid([60,90,120],A,A(60));
+    for(const v of [90+eps,90-eps])svg+=line([34,A(v)],[375,A(v)],muted,1,'stroke-dasharray="4 4"')+text(380,A(v)+3,fmt(v),muted,'start',9);
+    svg+=poly(d=>90+dec(d),A,purple,2.5)+poly(d=>90-dec(d),A,gold,1.8,'stroke-dasharray="5 4"');
+    svg+=line([X(day),15],[X(day),A(60)],ink,1,'stroke-dasharray="2 3" opacity=".65"')+circle(X(day),A(90+dec(day)),3.5,purple)+circle(X(day),A(90-dec(day)),3.5,gold);
+    svg+=text(205,228,'一年中的时间 · 夹角与观测纬度无关',muted,'middle',10);
+    $('sg-angle-chart').innerHTML=svg;
+  }
+  function paint(){
+    const delta=dec(day),h=altitude(lat,day),date=new Date(Date.UTC(2026,0,day));
+    $('sg-lat').value=$('sg-year-lat').value=String(lat);
+    $('sg-day').value=String(day);
+    $('sg-lat-value').value=$('sg-year-lat-value').value=fmt(lat)+' N';
+    $('sg-day-value').value=(date.getUTCMonth()+1)+' 月 '+date.getUTCDate()+' 日';
+    $('sg-polar').value=fmt(lat); $('sg-sun-alt').value=fmt(h);
+    $('sg-dec').value=signed(delta); $('sg-view-angle').value=fmt(90-delta); $('sg-ray-angle').value=fmt(90+delta);
+    $('sg-summer').value=fmt(altitude(lat,172)); $('sg-equinox').value=fmt(altitude(lat,79)); $('sg-winter').value=fmt(altitude(lat,356));
+    document.querySelectorAll('[data-sg-lat]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgLat===lat)));
+    document.querySelectorAll('[data-sg-day]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgDay===day)));
+    earth(delta,h); directions(delta); chart();
+  }
+  function stop(){clearInterval(timer);timer=undefined;$('sg-play').textContent='播放全年';$('sg-play').setAttribute('aria-pressed','false');}
+  for(const id of ['sg-lat','sg-year-lat']) $(id).addEventListener('input',e=>{lat=+e.target.value;paint();});
+  $('sg-day').addEventListener('input',e=>{stop();day=+e.target.value;paint();});
+  document.querySelectorAll('[data-sg-lat]').forEach(b=>b.addEventListener('click',()=>{lat=+b.dataset.sgLat;paint();}));
+  document.querySelectorAll('[data-sg-day]').forEach(b=>b.addEventListener('click',()=>{stop();day=+b.dataset.sgDay;paint();}));
+  refs.forEach(r=>r.addEventListener('change',chart));
+  $('sg-reset').addEventListener('click',()=>{lat=41.67;refs.forEach(r=>r.checked=true);paint();});
+  $('sg-play').addEventListener('click',()=>{if(timer!==undefined){stop();return;} $('sg-play').textContent='暂停播放';$('sg-play').setAttribute('aria-pressed','true');timer=setInterval(()=>{day=day%365+1;paint();},85);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting)stop();}).observe(root);
+  paint();
+})();
 </script>
 </body>
 </html>
