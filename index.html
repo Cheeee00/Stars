@@ -1,37 +1,676 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1020"><title>冬日星空 · 沽源双子座流星雨观测指南</title><style>
-:root{color-scheme:dark;--bg:#090f1b;--panel:#111c2b;--line:#263649;--ink:#edf1f5;--muted:#a8b8c9;--accent:#e5bc86;--blue:#90b9e4}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-underline-offset:4px}button,input,select{font:inherit}button,select{background:#17283b;border:1px solid #41546c;color:var(--ink);border-radius:7px;padding:8px 14px;cursor:pointer}button:hover{background:#253d55}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}h1,h2,h3,p{margin:0}p+p{margin-top:12px}h2{font-size:clamp(26px,4vw,43px);line-height:1.3;letter-spacing:-.035em}h3{font-size:20px;line-height:1.45;margin-bottom:10px}small,.muted,figcaption{color:var(--muted);font-size:13px}figcaption{padding:12px 0 0}figure{margin:0}nav{position:sticky;top:0;z-index:10;background:#090f1bee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav-inner{max-width:1120px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{color:var(--accent);font-size:13px;white-space:nowrap;letter-spacing:.12em}.navlinks{display:flex;gap:20px;overflow:auto;white-space:nowrap}.navlinks a{text-decoration:none;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}.hero{position:relative;min-height:570px;display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}.hero canvas{position:absolute;width:100%;height:100%;inset:0}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090f1be8,#090f1b60 70%,transparent),linear-gradient(0deg,#090f1b,transparent 45%);pointer-events:none}.hero-inner{position:relative;z-index:1;width:min(1120px,100%);margin:auto;padding:72px 24px}.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:700}.hero h1{font-size:clamp(46px,8vw,92px);font-weight:650;line-height:1.11;letter-spacing:-.055em;margin:18px 0}.hero h1 span{display:block;color:#b4c5d9;font-size:.48em;letter-spacing:.02em;margin-top:15px}.hero p{max-width:550px;color:#c0cedd;font-size:17px}.trip{display:flex;gap:12px 28px;flex-wrap:wrap;margin-top:32px;color:var(--accent);font-size:14px}.wrap{max-width:1120px;margin:auto;padding:0 24px}section{padding:76px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;gap:12px;margin-bottom:30px}.section-head p{max-width:760px;color:var(--muted)}.grid2,.grid3,.grid4{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{background:linear-gradient(145deg,#142132,#101927);border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0}.panel p{color:#c3cfdb}.space{margin-top:18px}.svg{width:100%;height:auto;display:block;background:#0a1424;border-radius:9px}svg text{font-family:inherit}canvas.scene{width:100%;height:auto;display:block;border-radius:9px;background:#091222}.number{font-size:clamp(22px,3vw,35px);font-weight:650;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}.stat{border-top:1px solid var(--line);padding-top:15px}.quote{font-size:clamp(23px,4vw,36px);color:var(--accent);font-weight:550;letter-spacing:.05em;margin-bottom:18px}.callout{border-left:3px solid var(--accent);padding:13px 18px;background:#e5bc8609;margin-top:18px;color:#d8e0e8}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.controls label{flex:1;min-width:150px}.controls output{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650}.range-label{display:flex;justify-content:space-between;gap:10px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:430px}td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}td:nth-child(2),td:nth-child(3){font-variant-numeric:tabular-nums}.tag{font-size:12px;color:var(--accent);letter-spacing:.1em}.split-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.split-title h3{margin:0}.bar{height:10px;background:#27364b;border-radius:3px;overflow:hidden;margin:5px 0 13px}.bar i{display:block;height:100%;background:#d6a96e;transition:width .15s}.bar.night i{background:#8eabe0}.checklist{padding-left:1.3em;margin:0}.checklist li{margin:7px 0;color:#c3cfdb}.sources a{display:block;margin:8px 0;overflow-wrap:anywhere}.footer{padding:32px 0 50px;color:var(--muted);font-size:13px}.step b{display:block;color:var(--accent);font-size:13px;margin-bottom:8px}.step h3{font-size:17px}.step p{font-size:14px}.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.field{margin:10px 0 18px}.field label{display:block;color:var(--muted);font-size:13px}.result{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.result strong{display:block;font-size:23px;color:var(--accent);font-variant-numeric:tabular-nums}.caption-top{margin:8px 0 0}.nav-progress{height:2px;background:var(--accent);width:0;position:absolute;bottom:0;left:0}.inline-link{font-size:13px}@media(max-width:720px){.nav-inner{padding:10px 16px;gap:10px}.brand{font-size:11px}.navlinks{gap:13px}.navlinks a{font-size:12px}.hero{min-height:490px}.hero-inner,.wrap{padding-left:16px;padding-right:16px}section{padding:48px 0}.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.stack-mobile{grid-template-columns:1fr}.panel{padding:14px}.hero p{font-size:15px}.controls{gap:8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}@media print{nav,.controls,button,input{display:none}body{background:white;color:black}.panel{background:white;border-color:#ccc}.panel p,.muted,figcaption,.section-head p{color:#444}.hero{min-height:240px}.hero:after,.hero canvas{display:none}.hero h1,.hero h1 span,.hero p{color:#111}section{padding:24px 0;break-inside:avoid}.number,.quote,.eyebrow{color:#73552e}}
-</style></head><body><nav><div class="nav-inner"><div class="brand">✦ GUYUAN / 2026</div><div class="navlinks"><a href="#seasons">四季星空</a><a href="#meteors">流星雨</a><a href="#photo">星空摄影</a><a href="#field">观测计划</a></div></div><div class="nav-progress" id="progress"></div></nav>
-<header class="hero"><canvas id="heroSky" aria-label="程序绘制的冬夜流星星空"></canvas><div class="hero-inner"><div class="eyebrow">FIELD NOTES / 01 · GEMINIDS</div><h1>冬日星空<span>沽源双子座流星雨观测指南</span></h1><p>从四季星空的变化，到一颗流星的诞生，再到相机如何记录时间。带着一点天文学，去看一场冬天的流星雨。</p><div class="trip"><span>2026.12.11 — 12.12</span><span>河北 · 沽源</span><span>北半球冬季星空</span></div><p class="muted" style="margin-top:20px;font-size:12px">封面为程序绘制的星空插画，并非实地照片。</p></div></header>
-<main class="wrap"><section id="seasons"><div class="section-head"><div class="eyebrow">01 / THE SEASONAL SKY</div><h2>为什么夏观银河，冬观繁星？</h2><p>星空不是固定的背景。地球围绕太阳公转，同一地点在不同季节的夜晚，会面向不同的宇宙方向。</p></div><div class="quote">春观星系，夏观银河，秋观星团，冬观繁星。</div><p class="muted">这是一句方便记忆的口诀，而不是严格的观测分类。这里以中国北方中纬度为参考。</p>
-<div class="grid2 space"><figure class="panel"><canvas class="scene" id="summer" width="520" height="300" aria-label="夏季银河示意"></canvas><figcaption>夏季银河 · 银心方向，星云与尘埃带更显著（程序示意）。</figcaption></figure><figure class="panel"><canvas class="scene" id="winter" width="520" height="300" aria-label="冬季银河示意"></canvas><figcaption>冬季银河 · 外围方向，银河较淡，亮星醒目（程序示意）。</figcaption></figure></div>
-<div class="grid2 stack-mobile space"><figure class="panel"><div class="split-title"><h3>地球公转与观测方向</h3><span class="tag">交互 01</span></div><svg class="svg" viewBox="0 0 360 280" role="img" aria-label="银河中心和地球的公转示意图"><defs><radialGradient id="gal"><stop stop-color="#fff0c8"/><stop offset=".28" stop-color="#d9a9a3" stop-opacity=".8"/><stop offset=".7" stop-color="#777cb3" stop-opacity=".3"/><stop offset="1" stop-color="#777cb3" stop-opacity="0"/></radialGradient><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#8db7ed"/></marker></defs><g id="galStars"></g><ellipse cx="78" cy="140" rx="112" ry="68" fill="url(#gal)" transform="rotate(-30 78 140)"/><g id="spirals"></g><circle cx="78" cy="140" r="7" fill="#fff0c0"/><text x="78" y="52" fill="#e7d6ba" font-size="12" text-anchor="middle">银河系中心</text><path d="M78 59 V127" stroke="#c1b7ae" stroke-dasharray="3 4"/><circle cx="237" cy="140" r="52" stroke="#65758d" stroke-dasharray="4 4" fill="none"/><circle cx="237" cy="140" r="12" fill="#ffc75c"/><text x="237" y="161" font-size="10" fill="#f4d08a" text-anchor="middle">太阳</text><g id="seasonEarth"><circle r="9" fill="#26354d"/><path d="M0 -9 A9 9 0 0 1 0 9Z" fill="#72a6d6"/><path d="M-13 0 H-59" stroke="#8db7ed" stroke-width="2" marker-end="url(#arrow)"/></g><text x="180" y="252" text-anchor="middle" font-size="11" fill="#a6b8d0" id="seasonSvgLabel">夏季夜晚朝向银心</text></svg><div class="controls"><button id="summerBtn">夏至附近</button><button id="winterBtn">冬至附近</button><button id="seasonPlay" aria-pressed="false">播放公转</button></div><label class="field"><span class="range-label">地球位置 <output id="seasonDate"></output></span><input id="seasonDay" type="range" min="1" max="365" value="172"></label><figcaption>仅示意夜间视线与银心的相对方向；银河盘与地球轨道不在同一平面，尺寸与角度经过简化。</figcaption></figure><div class="panel"><h3>夏季：朝向银河系中心</h3><p>太阳距离银河系中心约 2.6 万光年。北半球夏季夜间，我们能看到人马座方向的明亮银河，沿途有密集恒星、星云与暗尘带。</p><h3 class="space">冬季：朝向银河系外围</h3><p>银心方向接近太阳，夜间主要看到银河外围。冬季银河仍然存在，只是通常更淡。天狼星、参宿七、五车二等亮星十分醒目。</p><h3 class="space">冬季为什么适合观星？</h3><p>除了亮星集中，冬季夜晚更长；在中国北方，干燥晴朗且无霾时，大气透明度也可能较好，但实际条件取决于云量、湿度和光污染。</p></div></div>
-<div class="grid2 stack-mobile space"><figure class="panel"><h3>冬季大六边形</h3><svg class="svg" viewBox="0 0 360 290" role="img" aria-label="冬季大六边形与猎户座示意"><g id="hexStars"></g><path d="M153 28 L278 78 L308 158 L218 245 L89 220 L48 103 Z" fill="#9cbce5" fill-opacity=".04" stroke="#9cbce5" stroke-dasharray="5 5"/><path d="M89 220 L120 156 L154 127 L180 150 L195 210 M120 156 L180 150" fill="none" stroke="#6b819d"/><g id="hexLabels"></g><text x="166" y="193" font-size="12" fill="#a6b8d0">猎户座</text></svg><figcaption>六颗亮星的示意位置，非精密星图；上方不代表实际地平坐标。</figcaption></figure><div class="panel table-wrap"><h3>四季观测重点</h3><table><thead><tr><th>季节</th><th>代表天体</th></tr></thead><tbody><tr><td>春</td><td>狮子座、室女座星系群</td></tr><tr><td>夏</td><td>人马座、天蝎座、夏季大三角</td></tr><tr><td>秋</td><td>仙女座星系、飞马座四边形、双星团</td></tr><tr><td>冬</td><td>冬季大六边形、猎户座星云、昴星团</td></tr></tbody></table><p class="muted caption-top">真正的星座位置还会随观测时刻与纬度变化。</p></div></div></section>
-<section id="meteors"><div class="section-head"><div class="eyebrow">02 / THE GEMINIDS</div><h2>一颗流星的诞生</h2><p>不是恒星掉了下来，而是太阳系中微小的颗粒与地球大气层相遇。</p></div><div class="grid3"><div class="panel"><div class="tag">01 · METEOROID</div><h3>流星体</h3><p>太空中运动的小岩石或尘埃颗粒。</p></div><div class="panel"><div class="tag">02 · METEOR</div><h3>流星</h3><p>高速进入大气层，空气受压加热，颗粒烧蚀，激发物质发光。</p></div><div class="panel"><div class="tag">03 · METEORITE</div><h3>陨石</h3><p>未完全烧蚀、最终落到地面的残余物质。</p></div></div>
-<figure class="panel space"><div class="split-title"><h3>地球为什么每年都会遇到流星雨？</h3><span class="tag">交互 02</span></div><div class="grid2 stack-mobile"><svg class="svg" viewBox="0 0 360 300" role="img" aria-label="地球穿过流星体带的示意"><g id="orbitStars"></g><circle cx="156" cy="146" r="94" fill="none" stroke="#6a86ad" stroke-dasharray="4 4"/><g id="debris"></g><circle cx="156" cy="146" r="26" fill="#e9a441" opacity=".12"/><circle cx="156" cy="146" r="13" fill="#ffc35e"/><text x="156" y="178" text-anchor="middle" font-size="12" fill="#e8ce9b">太阳</text><circle cx="250" cy="146" r="18" fill="#f1bc77" opacity=".12"/><circle cx="250" cy="146" r="13" fill="none" stroke="#edbf84" stroke-dasharray="3 3"/><g id="orbitEarth"><circle r="10" fill="#579bde"/><path d="M-7 -5 L-1 -8 L5 -4 L2 1 L-3 0 L-5 5 L-8 2Z M4 3 L9 0 L6 7 L2 9Z" fill="#82bd96"/><text y="-16" text-anchor="middle" fill="#e2edff" font-size="11">地球</text><g id="meteorSparks" stroke="#ffe1ad" stroke-width="1.8" stroke-linecap="round"><path d="M25 -20 l-11 8 M31 -11 l-11 8 M28 0 l-11 8"/></g></g><text x="252" y="112" font-size="11" fill="#edc99b">流星体带</text><text x="16" y="274" fill="#9cbbe3" font-size="11">虚线圆：地球公转轨道</text></svg><div><p>彗星接近太阳时，冰升华并释放尘埃。颗粒沿轨道分布，形成流星体带。小行星也可能通过其他机制释放物质。</p><p>地球每年绕太阳公转，经过相对稳定的流星体带时，大量颗粒进入大气层，于是形成流星雨。</p><label class="field"><span class="range-label">模拟日期 <output id="orbitDate"></output></span><input id="orbitDay" type="range" min="1" max="365" value="345"></label><div class="controls"><button id="orbitPlay" aria-pressed="false">播放公转</button><button id="orbitTrip">12 月 11 日</button><button id="orbitPeak">12 月 14 日</button></div><div id="orbitStatus" class="callout" aria-live="polite"></div></div></div><figcaption>轨道与流星体分布为原理示意，不是法厄同真实轨道或流量预报；年内可能还有其他交会位置。</figcaption></figure>
-<div class="grid4 space"><div class="panel step"><b>01</b><h3>母体释放物质</h3><p>典型彗星受热释放气体与颗粒。</p></div><div class="panel step"><b>02</b><h3>颗粒沿轨道分散</h3><p>逐渐形成流星体带。</p></div><div class="panel step"><b>03</b><h3>地球进入尘埃带</h3><p>颗粒与地球大量相遇。</p></div><div class="panel step"><b>04</b><h3>大气层发光</h3><p>夜空出现一条条光迹。</p></div></div>
-<div class="panel space"><h3>双子座流星雨的特别之处</h3><p>它的母体是小行星 3200 Phaethon（法厄同），而不是通常的冰质彗星。NASA 的研究显示它近日点的尾迹主要来自钠气体；过去剧烈的物质释放事件可能形成了流星体带，但确切机制仍未确定。</p><div class="grid4 space"><div class="stat"><div class="number">5.1 km</div><small>母体直径，约</small></div><div class="stat"><div class="number">1.4 年</div><small>母体公转周期，约</small></div><div class="stat"><div class="number">35 km/s</div><small>典型入射速度</small></div><div class="stat"><div class="number">150</div><small>典型极大 ZHR（IMO）</small></div></div><p class="muted space">ZHR 是理想条件下的天顶每小时流星数，不等于每个人实际看到的数量。</p><a class="inline-link" href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/" target="_blank" rel="noopener">查看 NASA 流星雨实拍合成原图与法厄同雷达图 ↗</a></div>
-<figure class="panel space"><div class="split-title"><h3>为什么叫「双子座」流星雨？</h3><span class="tag">交互 03</span></div><div class="grid2 stack-mobile"><svg class="svg" viewBox="0 0 360 245" role="img" aria-label="流星雨辐射点透视示意"><g id="radStars"></g><g id="radTrails"></g><g id="radPoint"><circle cx="180" cy="110" r="9" fill="none" stroke="#eab970" stroke-dasharray="3 3"/><circle cx="180" cy="110" r="2.5" fill="#eab970"/><text x="180" y="132" text-anchor="middle" fill="#f5cf92" font-size="12">辐射点</text></g></svg><div><p>流星体群相对于地球的运动方向近乎平行。受透视效应影响，它们看起来从天空中的同一个点向四周飞散——这个点就是辐射点。</p><p>就像汽车向前开时，雪花似乎都从前方同一点飞来。双子座流星雨的辐射点位于双子座附近，因此得名。</p><div class="controls"><button id="radiantToggle" aria-pressed="true">隐藏反向延长线</button><button id="radiantNew">换一组流星</button></div><div class="callout">不必一直盯着双子座。流星可能出现在整个天空，离辐射点稍远的流星轨迹通常更长。</div></div></div><figcaption>流星方向与辐射点示意；并非当晚真实星图或流星分布。</figcaption></figure></section>
-<section id="photo"><div class="section-head"><div class="eyebrow">03 / PHOTOGRAPHING TIME</div><h2>星空摄影：将时间变成影像</h2><p>从白天的间隔拍摄，到夜晚的连续长曝光，再到星轨堆栈。相同的拍摄序列，可以通过不同的处理方式生成不同作品。</p></div>
-<div class="grid2 stack-mobile"><figure class="panel"><h3>白天延时 · 间断采样</h3><canvas class="scene" id="dayScene" width="520" height="240" aria-label="白天山脉云层插画"></canvas><svg class="svg space" viewBox="0 0 360 110" id="dayTimeline" aria-label="白天曝光时间轴"></svg><div class="grid3 space"><div><div class="number">1/100 s</div><small>单张曝光</small></div><div><div class="number">5 s</div><small>拍摄间隙</small></div><div><div class="number">0.2%</div><small>曝光占空比（约）</small></div></div><figcaption>每张曝光很短，中间等待 5 秒。</figcaption></figure><figure class="panel"><h3>夜间延时 · 连续曝光</h3><canvas class="scene" id="nightScene" width="520" height="240" aria-label="冬夜星空插画"></canvas><svg class="svg space" viewBox="0 0 360 110" id="nightTimeline" aria-label="夜间曝光时间轴"></svg><div class="grid3 space"><div><div class="number">20 s</div><small>单张曝光</small></div><div><div class="number">0 s</div><small>拍摄间隙</small></div><div><div class="number">100%</div><small>理想曝光占空比</small></div></div><figcaption>连续收集星光。两个时间轴尺度不同，短曝光线宽有放大。</figcaption></figure></div>
-<div class="panel space"><h3>同样是 10 秒的成片，实际拍摄多久？</h3><p>30 fps × 10 秒 = 300 张照片。拍摄间隙是上一次曝光结束到下一次曝光开始的等待时间；拍摄周期是曝光时间与间隙之和。</p><div class="table-wrap"><table><thead><tr><th>参数</th><th>白天延时</th><th>星空延时</th></tr></thead><tbody><tr><td>曝光时间</td><td>0.01 s</td><td>20 s</td></tr><tr><td>拍摄间隙</td><td>5 s</td><td>0 s</td></tr><tr><td>照片数量</td><td>300</td><td>300</td></tr><tr><td>真实时长（约）</td><td>25 分钟</td><td>100 分钟</td></tr><tr><td>累计曝光</td><td>3 秒</td><td>100 分钟</td></tr><tr><td>时间压缩倍率（约）</td><td>150×</td><td>600×</td></tr></tbody></table></div><div class="callout">相同视频帧数下，决定真实拍摄时长的是拍摄周期，而不是拍摄间隙本身。因此按这组参数，夜间实际覆盖的时间约是白天的四倍。如果白天拍摄间隙超过 20 秒左右，结论就会反过来。</div></div>
-<div class="panel space"><div class="split-title"><h3>延时摄影计算器</h3><span class="tag">交互 04</span></div><div class="grid2"><label class="field"><span class="range-label">成片时长 <output id="videoSecOut"></output></span><input id="videoSec" type="range" min="1" max="60" value="10"></label><div class="field"><label for="fps">输出视频帧率</label><select id="fps"><option>24</option><option>25</option><option selected>30</option><option>60</option></select></div></div><div class="stat"><small>所需照片数量</small><div class="number" id="frameCount"></div></div><div class="grid2 stack-mobile space"><div><h3>☀ 白天延时</h3><div class="field"><label for="dayExp">单张曝光时间</label><select id="dayExp"><option value="0.001">1/1000 秒</option><option value="0.01" selected>1/100 秒</option><option value="0.1">1/10 秒</option><option value="1">1 秒</option></select></div><label class="field"><span class="range-label">拍摄间隙 <output id="dayGapOut"></output></span><input id="dayGap" type="range" min="0" max="60" value="5" step="1"></label><div class="result"><small>真实拍摄时长</small><strong id="dayTotal"></strong><div class="muted" id="dayDetails"></div></div></div><div><h3>☾ 星空延时</h3><label class="field"><span class="range-label">单张曝光 <output id="nightExpOut"></output></span><input id="nightExp" type="range" min="1" max="60" value="20"></label><label class="field"><span class="range-label">拍摄间隙 <output id="nightGapOut"></output></span><input id="nightGap" type="range" min="0" max="60" value="0"></label><div class="result"><small>真实拍摄时长</small><strong id="nightTotal"></strong><div class="muted" id="nightDetails"></div></div></div></div><div class="space"><small>真实时长对比 · 同一比例尺</small><div class="range-label muted"><span>白天</span><span id="dayBarLabel"></span></div><div class="bar"><i id="dayBar"></i></div><div class="range-label muted"><span>夜晚</span><span id="nightBarLabel"></span></div><div class="bar night"><i id="nightBar"></i></div></div><div class="controls"><button id="calcReset">恢复默认参数</button></div><p class="muted space">公式：N = 视频时长 × 帧率；真实时长 = N × 曝光 + (N − 1) × 间隙；累计曝光 = N × 曝光；理想占空比 = 曝光 / (曝光 + 间隙)。忽略相机读出、写入和其他额外耗时。</p></div>
-<figure class="panel space"><div class="split-title"><h3>同一组照片，两种不同的作品</h3><span class="tag">交互 05</span></div><svg class="svg" viewBox="0 0 360 144" id="photoFlow" aria-label="照片序列分别形成延时和星轨的流程图"></svg><div class="grid2 space"><div><canvas class="scene" id="timelapse" width="480" height="300" aria-label="逐帧星空延时演示"></canvas><h3 class="caption-top">星空延时</h3><p class="muted">只显示当前帧：恒星在画面上逐渐移动。</p></div><div><canvas class="scene" id="trails" width="480" height="300" aria-label="累积星轨堆栈演示"></canvas><h3 class="caption-top">星轨堆栈</h3><p class="muted">保留之前每一帧的亮点：轨迹逐渐增长。</p></div></div><label class="field"><span class="range-label">共同的拍摄序列 <output id="stackFrame"></output></span><input id="stackSlider" type="range" min="1" max="150" value="1"></label><div class="controls"><button id="stackPlay" aria-pressed="false">播放 / 累积</button><button id="stackReset">重置</button><button id="stackFull">查看最终星轨</button></div><figcaption>程序生成相同的恒星序列，右侧用同一组帧累积亮点（模拟变亮/最大值堆栈）；为方便观察，将自转和播放速度放大，不是实拍视频。实际星轨形成取决于指向、纬度和拍摄时长。</figcaption></figure>
-<figure class="panel space"><div class="split-title"><h3>为什么拍流星雨要尽量做到零间隙？</h3><span class="tag">交互 06</span></div><p>流星稍纵即逝。只要它出现在曝光之间的空档，就可能被错过。提高占空比可以减少时间上的漏拍，但不能保证每颗流星都足够亮或落入镜头视野。</p><div class="controls"><label><span class="range-label">曝光时间 <output id="catchExpOut"></output></span><input id="catchExp" type="range" min="1" max="30" value="20"></label><label><span class="range-label">曝光间隙 <output id="catchGapOut"></output></span><input id="catchGap" type="range" min="0" max="30" value="10"></label></div><svg class="svg" viewBox="0 0 360 175" id="catchSvg" aria-label="流星捕获与漏拍时间轴"></svg><div class="legend"><span><i class="dot" style="background:#829cd2"></i>曝光中</span><span><i class="dot" style="background:#e5bc86"></i>捕获</span><span><i class="dot" style="background:#e58286"></i>漏拍</span></div><div class="controls"><button id="catchNew">换一组流星</button><button id="catchZero">设为零间隙</button><output id="catchResult" aria-live="polite"></output></div><figcaption>模拟 120 秒内随机出现的瞬时流星。实际流星具有持续时间，且曝光边缘可能只记录部分光迹。</figcaption></figure>
-<div class="grid4 space"><div class="panel step"><b>OUTPUT 01</b><h3>流星单张</h3><p>筛选含流星的原始照片。</p></div><div class="panel step"><b>OUTPUT 02</b><h3>流星雨合成</h3><p>筛选流星帧，必要时星空对齐及局部蒙版合成。</p></div><div class="panel step"><b>OUTPUT 03</b><h3>星空延时</h3><p>按顺序连续播放照片。</p></div><div class="panel step"><b>OUTPUT 04</b><h3>星轨照片</h3><p>固定机位，不对齐恒星，采用变亮堆栈。</p></div></div></section>
-<section id="field"><div class="section-head"><div class="eyebrow">04 / FIELD GUIDE</div><h2>去沽源，等一场流星雨</h2><p>2026 年 12 月 11—12 日处于双子座流星雨活跃期，早于极大值。天气和现场光污染将直接影响实际观测效果。</p></div><div class="panel"><svg class="svg" viewBox="0 0 360 120" id="calendarSvg" aria-label="12月流星雨日期时间线"></svg><div class="grid3 space"><div><small>计划出行</small><div class="number">12.11—12</div></div><div><small>预计极大（北京时间）</small><div class="number">12.14 22:00</div></div><div><small>典型极大 ZHR</small><div class="number">150</div></div></div><p class="muted space">IMO 预计活动期约为 12 月 4—20 日；NASA/AMS 使用的活动期范围略有不同。峰值时间为预测，并非保证，出行当晚的实际流量低于或不同于峰值属于正常情况。</p></div><div class="grid2 stack-mobile space"><div class="panel"><h3>肉眼观测</h3><ul class="checklist"><li>选择远离路灯、视野开阔且安全合法的地点。</li><li>建议从夜间开始，优先考虑午夜至凌晨辐射点较高的时段。</li><li>不需要望远镜；让眼睛适应黑暗 20—30 分钟，避免白色强光。</li><li>沽源冬夜寒冷，做好防风、保暖，结伴并安排安全返程。</li></ul></div><div class="panel"><h3>相机拍摄</h3><ul class="checklist"><li>三脚架、广角大光圈、手动对焦到亮星、RAW 格式。</li><li>可从 10—20 秒、最大可用光圈、ISO 1600—3200 试拍，根据星点拖线和直方图调整。</li><li>连续拍摄，尽量减少曝光间隙，关闭机内长曝光降噪以避免额外等待。</li><li>准备备用电池、防露措施和充足存储，注意低温续航。</li></ul></div></div><div class="callout">本页不是当日天气预报，也未选定具体观测点。出发前再核对云量、风速、道路状况、月亮高度及当地安全要求。</div></section>
-<section class="sources"><div class="eyebrow">REFERENCES / 阅读来源</div><h3 class="space">科学资料与实拍图像</h3><a href="https://www.imo.net/calendar/">International Meteor Organization · 流星雨观测日历</a><a href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">NASA Science · 双子座流星雨、2014 年实拍合成图与母体雷达图</a><a href="https://www.nasa.gov/solar-system/asteroids/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/">NASA · 法厄同的钠气体尾迹</a><a href="https://science.nasa.gov/blogs/parker-solar-probe/2023/06/14/scientists-shed-light-on-the-unusual-origin-of-a-familiar-meteor-shower/">NASA · 双子座流星体带可能的形成机制</a><a href="https://skyandtelescope.org/stargazing-and-observing/celestial-objects-to-watch/deep-sky/welcome-back-milky-way/">Sky & Telescope · 季节性银河观测方向</a><a href="https://earthsky.org/favorite-star-patterns/winter-hexagon-highlights-brightest-winter-stars/">EarthSky · 冬季大六边形</a><p class="muted space">页面中的插画、星空、时间轴和轨道均为原创程序示意，未使用外部图片；真实照片可在上述来源查看。全部演示由原生 HTML、CSS、SVG、Canvas 和 JavaScript 完成。</p></section><footer class="footer">GUYUAN · WINTER SKY / 2026　　愿抬头的每一个瞬间，都值得记住。</footer></main>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a141d">
+  <title>一起去看流星雨 · 观星手册</title>
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="seasons.css">
+  <link rel="stylesheet" href="meteors.css">
+  <link rel="stylesheet" href="photo.css">
+  <script src="seasons.js" defer></script>
+  <script src="meteors.js" defer></script>
+  <script src="photo.js" defer></script>
+
+  <style>
+    #solar-geometry,#solar-year { margin-top:1.25rem; }
+    .sg-intro { padding:0 1.25rem 1rem; color:var(--muted); font-size:.92rem; }
+    .sg-views { display:grid; grid-template-columns:1fr 1fr; background:#0b1828; border-block:1px solid #293e51; }
+    .sg-view { min-width:0; padding:.65rem; }
+    .sg-view + .sg-view { border-left:1px solid #293e51; }
+    .sg-view h4 { color:#e4bd83; font-size:.95rem; margin:.35rem .5rem; }
+    .sg-view svg,.sg-chart svg { display:block; width:100%; height:auto; margin:auto; font-family:inherit; }
+    .sg-view svg { max-width:460px; }
+    .sg-chart { padding:.5rem 1rem; }
+    .sg-chart svg { max-width:780px; }
+    .sg-control { padding:.8rem 1.25rem; }
+    .sg-control input[type=range] { width:100%; margin:.6rem 0; display:block; }
+    .sg-row { display:flex; justify-content:space-between; gap:.5rem; align-items:baseline; }
+    .sg-row output { color:#efcb93; font-variant-numeric:tabular-nums; }
+    .sg-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:.75rem; padding:0 1.25rem 1rem; }
+    .sg-stats div { border-top:1px solid #33485c; padding-top:.6rem; min-width:0; }
+    .sg-stats small { display:block; font-size:.78rem; }
+    .sg-stats output { display:block; font-size:clamp(1.2rem,3vw,1.7rem); font-variant-numeric:tabular-nums; line-height:1.35; }
+    .sg-blue { color:#81c9ef; } .sg-gold { color:#f2c477; } .sg-purple { color:#d0a9ef; }
+    .sg-legend { display:flex; flex-wrap:wrap; gap:.4rem .9rem; padding:.25rem 1.25rem .9rem; font-size:.83rem; color:#c5d5e4; }
+    .sg-legend label { display:inline-flex; align-items:center; gap:.3rem; cursor:pointer; }
+    .sg-legend i { width:20px; border-top:2px dashed #81b9e9; display:inline-block; }
+    .sg-legend .sg-current { border-top:3px solid #f2c477; }
+    .sg-divider { border:0; border-top:1px solid #33485c; margin:0 1.25rem; }
+    .sg-original { width:min(100%,500px); margin-inline:auto; }
+    .sg-original > svg { display:block; width:calc(100% - 2.5rem); height:auto; margin:.25rem auto .75rem; }
+    .sg-original .sg-divider { margin:.9rem 0; }
+    .sg-original .sg-original-lats,.sg-original .sg-original-days { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .sg-original .sg-original-days { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .sg-original .season-actions button { padding:5px 3px; }
+    .sg-original-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .sg-original-stats output { font-size:1.65rem; }
+    .sg-months { display:flex; justify-content:space-between; color:var(--muted); font-size:.7rem; }
+    #sg-geometry-reset { width:100%; }
+    .sg-angle-title { margin:.5rem 1.25rem 0; color:#c8d9e8; font-size:.95rem; }
+    @media(max-width:650px) {
+      .sg-views { grid-template-columns:1fr; } .sg-view + .sg-view { border-left:0; border-top:1px solid #293e51; }
+      .sg-view { padding:.35rem; } .sg-control,.sg-intro,.sg-stats,.sg-legend { padding-inline:.9rem; }
+      .sg-chart { padding:.25rem; }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#basics">跳到正文</a>
+<header class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 25 25"><path d="M12.5 1Q13.8 11.2 24 12.5Q13.8 13.8 12.5 24Q11.2 13.8 1 12.5Q11.2 11.2 12.5 1Z" fill="currentColor"/></svg>观星手册</a>
+    <nav class="navlinks" aria-label="章节">
+      <a href="#seasons">四季星空</a><a href="#meteors">流星原理</a><a href="#basics">怎么观测</a><a href="#photo">摄影</a><a href="#observations">场次</a>
+    </nav>
+  </div>
+</header>
+<div class="mast">
+  <div class="mast-inner">
+    <div class="mast-copy">
+      <h1>一起去看<br>流星雨</h1>
+      <p>从夏季银河和冬夜亮星讲起，沿着流星的轨迹找到辐射点，再一起选一个晚上，带上眼睛和相机去等它。</p>
+      <div class="mast-actions"><a class="primary-link" href="#seasons">从四季星空讲起</a><a href="#observations">直达观测场次 ↓</a></div>
+    </div>
+    <figure class="mast-map">
+      <svg viewBox="0 0 560 380" role="img" aria-label="星空插画，标示北河二和北河三，三道流星划过不同的天区。">
+        <defs>
+          <radialGradient id="mast-sky"><stop stop-color="#2a4f60" stop-opacity=".85"/><stop offset="1" stop-color="#2a4f60" stop-opacity="0"/></radialGradient>
+          <linearGradient id="mast-trail"><stop stop-color="#f9d9a2" stop-opacity=".04"/><stop offset="1" stop-color="#f9d9a2"/></linearGradient>
+          <clipPath id="mast-frame"><circle cx="293" cy="179" r="151"/></clipPath>
+        </defs>
+        <circle cx="293" cy="179" r="171" fill="url(#mast-sky)"/>
+        <g fill="none" stroke="#93bdcc" stroke-opacity=".25">
+          <circle cx="293" cy="179" r="150"/><circle cx="293" cy="179" r="115"/><circle cx="293" cy="179" r="62"/>
+          <path d="M142 179h302m-151-151v302" stroke-dasharray="3 5"/>
+        </g>
+        <g clip-path="url(#mast-frame)">
+          <path d="M140 293l39-15 16 7 48-20 43 17 18-8 20 13 32-15 29 9 29-10 32 15v50H140Z" fill="#0b1923"/>
+          <path d="M140 312l33-10 39 6 47-15 29 9 36-6 31 10 43-8 47 10v34H140Z" fill="#0a141d"/>
+          <g fill="#cfe6e8" opacity=".53"><circle cx="307.0" cy="92.1" r="0.55"/><circle cx="395.4" cy="108.0" r="1"/><circle cx="291.0" cy="102.9" r="1.3"/><circle cx="245.6" cy="80.8" r="1.3"/><circle cx="424.1" cy="216.1" r="0.55"/><circle cx="298.4" cy="75.7" r="0.8"/><circle cx="323.5" cy="194.9" r="1.3"/><circle cx="194.8" cy="134.5" r="1"/><circle cx="345.4" cy="80.7" r="0.55"/><circle cx="353.6" cy="257.3" r="1"/><circle cx="301.2" cy="187.2" r="0.8"/><circle cx="191.7" cy="262.5" r="0.8"/><circle cx="367.2" cy="232.2" r="0.55"/><circle cx="297.6" cy="183.6" r="0.55"/><circle cx="209.5" cy="168.8" r="1"/><circle cx="187.6" cy="206.9" r="0.55"/><circle cx="347.7" cy="268.0" r="0.8"/><circle cx="205.4" cy="189.8" r="0.8"/><circle cx="378.3" cy="183.7" r="1"/><circle cx="216.8" cy="71.6" r="0.8"/><circle cx="237.4" cy="124.0" r="0.8"/><circle cx="206.7" cy="137.7" r="0.8"/><circle cx="249.3" cy="126.4" r="1.3"/><circle cx="278.6" cy="182.6" r="1"/><circle cx="312.4" cy="142.8" r="1"/><circle cx="394.2" cy="239.5" r="0.8"/><circle cx="193.9" cy="83.2" r="1.3"/><circle cx="390.8" cy="156.8" r="1"/><circle cx="289.2" cy="196.4" r="1"/><circle cx="231.9" cy="146.3" r="0.55"/><circle cx="250.7" cy="247.8" r="1.3"/><circle cx="364.9" cy="272.4" r="1.3"/><circle cx="188.7" cy="85.1" r="1"/><circle cx="188.9" cy="197.0" r="1"/><circle cx="354.6" cy="251.9" r="1"/><circle cx="294.8" cy="268.3" r="1"/><circle cx="228.5" cy="279.8" r="1"/><circle cx="323.2" cy="115.5" r="0.8"/><circle cx="370.4" cy="179.1" r="0.8"/><circle cx="378.3" cy="136.5" r="1"/><circle cx="361.6" cy="121.6" r="0.55"/><circle cx="381.6" cy="82.9" r="1.3"/><circle cx="188.0" cy="138.0" r="1"/><circle cx="338.9" cy="281.9" r="1"/><circle cx="271.3" cy="193.6" r="0.55"/><circle cx="401.0" cy="274.2" r="1.3"/><circle cx="295.4" cy="76.7" r="0.8"/><circle cx="374.7" cy="107.6" r="0.8"/><circle cx="264.5" cy="171.1" r="0.55"/><circle cx="254.9" cy="185.6" r="0.55"/><circle cx="311.9" cy="53.4" r="1"/><circle cx="378.4" cy="198.9" r="1"/><circle cx="274.5" cy="162.9" r="0.55"/><circle cx="372.7" cy="79.7" r="1.3"/><circle cx="203.4" cy="74.7" r="0.55"/><circle cx="346.3" cy="42.8" r="1"/><circle cx="235.4" cy="141.4" r="1.3"/><circle cx="355.3" cy="91.5" r="1.3"/><circle cx="370.7" cy="98.6" r="1"/><circle cx="369.6" cy="259.3" r="0.55"/><circle cx="341.2" cy="268.2" r="1.3"/><circle cx="325.9" cy="114.7" r="0.55"/><circle cx="179.7" cy="151.0" r="0.55"/><circle cx="292.1" cy="197.2" r="1"/><circle cx="310.6" cy="174.5" r="1.3"/><circle cx="371.0" cy="85.6" r="1"/><circle cx="324.7" cy="88.4" r="1"/><circle cx="167.5" cy="169.3" r="1"/><circle cx="357.3" cy="157.6" r="1"/><circle cx="358.7" cy="242.7" r="0.8"/><circle cx="401.3" cy="87.3" r="0.55"/><circle cx="372.7" cy="155.4" r="1.3"/><circle cx="213.2" cy="282.3" r="0.55"/><circle cx="151.4" cy="161.2" r="1"/><circle cx="281.9" cy="177.8" r="0.55"/><circle cx="357.6" cy="198.3" r="0.55"/><circle cx="342.4" cy="217.3" r="1"/><circle cx="360.6" cy="254.1" r="0.55"/><circle cx="166.7" cy="226.6" r="1.3"/><circle cx="259.1" cy="92.5" r="0.8"/><circle cx="178.9" cy="248.9" r="1.3"/><circle cx="362.3" cy="176.3" r="0.55"/><circle cx="168.4" cy="200.2" r="1"/><circle cx="229.7" cy="142.1" r="0.8"/><circle cx="356.3" cy="192.6" r="0.55"/><circle cx="221.2" cy="153.5" r="1.3"/><circle cx="179.3" cy="256.2" r="0.8"/><circle cx="283.6" cy="203.7" r="0.55"/><circle cx="403.5" cy="226.3" r="1.3"/><circle cx="267.9" cy="177.3" r="0.55"/><circle cx="261.2" cy="153.9" r="1"/><circle cx="243.8" cy="46.3" r="0.8"/><circle cx="223.4" cy="122.5" r="0.8"/><circle cx="218.6" cy="56.0" r="0.55"/><circle cx="210.1" cy="126.1" r="1.3"/><circle cx="200.0" cy="81.6" r="1"/><circle cx="344.6" cy="237.3" r="1.3"/><circle cx="278.9" cy="45.8" r="0.55"/></g>
+          <g stroke="url(#mast-trail)" stroke-linecap="round" fill="none"><path d="M273 123L207 71" stroke-width="2"/><path d="M341 142l62-31" stroke-width="1.7"/><path d="M340 204l65 38" stroke-width="2.3"/></g>
+          <path d="M256 186l64-22 63 30m-122 20l68-31 67 50" stroke="#adccdb" stroke-opacity=".45" fill="none"/>
+          <g fill="#f4e5c9"><circle cx="320" cy="164" r="3.1"/><circle cx="329" cy="183" r="2.7"/><circle cx="383" cy="194" r="2"/><circle cx="396" cy="233" r="2.1"/><circle cx="256" cy="186" r="1.7"/><circle cx="261" cy="214" r="1.9"/></g>
+        </g>
+        <g fill="#d5e2e4" font-size="14"><text x="343" y="161">北河二</text><text x="342" y="185">北河三</text></g>
+        <path d="M292 14v14m0 302v14m-164-165h14m302 0h14" fill="none" stroke="#ceae7d"/>
+        <text x="293" y="364" text-anchor="middle" fill="#b7c8d0" font-size="13">双子座天区插画</text>
+      </svg>
+    </figure>
+  </div>
+  <div class="mast-foot"><span>通用讲解后，可展开每一场的时间、月光和方位。</span><a href="#geminids-2026" data-open="geminids-2026">本次 · 12 月 12 日晚 · 河北沽源 ↘</a></div>
+</div>
+<main class="wrap">
+<section id="seasons" aria-labelledby="season-heading">
+  <div class="section-head">
+    <h2 id="season-heading">为什么夏观银河，冬观繁星？</h2>
+    <p>同在沽源，同是午夜，夏天抬头能沿着银河找到人马座方向的明亮核心区；到了冬天，猎户座和一圈亮星成了路标。把日期向后推半年，看看地球的夜空转向了哪里。</p>
+  </div>
+  <figure class="season-lab" aria-labelledby="season-figure-title">
+    <h3 id="season-figure-title">在太空看公转，在地面认星空</h3>
+    <div class="season-views">
+      <div class="season-view">
+        <h4>从太阳系上方看</h4>
+        <svg viewBox="0 0 360 300" role="img" aria-label="地球绕太阳公转，浅色半球朝向太阳，夜半球背向太阳；箭头标出夜半球中央的背日方向。">
+          <defs>
+            <radialGradient id="season-sun"><stop stop-color="#fff6ce"/><stop offset=".7" stop-color="#ffce74"/><stop offset="1" stop-color="#f7aa50"/></radialGradient>
+            <radialGradient id="season-aura"><stop stop-color="#f4af56" stop-opacity=".3"/><stop offset="1" stop-color="#f4af56" stop-opacity="0"/></radialGradient>
+            <marker id="season-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#94d8ff" stroke-width="1.5"/></marker>
+          </defs>
+          <g class="season-orbit-grid" fill="none" stroke="currentColor">
+            <circle cx="180" cy="146" r="117" stroke-dasharray="1 6"/><circle cx="180" cy="146" r="44" stroke-dasharray="1 6"/>
+            <path d="M16 146H332M180 26V266" stroke-dasharray="2 5"/>
+          </g>
+          <g stroke="#cdaa75" stroke-width="1.5" fill="none"><path d="M36 144h-18l7-5m-7 5 7 5"/></g>
+          <g class="season-label" fill="#e5bc86"><text x="12" y="126">银心方向</text></g>
+          <circle cx="180" cy="146" r="82" fill="none" stroke="#5d7691" stroke-width="1.5"/>
+          <path d="M238 204a82 82 0 0 0 17-24l1 9m-1-9-8 5" fill="none" stroke="#a9bdcb"/>
+          <circle cx="180" cy="146" r="38" fill="url(#season-aura)"/><circle cx="180" cy="146" r="11" fill="url(#season-sun)"/>
+          <text x="180" y="180" text-anchor="middle" class="season-label">太阳</text>
+          <g id="season-earth" transform="translate(98 146) rotate(180)">
+            <circle r="11" fill="#315478" stroke="#a9cfe3" stroke-width="1"/>
+            <path d="M0 -10.8 A10.8 10.8 0 0 0 0 10.8 Z" fill="#c1ced1"/>
+            <circle cx="10" cy="0" r="2.3" fill="#fff"/>
+            <path d="M14 0h35" fill="none" stroke="#94d8ff" stroke-width="2" marker-end="url(#season-arrow)"/>
+          </g>
+          <g class="season-label" transform="translate(88 285)"><path d="M0 -4h22" stroke="#94d8ff" stroke-width="2" marker-end="url(#season-arrow)"/><text x="32" y="0">午夜背向太阳的方向</text></g>
+        </svg>
+      </div>
+      <div class="season-view">
+        <h4>在沽源仰望 <span>北京时间 00:00</span></h4>
+        <svg id="season-skymap" viewBox="0 0 360 300" role="img" aria-label="沽源全天星图，圆心为天顶，外圈为地平线，东在左。">
+          <defs>
+            <radialGradient id="season-dome"><stop stop-color="#152c43"/><stop offset="1" stop-color="#0b1828"/></radialGradient>
+            <radialGradient id="season-coreglow"><stop stop-color="#ffdcab" stop-opacity=".36"/><stop offset="1" stop-color="#c39389" stop-opacity="0"/></radialGradient>
+            <clipPath id="season-skyclip"><circle cx="180" cy="148" r="115"/></clipPath>
+          </defs>
+          <circle cx="180" cy="148" r="115" fill="url(#season-dome)" stroke="#658098"/>
+          <g clip-path="url(#season-skyclip)">
+            <g id="season-milkyway"></g><g id="season-grain"></g>
+            <g fill="none" stroke="#8ba4bb" stroke-opacity=".24" stroke-dasharray="2 5">
+              <circle cx="180" cy="148" r="77"/><circle cx="180" cy="148" r="38"/><path d="M180 33v230M65 148h230"/>
+            </g>
+            <g id="season-sky-lines" fill="none"></g><g id="season-stars"></g>
+          </g>
+          <g class="season-compass" text-anchor="middle"><text x="180" y="23">北</text><text x="180" y="283">南</text><text x="49" y="153">东</text><text x="311" y="153">西</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="season-inputs">
+      <div class="season-date"><label for="season-date">观测日期</label> <output for="season-date" id="season-date-label">6 月 21 日</output></div>
+      <input id="season-date" type="range" min="1" max="365" value="172" aria-label="2026 年观测日期">
+      <div class="season-actions" role="group" aria-label="选择代表日期或播放全年变化">
+        <button type="button" data-season-day="79">春分</button><button type="button" data-season-day="172" aria-pressed="true">夏至</button><button type="button" data-season-day="266">秋分</button><button type="button" data-season-day="356">冬至</button>
+        <button type="button" id="season-play" aria-pressed="false">播放全年</button>
+      </div>
+      <p id="season-explanation">夏夜朝向人马座一侧。银心在沽源的南方低空，南面地平线开阔时更容易看清。</p>
+    </div>
+    <figcaption>太阳系图只表示方向，地球到银心约 2.6 万光年。星图按平定堡镇约 41.67°N、115.68°E 绘制，中心为天顶，外圈为地平线。亮星按赤经、赤纬定位，银河带与暗星密度为示意。</figcaption>
+  </figure>
+  <details class="season-notes"><summary>四季各看什么？怎样认出冬季大六边形？</summary>
+    <p>以中国北方中纬度为例，春夜可以找狮子座和室女座星系群；夏夜沿夏季大三角向南寻找银河；秋夜可用飞马座四边形定位仙女座星系；冬夜有猎户座、昴星团和冬季大六边形。暗弱星系和星云还需要暗空，有些目标要借助双筒镜或望远镜。</p>
+    <p>点“冬至”，图中金线连接六颗亮星：五车二、北河三、南河三、天狼星、参宿七和毕宿五。猎户座的参宿四在六边形里面。冬天也能看到较淡的银河；冬夜长，亮星醒目，实际透明度仍取决于云雾、湿度和光污染。</p>
+  </details>
+
+  <figure class="season-lab" id="solar-geometry" aria-labelledby="sg-title">
+    <h3 id="sg-title">太阳与北极星的高度角关系</h3>
+    <div class="sg-original">
+      <svg id="sg-earth" viewBox="0 0 360 350" role="img" aria-label="地球剖面、当地地平线与太阳及北极星高度角"></svg>
+      <div class="sg-control">
+        <div class="sg-row"><label for="sg-lat">轴一：观测者纬度</label><output id="sg-lat-value" for="sg-lat sg-year-lat">41.67° N</output></div>
+        <input id="sg-lat" type="range" min="0" max="90" step=".01" value="41.67">
+        <div class="season-actions sg-original-lats" role="group" aria-label="选择纬度">
+          <button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button>
+        </div>
+        <hr class="sg-divider">
+        <div class="sg-row"><label for="sg-day">轴二：一年中的时间</label><output id="sg-day-value" for="sg-day">6 月 21 日</output></div>
+        <input id="sg-day" type="range" min="1" max="365" step="1" value="172">
+        <div class="sg-months"><span>1月</span><span>4月</span><span>7月</span><span>10月</span><span>12月</span></div>
+        <div class="season-actions sg-original-days" role="group" aria-label="选择代表日期">
+          <button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button>
+        </div>
+      </div>
+      <div class="sg-stats sg-original-stats">
+        <div><small>北极星高度角（近似）</small><output id="sg-polar" class="sg-blue">41.67°</output></div>
+        <div><small>正午太阳高度角</small><output id="sg-sun-alt" class="sg-gold">71.77°</output></div>
+        <div><small>太阳赤纬</small><output id="sg-dec">+23.44°</output></div>
+        <div><small>正午太阳方向</small><output id="sg-sun-direction">偏南</output></div>
+      </div>
+      <div class="sg-control"><button id="sg-geometry-reset" type="button">恢复默认位置</button></div>
+      <figcaption>太阳赤纬采用黄赤交角 23.44° 的简化周年运动模型；北极星近似为北天极。负高度角表示位于地平线以下。</figcaption>
+    </div>
+  </figure>
+  <figure class="season-lab" id="solar-year" aria-labelledby="sy-title">
+    <h3 id="sy-title">不同纬度的四季正午太阳高度</h3>
+    <div class="sg-control">
+      <div class="sg-row"><label for="sg-year-lat">观测地点纬度</label><output id="sg-year-lat-value" for="sg-year-lat">41.67° N</output></div>
+      <input id="sg-year-lat" type="range" min="0" max="90" step=".01" value="41.67">
+    </div>
+    <div class="sg-chart"><svg id="sg-alt-chart" viewBox="0 0 430 272" role="img" aria-label="全年太阳正午高度，橙色为当前纬度，五条蓝色虚线为参考纬度"></svg></div>
+    <div class="sg-legend" role="group" aria-label="显示或隐藏参考纬度">
+      <span><i class="sg-current"></i> 当前纬度</span>
+      <label><input type="checkbox" data-sg-ref="0" checked><i></i>赤道 0°</label>
+      <label><input type="checkbox" data-sg-ref="23.44" checked><i></i>北回归线 23.44°</label>
+      <label><input type="checkbox" data-sg-ref="45" checked><i></i>北纬 45°</label>
+      <label><input type="checkbox" data-sg-ref="66.56" checked><i></i>北极圈 66.56°</label>
+      <label><input type="checkbox" data-sg-ref="90" checked><i></i>北极 90°</label>
+    </div>
+    <div class="sg-stats">
+      <div><small>夏至</small><output id="sg-summer" class="sg-gold"></output></div>
+      <div><small>春秋分</small><output id="sg-equinox"></output></div>
+      <div><small>冬至</small><output id="sg-winter"></output></div>
+    </div>
+    <div class="sg-control"><button id="sg-reset" type="button">恢复沽源纬度及参考线</button></div>
+    <hr class="sg-divider">
+    <h4 class="sg-angle-title">全年方向夹角与黄赤交角</h4>
+    <div class="sg-chart"><svg id="sg-angle-chart" viewBox="0 0 430 235" role="img" aria-label="全年太阳光传播夹角和太阳视方向夹角，以及固定黄赤交角的上下限"></svg></div>
+    <div class="sg-legend"><span class="sg-purple">━━ 光线传播方向：90°+δ</span><span class="sg-gold">┅┅ 朝向太阳：90°−δ</span></div>
+    <figcaption>两个图共享纬度和日期；竖向标记为上图所选日期。高度公式 h=90°−|纬度−太阳赤纬|。采用 2026 年四节气代表日期分段插值的太阳黄经模型，并由黄赤交角 23.44° 计算赤纬，非精密星历。赤道在春秋分太阳最高，北回归线在夏至太阳直射，北极圈是理想几何极夜分界。</figcaption>
+  </figure>
+  <details class="season-notes" id="solar-direction-angles">
+    <summary>太阳与北极星方向夹角、黄赤交角</summary>
+    <div class="sg-original sg-view">
+      <svg id="sg-directions" viewBox="0 0 360 328" role="img" aria-label="北向自转轴与朝向太阳方向、太阳光传播方向的两个互补角"></svg>
+      <div class="sg-stats sg-original-stats">
+        <div><small>黄赤交角 ε（全年固定）</small><output>23.44°</output></div>
+        <div><small>北极星与太阳视方向夹角 90°−δ</small><output id="sg-view-angle" class="sg-gold">66.56°</output></div>
+        <div><small>北向轴与太阳光传播夹角 90°+δ</small><output id="sg-ray-angle" class="sg-purple">113.44°</output></div>
+      </div>
+      <p class="sg-intro">夏至光线传播夹角为 90°+ε=113.44°，冬至为 90°−ε=66.56°，春秋分为 90°。朝向太阳与光线传播方向相反。固定的黄赤交角不是随季节变化的太阳赤纬。日期与上图同步。</p>
+    </div>
+  </details>
+</section>
+<section id="meteors" class="meteor-lesson" aria-labelledby="mt-title">
+  <div class="section-head">
+    <h2 id="mt-title">一场流星雨，怎样从太空来到眼前？</h2>
+    <p>地球绕太阳一圈，也会回到一些熟悉的交会处。当它穿过母体天体留下的颗粒群，一段时间内便有更多流星体进入大气层。我们在地面看到的，是最后那一瞬的光。</p>
+  </div>
+  <div class="mt-lab">
+    <div class="mt-pair">
+      <figure class="mt-view">
+        <h3>太阳系里的交会</h3>
+        <svg viewBox="0 0 400 252" role="img" aria-label="示意太阳、地球公转轨道以及地球穿过流星体带的交会点">
+          <defs>
+            <radialGradient id="mt-space"><stop stop-color="#203b4d"/><stop offset="1" stop-color="#0a1725"/></radialGradient>
+            <radialGradient id="mt-sun-halo"><stop stop-color="#ffdca1" stop-opacity=".9"/><stop offset=".28" stop-color="#e3a252" stop-opacity=".35"/><stop offset="1" stop-color="#ffcb79" stop-opacity="0"/></radialGradient>
+            <linearGradient id="mt-world" x2=".9" y2=".55" gradientUnits="objectBoundingBox"><stop stop-color="#c3e9e9"/><stop offset=".48" stop-color="#72a8c2"/><stop offset=".53" stop-color="#314c66"/><stop offset="1" stop-color="#183147"/></linearGradient>
+          </defs>
+          <rect width="400" height="252" fill="url(#mt-space)"/>
+          <g id="mt-orbit-stars"></g>
+          <ellipse cx="166" cy="126" rx="102" ry="63" fill="none" stroke="#718ea0" stroke-dasharray="3 5"/>
+          <path id="mt-stream-path" d="M62 245 C105 205 242 178 268 126 S248 49 198 -14" fill="none" stroke="#bfad86" stroke-opacity=".25" stroke-dasharray="2 4"/>
+          <g id="mt-debris"></g>
+          <g transform="translate(166 126)">
+            <circle r="32" fill="url(#mt-sun-halo)"/><circle r="7" fill="#fce8b6"/>
+            <text x="0" y="26" text-anchor="middle">太阳</text>
+          </g>
+          <circle id="mt-meeting" cx="268" cy="126" r="17" fill="none" stroke="#ebc584" stroke-width="1.4" stroke-dasharray="3 4"/>
+          <path d="M280 116 l13 -16 h19" class="mt-leader"/><text x="315" y="104">交会处</text>
+          <g id="mt-parent"><path d="m-5 -1 2 -4 4 -1 5 4 -1 5 -6 2 -4 -3z" fill="#c4ab90" stroke="#efcf9c"/><text x="-11" y="5" text-anchor="end">母体</text></g>
+          <g id="mt-earth"><circle r="8" fill="url(#mt-world)" stroke="#abcdd9" stroke-width=".8"/><text y="-13" text-anchor="middle">地球</text></g>
+        </svg>
+        <figcaption>蓝色虚线是地球轨道，暖色颗粒构成流星体带。「交会处」是地球穿过颗粒带的一段，母体当时可能在轨道的另一头。</figcaption>
+      </figure>
+      <figure class="mt-view">
+        <h3>放大一颗流星体</h3>
+        <svg viewBox="0 0 400 252" role="img" aria-label="流星体进入高层大气，短暂发光，光迹在到达地面之前消失">
+          <defs>
+            <linearGradient id="mt-atmo" x2="0%" y2="100%"><stop stop-color="#091424"/><stop offset=".5" stop-color="#132e46"/><stop offset=".8" stop-color="#446c84"/><stop offset="1" stop-color="#9b9d91"/></linearGradient>
+            <linearGradient id="mt-glint"><stop stop-color="#ffc87b" stop-opacity="0"/><stop offset=".6" stop-color="#ffdfac" stop-opacity=".7"/><stop offset="1" stop-color="#fcf8e2"/></linearGradient>
+            <radialGradient id="mt-fire"><stop stop-color="#fffce0"/><stop offset=".25" stop-color="#ffde93" stop-opacity=".85"/><stop offset="1" stop-color="#ffce72" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="252" fill="url(#mt-atmo)"/><g id="mt-atmo-stars"></g>
+          <path d="M-7 130 Q175 96 407 144" class="mt-atmo-line"/><path d="M-7 145 Q175 110 407 158" class="mt-atmo-line"/>
+          <path d="M0 210 Q172 159 400 219 V252 H0Z" fill="#14293c"/>
+          <path d="M0 217 Q172 166 400 226" fill="none" stroke="#81a8b4" stroke-opacity=".27"/>
+          <path d="M0 232 Q177 185 400 242" fill="none" stroke="#81a8b4" stroke-opacity=".15"/>
+          <path d="m295 146 13 -15 h17" class="mt-leader"/><text x="327" y="134">大气层</text>
+          <text x="22" y="226">地表</text>
+          <path id="mt-entry-path" d="M67 33 L236 156" fill="none" stroke="#bdcbd2" opacity=".34" stroke-dasharray="3 5"/>
+          <g id="mt-grain"><circle r="3.3" fill="#cbba9e" stroke="#e1d4c0"/><text x="12" y="-5">流星体</text></g>
+          <g id="mt-flash" transform="translate(220 145) rotate(36)" opacity="0">
+            <path d="M-76 0 Q-28 -2 0 -1 L0 1 Q-25 2 -76 0Z" fill="url(#mt-glint)"/><circle r="14" fill="url(#mt-fire)"/><circle r="2" fill="#fffae8"/>
+          </g>
+        </svg>
+        <figcaption>流星体高速进入大气，受热烧蚀，周围气体与烧蚀物质发光。画面放慢了短暂的发光过程。</figcaption>
+      </figure>
+    </div>
+    <div class="mt-console">
+      <div class="mt-picker" role="group" aria-label="选择形成过程的阶段">
+        <button type="button" data-mt-stage="0">释放颗粒</button><button type="button" data-mt-stage="1">颗粒分散</button><button type="button" data-mt-stage="2">地球交会</button><button type="button" data-mt-stage="3">大气发光</button>
+      </div>
+      <div class="mt-transport"><button id="mt-play" type="button" aria-pressed="false">播放过程</button>
+        <label>过程进度<input id="mt-phase" type="range" min="0" max="100" step=".1" value="0"></label></div>
+      <p id="mt-phase-note">彗星接近太阳时，升华的气体可以带出尘埃，留下沿相近轨道运行的微小颗粒。</p>
+    </div>
+  </div>
+  <p class="mt-body-note">留在太空的颗粒叫<strong>流星体</strong>，进入大气后看到的光迹叫<strong>流星</strong>。少数较大的碎片能落地，才称为<strong>陨石</strong>。普通流星雨里的小颗粒大多在高空耗尽。</p>
+  <details class="mt-aside" id="geminids-parent"><summary>双子座流星雨的母体为什么特别？</summary>
+    <p>双子座流星体带与小行星 3200 法厄同有关。法厄同绕太阳一周约 1.4 年，近日点附近观测到的尾迹主要来自钠气体。流星体带可能源自过去剧烈的物质释放，形成细节仍在研究。上图使用通用的交会几何，轨道、尺度与持续时间均作了简化。</p>
+    <section class="panel space" aria-labelledby="stream-crossing-title">
+      <h3 id="stream-crossing-title">每年回到同一个路口，车流会变少吗？</h3>
+      <p>把地球穿过流星体带想成过路口。地球绕太阳一圈约 1 年，法厄同绕一圈约 1.4 年。第二年地球回到同一个路口，法厄同可能还在轨道的另一段，但它过去留下的颗粒像车流一样，一直各自绕着太阳走。</p>
+      <p>去年撞进大气烧掉的那批颗粒，今年确实少了。地球只扫到流星体带的一小部分，其他颗粒还在沿轨道运行。今年经过同一个路口，正好驶过的可以是另一批「车」。<strong>今年能遇到多少流星体，要看地球穿过时那段颗粒带有多密。</strong>法厄同晚一步回来，单凭这一点推不出今年的流星会更少。</p>
+    </section>
+    <p><a href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">NASA 双子座流星雨</a> · <a href="https://www.nasa.gov/solar-system/asteroids/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/">法厄同的钠尾</a> · <a href="https://science.nasa.gov/blogs/parker-solar-probe/2023/06/14/scientists-shed-light-on-the-unusual-origin-of-a-familiar-meteor-shower/">流星体带研究</a></p>
+  </details>
+</section>
+<section id="radiant" class="meteor-lesson" aria-labelledby="mt-rad-title">
+  <div class="section-head">
+    <h2 id="mt-rad-title">沿着光迹倒回去，为什么会找到双子座？</h2>
+    <p>同一流星群的颗粒，以近乎平行的方向掠进大气。从地面看，透视让这些光迹仿佛从天空的一小片区域散开。先猜一猜它们从哪儿来，再打开反向延长线。</p>
+  </div>
+  <div class="mt-lab">
+    <div class="mt-pair">
+      <figure class="mt-view">
+        <h3>侧看入射方向</h3>
+        <svg viewBox="0 0 400 252" role="img" aria-label="从侧面看，几条空间路径近似平行，箭头指向大气">
+          <defs><linearGradient id="mt-side" x2="0%" y2="100%"><stop stop-color="#0c192a"/><stop offset="1" stop-color="#284859"/></linearGradient></defs>
+          <rect width="400" height="252" fill="url(#mt-side)"/><g id="mt-side-stars"></g>
+          <path d="M0 177 Q161 148 400 188" class="mt-atmo-line"/>
+          <path d="M0 220 Q172 182 400 226 V252 H0Z" fill="#112535"/>
+          <path d="M0 220 Q172 182 400 226" fill="none" stroke="#93b4bb" opacity=".6"/>
+          <g id="mt-parallels"></g>
+          <g transform="translate(184 201)"><circle cy="-6" r="2.8" fill="#fff0c8"/><path d="M-3 2 l3 -6 2 6" fill="none" stroke="#ead8ac" stroke-width="2"/></g>
+          <path d="m186 209 12 11 h13" class="mt-leader"/><text x="216" y="224">地面观察者</text>
+        </svg>
+        <figcaption>换到地面看时，同一束平行方向投影到观察者眼前的天空，形成右图的透视效果。</figcaption>
+      </figure>
+      <figure class="mt-view">
+        <h3>站在地面仰望</h3>
+        <svg viewBox="0 0 400 252" role="img" aria-label="模拟天空中流星轨迹的方向，向后延长可以找到双子座北河二附近的辐射点">
+          <rect width="400" height="252" fill="url(#mt-space)"/><g id="mt-gem-stars"></g>
+          <g fill="none" stroke="#89a8bf" opacity=".58" stroke-width="1"><path d="M174 77 L151 108 118 132 87 151 M151 108 L126 159 110 184 M196 94 L181 123 156 151 148 178 M181 123 L166 163 165 188 M151 108 L181 123"/></g>
+          <g fill="#d7e9f2"><circle cx="174" cy="77" r="2.9"/><circle cx="196" cy="94" r="3.4" fill="#f4cd96"/><circle cx="151" cy="108" r="2"/><circle cx="118" cy="132" r="1.6"/><circle cx="87" cy="151" r="2.2"/><circle cx="181" cy="123" r="2"/><circle cx="156" cy="151" r="1.8"/></g>
+          <text x="180" y="67">北河二</text><text x="204" y="99">北河三</text>
+          <g id="mt-projections"></g><g id="mt-observed"></g>
+          <g id="mt-rad-label" visibility="hidden"><circle cx="159" cy="76" r="6" fill="none" stroke="#ffdc98"/><path d="m154 71 -17 -19 h-10" class="mt-leader"/><text x="123" y="56" text-anchor="end">辐射点</text></g>
+        </svg>
+        <figcaption>以双子座群为例的方向示意，亮星和星座连线用于认星。各条亮迹代表一段观测时间中陆续看到的流星。</figcaption>
+      </figure>
+    </div>
+    <div class="mt-console"><div class="mt-picker" role="group" aria-label="辐射点演示">
+      <button type="button" id="mt-lines" aria-pressed="false">显示反向延长线</button>
+      <button type="button" id="mt-rad-play" aria-pressed="false">播放掠过过程</button>
+      <button type="button" id="mt-new">换一组轨迹</button>
+    </div></div>
+  </div>
+  <p class="mt-body-note">双子座群的辐射点在北河二附近，因此用双子座命名。看得越靠近辐射点，流星运动沿视线的分量往往越大，天空中的可见轨迹也往往越短。认准方向后，让目光移到旁边宽阔、少灯光的天空去等。</p>
+</section>
+<section id="basics" aria-labelledby="basics-title">
+  <div class="section-head"><h2 id="basics-title">把预报变成一晚的计划</h2>
+  <p>辐射点告诉我们这群流星看起来从哪里来。选观测时间，还要把流量预报、天黑和月光放到同一晚来看。</p></div>
+  <div class="field-reading">
+    <dl class="reading-steps">
+      <dt>找峰值，再换算到当地时间</dt>
+      <dd>活动期可以持续许多天，极大通常要用小时来定位。把预报时间从世界时换算到当地时间，再确认午夜前后的日期。</dd>
+      <dt>对照天黑、月落和辐射点高度</dt>
+      <dd>峰值若落在白天，比较相邻两晚。优先选已经天黑、月光干扰少、辐射点较高的时段，再看云量和附近灯光。</dd>
+      <dt>先认方向，再用肉眼看一大片天空</dt>
+      <dd>避开路灯和车灯，让眼睛适应黑暗约 20–30 分钟。找好辐射点后，把目光移到旁边开阔的暗天空，躺靠着看更舒服。</dd>
+      <dt>按时段留下记录</dt>
+      <dd>记起止时间、休息、云量，以及群内和偶发流星各几颗。下次比较时，把观测条件和看了多久一起说清楚。</dd>
+    </dl>
+    <figure class="rate-tool">
+      <h3>为什么同一个 ZHR，现场数到的数量会变？</h3>
+      <p>天顶每小时出现率（ZHR）把目视记录统一到辐射点在头顶、天空无遮挡且肉眼可见 6.5 等星的条件。</p>
+      <svg viewBox="0 0 400 154" role="img" aria-label="固定 ZHR 100 时，只考虑辐射点高度的简化数量对照。">
+        <text x="12" y="29" fill="#bacbd4" font-size="14">天顶参考</text><rect x="12" y="38" width="376" height="13" rx="4" fill="#7eb6cb"/>
+        <text x="388" y="29" text-anchor="end" fill="#e4f2f5" font-size="14">100 颗/小时</text>
+        <text x="12" y="91" fill="#bacbd4" font-size="14">当前高度</text><rect x="12" y="100" width="376" height="13" rx="4" fill="#263d4c"/>
+        <rect id="rate-bar" x="12" y="100" width="188" height="13" rx="4" fill="#edc182"/>
+        <text id="rate-value" x="388" y="91" text-anchor="end" fill="#f7d6a1" font-size="14">约 50 颗/小时</text>
+      </svg>
+      <label for="rate-height">辐射点高度 <output id="rate-readout" for="rate-height">30°</output></label>
+      <input id="rate-height" type="range" min="15" max="90" value="30">
+      <figcaption>假设 ZHR 为 100，用 100 × sin（高度角）演示辐射点高度一项的影响。现场数量还受云、月光、视野和观测时长影响。</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="photo" class="photo-chapter">
+  <header class="section-head">
+    <h2>用相机留住这一夜</h2>
+    <p>架起相机，把一小时的流云或星空拍成一组照片。每张曝光多久、两张之间等多久、最后以多快的速度播放，分别决定了照片的样子、拍到哪些瞬间，以及成片有多长。</p>
+  </header>
+
+  <article class="photo-block">
+    <h3>白天拍流云，夜里拍星空</h3>
+    <p>白天光线充足，拍完一张后可以等云走一段再拍。夜间星光微弱，常用较长曝光收集光线，连拍还能覆盖更多流星出现的瞬间。拖动同一只时钟，比较两台相机各拍完了几张。</p>
+    <div class="photo-scenes">
+      <figure class="photo-view">
+        <figcaption><strong>白天 · 流云</strong><output id="ph-day-state">等待中</output></figcaption>
+        <svg viewBox="0 0 400 130" role="img" aria-label="白昼云层掠过山脊" id="ph-clouds">
+          <defs><linearGradient id="ph-dawn" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#487aa1"/><stop offset="1" stop-color="#eed9b7"/></linearGradient></defs>
+          <rect width="400" height="130" fill="url(#ph-dawn)"/><circle cx="307" cy="33" r="15" fill="#fff2cd"/>
+          <g id="ph-cloud-layer" fill="#fff6e6" opacity=".8"><path d="M-73 49q15-20 31-8q13-25 33-5q23-6 34 12z M63 39q11-13 23-9q23-26 39-8q16-4 26 9q16-2 23 8z M210 64q13-17 25-11q19-20 38 0q10-6 26 11z M345 26q14-11 30-8q13-18 30 0q16-3 27 8z"/></g>
+          <path d="M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0" fill="#718c9a"/>
+          <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#3b5864"/>
+        </svg>
+        <svg id="ph-day-track" viewBox="0 0 400 46" role="img" aria-label="白天相机在共同时间轴上的曝光区间"></svg>
+        <div class="photo-shot"><span id="ph-day-recipe">曝光 0.01 秒 · 间隙 5 秒</span><b id="ph-day-frames">已拍 3 张</b></div>
+      </figure>
+      <figure class="photo-view">
+        <figcaption><strong>夜间 · 星空</strong><output id="ph-night-state">曝光中</output></figcaption>
+        <svg viewBox="0 0 400 130" role="img" aria-label="夜色中的同一座山与北方星空">
+          <defs><linearGradient id="ph-night" x2="0" y2="1"><stop stop-color="#0b1634"/><stop offset="1" stop-color="#41486a"/></linearGradient></defs>
+          <rect width="400" height="130" fill="url(#ph-night)"/><g id="ph-camera-stars"></g>
+          <path d="M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0" fill="#263650"/>
+          <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#142335"/>
+        </svg>
+        <svg id="ph-night-track" viewBox="0 0 400 46" role="img" aria-label="夜间相机在共同时间轴上的曝光区间"></svg>
+        <div class="photo-shot"><span id="ph-night-recipe">曝光 20 秒 · 间隙 0 秒</span><b id="ph-night-frames">已拍 0 张</b></div>
+      </figure>
+    </div>
+    <div class="photo-transport"><button type="button" id="ph-clock-play" aria-pressed="false">播放快门</button><label>现场时间 <output id="ph-clock-label">12 秒</output><input id="ph-clock" type="range" min="0" max="60" step=".1" value="12"></label></div>
+    <small>两排色条使用同一把 60 秒时间尺。白天的短曝光放宽到最小可见线宽，竖线标出当前时刻。</small>
+
+    <details class="photo-calc" open>
+      <summary>同样拍成 10 秒视频，现场要等多久？</summary>
+      <div class="photo-calc-body"><p>30 帧／秒播放 10 秒需要 300 张。试着加长白天的间隙，观察两台相机的用时如何改变。</p>
+        <div class="photo-controls-line"><label>成片时长 <output id="ph-sec-out">10 秒</output><input id="ph-sec" type="range" min="1" max="60" value="10"></label>
+          <label>播放帧率 <select id="ph-fps"><option>24</option><option>25</option><option selected>30</option><option>60</option></select> 帧／秒</label></div>
+        <div class="photo-pair">
+          <div><h4>白天相机</h4><label>单张曝光 <select id="ph-day-exp"><option value=".001">1/1000 秒</option><option value=".01" selected>1/100 秒</option><option value=".1">1/10 秒</option><option value="1">1 秒</option></select></label>
+            <label>拍完后等待 <output id="ph-day-gap-out">5 秒</output><input id="ph-day-gap" type="range" min="0" max="60" value="5"></label>
+            <strong id="ph-day-total" class="photo-time">24 分 58 秒</strong><span class="photo-meter"><i id="ph-day-bar"></i></span><small id="ph-day-details"></small>
+          </div>
+          <div><h4>夜间相机</h4><label>单张曝光 <output id="ph-night-exp-out">20 秒</output><input id="ph-night-exp" type="range" min="1" max="60" value="20"></label>
+            <label>拍完后等待 <output id="ph-night-gap-out">0 秒</output><input id="ph-night-gap" type="range" min="0" max="60" value="0"></label>
+            <strong id="ph-night-total" class="photo-time">1 小时 40 分</strong><span class="photo-meter"><i id="ph-night-bar"></i></span><small id="ph-night-details"></small>
+          </div>
+        </div>
+        <p id="ph-count"></p>
+        <small>拍摄时长等于所有照片的曝光时间，加上相邻照片之间的等待时间。占空比取单张曝光除以拍摄周期。计算忽略机内写入等耗时。</small>
+        <button id="ph-reset" type="button">恢复默认参数</button>
+      </div>
+    </details>
+  </article>
+
+  <article class="photo-block">
+    <h3>把同一组照片播放，或叠在一起</h3>
+    <p>固定机位朝北，每张曝光 20 秒，连续拍 150 张。按顺序播放，星星缓缓移动；逐张取亮叠加，星点走过的弧线留在一张照片里。两幅图使用同一组星点和同一帧号。</p>
+    <div class="photo-scenes">
+      <figure class="photo-view"><figcaption><strong>延时 · 当前一张</strong></figcaption><svg id="ph-current" viewBox="0 0 400 170" role="img" aria-label="单帧中的星点"></svg></figure>
+      <figure class="photo-view"><figcaption><strong>星轨 · 累积到当前</strong></figcaption><svg id="ph-stacked" viewBox="0 0 400 170" role="img" aria-label="累积曝光形成的同心弧线"></svg></figure>
+    </div>
+    <div class="photo-transport"><button type="button" id="ph-stack-play" aria-pressed="false">播放序列</button><label>照片序列 <output id="ph-stack-label">第 1 / 150 张</output><input id="ph-stack" type="range" min="1" max="150" value="1"></label></div>
+    <div class="photo-actions"><button type="button" id="ph-stack-reset">回到首张</button><button type="button" id="ph-stack-full">看最终星轨</button></div>
+    <small>北天极附近的示意视野。拖到末帧时，50 分钟的周日视运动约扫过 12.5°。</small>
+  </article>
+
+  <article class="photo-block">
+    <h3>快门关上的那几秒，流星去了哪里？</h3>
+    <p>两台相机对准同一片天空，遇到同一批流星。色块表示快门开着，圆点表示拍到，叉号表示流星出现在等待期间。把上排的间隙降为零，再看两排的捕获数。</p>
+    <div class="photo-controls-line"><label>单张曝光 <output id="ph-catch-exp-out"></output><input id="ph-catch-exp" type="range" min="1" max="30" value="20"></label><label>上排间隙 <output id="ph-catch-gap-out"></output><input id="ph-catch-gap" type="range" min="0" max="30" value="10"></label></div>
+    <div class="photo-catch"><div><strong>当前设置</strong><output id="ph-hit-top"></output></div><svg id="ph-catch-a" viewBox="0 0 560 50" role="img" aria-label="有间隙的相机拍到的流星"></svg>
+      <div><strong>连续曝光</strong><output id="ph-hit-bottom"></output></div><svg id="ph-catch-b" viewBox="0 0 560 50" role="img" aria-label="连续曝光的相机拍到的流星"></svg></div>
+    <div class="photo-actions"><button type="button" id="ph-catch-new">换一组流星</button><button type="button" id="ph-catch-zero">设为零间隙</button></div>
+    <small>示例把 120 秒内的流星简化为瞬时事件，只计算快门的时间覆盖。星等、镜头视场和云量都会影响实际捕获。</small>
+  </article>
+  <h3>这一夜的底片，可以怎样用？</h3>
+  <dl class="photo-outputs">
+    <div><dt>流星单张</dt><dd>挑出划过流星的一张，保留当时的天空与地景。</dd></div>
+    <div><dt>流星合成</dt><dd>挑选多张流星帧，按需要对齐星空，用蒙版合成，并写明拍摄时段。</dd></div>
+    <div><dt>星空延时</dt><dd>按时序统一调色、连续播放，云和星空随时间移动。</dd></div>
+    <div><dt>星轨照片</dt><dd>固定机位，以地景为基准逐张取亮，累积出恒星在天空走过的轨迹。</dd></div>
+  </dl>
+</section>
+<section id="observations" aria-labelledby="observations-title">
+  <div class="section-head"><h2 id="observations-title">观测场次</h2><p>展开一场，查看当晚的时间、月光和寻星方向。</p></div>
+  <details class="event" id="geminids-2026">
+    <summary>2026 年双子座流星雨观测指南</summary>
+    <div>
+      <h3>12 月 12 日晚至 13 日凌晨 · 沽源计划</h3>
+      <p>预计极大在北京时间 14 日 22 时，参考峰值 ZHR 150。我们在预计极大前两晚观测。12 日是娥眉月，邻近张家口市区月落约 19:31，晚上 8 点开始认星时，月光影响已小。</p>
+      <p>晚 10 点用北河二找辐射点，朝东偏北、抬头约四拳。午夜后它继续升高，冬夜久坐记得带隔冷垫和相机备用电池。</p>
+      <p><a href="observations/2026-geminids.html#brief">打开沽源详页，拖动时间看方位 →</a> · <a href="observations/2026-geminids.html#activity">看 ZHR 曲线和当夜放大图</a></p>
+    </div>
+  </details>
+<details class="event" id="perseids-2026">
+  <summary>2026 年英仙座流星雨观测指南</summary>
+  <div>
+    <h3>8 月 12 日晚至 13 日凌晨 · 沽源教学示例</h3>
+    <p>这场夏季流星雨来自斯威夫特–塔特尔彗星留下的颗粒。国际流星组织给出的活动期为 7 月 17 日至 8 月 24 日，常规极大预计在北京时间 8 月 13 日 10—12 时，典型极大 ZHR 约为 100。</p>
+    <h3>极大落在白天，挑哪几个小时？</h3>
+    <p>在沽源，可以选极大前一夜的 <strong>13 日 0—3 时</strong>。这三小时里，辐射点从约 34° 升到 57°。13 日 01:36 正逢新月，月光影响很小。若有低云，记下遮挡时段，再比较各时段看到的流星数。</p>
+    <h3>从仙后座的 W 找到辐射点</h3>
+    <p>凌晨 2 时面朝东北，把手臂伸直，从地平线向上量约五拳。先认出形似 W 的仙后座，再沿星图找仙后座与英仙座之间的双星团，辐射点就在附近。认好天区后，把视线移向东边开阔的半空，留心那些较长的光迹。</p>
+    <div class="table-wrap">
+      <table>
+        <caption>平定堡镇上空的辐射点 · 北京时间</caption>
+        <thead><tr><th scope="col">时刻</th><th scope="col">方位（真北起算）</th><th scope="col">高度</th></tr></thead>
+        <tbody>
+          <tr><td>12 日 22 时</td><td>北偏东 29°</td><td>21°</td></tr>
+          <tr><td>13 日 0 时</td><td>东北 40°</td><td>34°</td></tr>
+          <tr><td>13 日 2 时</td><td>东北 45°</td><td>49°</td></tr>
+          <tr><td>13 日 3 时</td><td>东北 44°</td><td>57°</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">方向取沽源平定堡镇（北纬 41.67°、东经 115.68°）估算，以极大附近的赤经 48°、赤纬 +58° 和当地恒星时换算，取整至 1°。夏夜拍摄请定时检查镜片是否结露。</p>
+    <p><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a> · <a href="https://www.timeanddate.com/moon/phases/china/zhangjiakou?year=2026">张家口月相</a> · <a href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/">NASA 英仙座资料</a></p>
+  </div>
+</details>
+</section>
+</main>
+<footer class="guide-footer"><a href="#top">返回页首 ↑</a><span class="ref-links"><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a><a href="https://science.nasa.gov/solar-system/meteors-meteorites/">NASA 流星与陨石</a></span></footer>
 <script>
-'use strict';const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';function el(tag,attrs={},parent){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(parent)parent.append(n);return n}function tx(parent,x,y,s,attrs={}){const n=el('text',{x,y,fill:'#aebed2','font-size':11,...attrs},parent);n.textContent=s;return n}function rng(seed){return()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}}function stars(id,w,h,count,seed=5){const p=$(id),r=rng(seed);for(let i=0;i<count;i++)el('circle',{cx:r()*w,cy:r()*h,r:.3+r()*.75,fill:'#dce9ff',opacity:.15+r()*.55},p)}function date(d){const x=new Date(Date.UTC(2026,0,+d));return (x.getUTCMonth()+1)+' 月 '+x.getUTCDate()+' 日'}function set(id,s){$(id).textContent=s}function listen(ids,fn){ids.forEach(i=>$(i).addEventListener('input',fn))}function playable(button,slider,update,step=1,delay=55){let timer=null;const b=$(button),s=$(slider),original=b.textContent;function stop(){clearInterval(timer);timer=null;b.textContent=original;b.setAttribute('aria-pressed','false')}b.onclick=()=>{if(timer!==null){stop();return}b.textContent='暂停';b.setAttribute('aria-pressed','true');timer=setInterval(()=>{let n=+s.value+step;if(n>+s.max)n=+s.min;s.value=n;update()},delay)};return stop}
-function sky(c,kind='winter',seed=12){const w=c.width,h=c.height,g=c.getContext('2d'),r=rng(seed);let bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#071020');bg.addColorStop(.72,'#18283d');bg.addColorStop(1,'#354452');g.fillStyle=bg;g.fillRect(0,0,w,h);let summer=kind==='summer',hero=kind==='hero',band=summer?1:hero?.65:.21;for(let i=0;i<2500;i++){let x=r()*w,y=h*(.82-.65*x/w)+(r()+r()+r()-1.5)*h*.22;if(y<0||y>h)continue;let a=r()*band*.24;g.fillStyle=`rgba(${i%3===0?'227,193,160':'158,179,219'},${a})`;g.beginPath();g.ellipse(x,y,1+r()*5,.7+r()*2,0,0,7);g.fill()}for(let i=0;i<(hero?850:290);i++){let x=r()*w,y=r()*h*.93,z=r(),a=.18+r()*.75;g.fillStyle=`rgba(220,235,255,${a})`;g.beginPath();g.arc(x,y,z>.97?1.6:z>.8?.8:.45,0,7);g.fill()}if(hero){for(let i=0;i<5;i++){let x=w*(.35+r()*.6),y=h*(.07+r()*.4),len=w*(.04+r()*.075);let l=g.createLinearGradient(x-len,y+len*.55,x,y);l.addColorStop(0,'#f8d7a900');l.addColorStop(1,'#fff1c8');g.strokeStyle=l;g.lineWidth=1.4;g.beginPath();g.moveTo(x-len,y+len*.55);g.lineTo(x,y);g.stroke()}}mountains(g,w,h,r)}function mountains(g,w,h,r){for(let k=0;k<3;k++){g.fillStyle=['#28384a','#152333','#0a1220'][k];g.beginPath();g.moveTo(0,h);for(let i=0;i<=22;i++){let x=i*w/22,y=h*(.78+k*.066)-r()*h*.11;g.lineTo(x,y)}g.lineTo(w,h);g.closePath();g.fill()}}function daytime(c){const g=c.getContext('2d'),w=c.width,h=c.height,r=rng(3);let gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#4b83b4');gr.addColorStop(1,'#c7d8e6');g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<28;i++){g.fillStyle='rgba(249,246,239,.24)';g.beginPath();g.ellipse(r()*w,r()*h*.58,25+r()*45,4+r()*9,0,0,7);g.fill()}mountains(g,w,h,r)}function heroDraw(){const c=$('heroSky'),r=c.getBoundingClientRect();c.width=Math.min(1800,Math.max(600,r.width));c.height=Math.max(400,r.height);sky(c,'hero',18)}heroDraw();window.addEventListener('resize',heroDraw);sky($('summer'),'summer');sky($('winter'),'winter');sky($('nightScene'),'winter');daytime($('dayScene'));window.addEventListener('scroll',()=>{$('progress').style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
-stars('galStars',360,280,110);stars('hexStars',360,290,90,7);stars('orbitStars',360,300,100,8);stars('radStars',360,245,105,9);for(let i=0;i<5;i++)el('path',{d:'M78 140 C45 101 6 144 36 176 C82 215 151 132 125 87 C100 44 23 84 11 120',fill:'none',stroke:'#c1b6e4','stroke-width':4,opacity:.13,transform:`rotate(${i*72} 78 140)`},$('spirals'));
-function season(){const d=+$('seasonDay').value,a=(d-172)*2*Math.PI/365,x=237-52*Math.cos(a),y=140-52*Math.sin(a);$('seasonEarth').setAttribute('transform',`translate(${x} ${y}) rotate(${a*180/Math.PI})`);set('seasonDate',date(d));set('seasonSvgLabel',Math.cos(a)>.65?'夏季附近 · 夜晚朝向银心':Math.cos(a)<-.65?'冬季附近 · 夜晚朝向外围':'春秋季附近 · 观测方向逐渐变化')}listen(['seasonDay'],season);const stopSeason=playable('seasonPlay','seasonDay',season,2,40);$('summerBtn').onclick=()=>{stopSeason();$('seasonDay').value=172;season()};$('winterBtn').onclick=()=>{stopSeason();$('seasonDay').value=355;season()};season();
-[[153,28,'五车二',10,18],[278,78,'北河三',-10,-12],[308,158,'南河三',-12,18],[218,245,'天狼星',12,-8],[89,220,'参宿七',-12,19],[48,103,'毕宿五',12,-8],[120,156,'参宿四',-5,-10]].forEach(([x,y,s,dx,dy],i)=>{const p=$('hexLabels');el('circle',{cx:x,cy:y,r:i===3?4:3,fill:i===6?'#e6a578':'#e4edff'},p);tx(p,x+dx,y+dy,s,{'font-size':11,'text-anchor':dx<0?'end':'start'})});
-const db=$('debris'),rr=rng(17);el('ellipse',{cx:188,cy:146,rx:62,ry:125,fill:'none',stroke:'#e6bd91','stroke-width':20,opacity:.09},db);for(let i=0;i<220;i++){let a=rr()*Math.PI*2,j=(rr()-.5)*19;el('circle',{cx:188+(62+j)*Math.cos(a),cy:146+(125+j)*Math.sin(a),r:.35+rr(),fill:'#edc99b',opacity:.18+rr()*.55},db)}function orbit(){const d=+$('orbitDay').value,a=(d-348)*2*Math.PI/365;$('orbitEarth').setAttribute('transform',`translate(${156+94*Math.cos(a)} ${146+94*Math.sin(a)})`);set('orbitDate',date(d));$('meteorSparks').style.display=d>=338&&d<=354?'':'none';set('orbitStatus',d===348?'12 月 14 日 · 预计极大日':d===345||d===346?'我们的出行日期 · 极大前活跃阶段':d>=338&&d<=354?'双子座流星雨活动期（示意）':'地球公转途中')}listen(['orbitDay'],orbit);const stopOrbit=playable('orbitPlay','orbitDay',orbit,2,45);$('orbitTrip').onclick=()=>{stopOrbit();$('orbitDay').value=345;orbit()};$('orbitPeak').onclick=()=>{stopOrbit();$('orbitDay').value=348;orbit()};orbit();
-let radSeed=21,radLines=true;function radiant(){const p=$('radTrails');p.replaceChildren();const r=rng(radSeed);for(let i=0;i<13;i++){let a=i*2*Math.PI/13+(r()-.5)*.32,lo=28+r()*43,hi=lo+20+r()*35,dx=Math.cos(a),dy=Math.sin(a);if(radLines)el('line',{x1:180,y1:110,x2:180+dx*lo,y2:110+dy*lo,stroke:'#8398b6','stroke-dasharray':'3 4',opacity:.5},p);el('line',{x1:180+dx*lo,y1:110+dy*lo,x2:180+dx*hi,y2:110+dy*hi,stroke:'#e7eeff','stroke-width':1.8,'stroke-linecap':'round'},p);el('circle',{cx:180+dx*hi,cy:110+dy*hi,r:1.5,fill:'#fff0cf'},p)} }$('radiantToggle').onclick=()=>{radLines=!radLines;$('radiantToggle').textContent=radLines?'隐藏反向延长线':'显示反向延长线';$('radiantToggle').setAttribute('aria-pressed',String(radLines));radiant()};$('radiantNew').onclick=()=>{radSeed++;radiant()};radiant();
-function timeline(id,night){const p=$(id);for(let i=0;i<6;i++){const x=15+i*55;el('rect',{x,y:25,width:night?54:2,height:28,rx:1,fill:'#829cd2'},p);if(night)tx(p,x+27,43,'20s',{'text-anchor':'middle',fill:'#fff'});tx(p,x+(night?27:1),68,`第${i+1}张`,{'text-anchor':'middle','font-size':9})}el('path',{d:'M15 83 H343 l-5 -4 m5 4 l-5 4',fill:'none',stroke:'#7c92ae'},p);tx(p,180,101,'真实时间 →',{'text-anchor':'middle'});tx(p,43,16,night?'20 秒':'5 秒间隙（约）',{'text-anchor':'middle','font-size':10});}timeline('dayTimeline',false);timeline('nightTimeline',true);
-function fmt(s){s=Math.round(s*100)/100;let h=Math.floor(s/3600),m=Math.floor(s%3600/60),v=+(s%60).toFixed(2);return (h?h+' 小时 ':'')+(m?m+' 分 ':'')+(v||(!h&&!m)?v+' 秒':'')}const calcIds=['videoSec','fps','dayExp','dayGap','nightExp','nightGap'];function calc(){const [sec,fps,de,dg,ne,ng]=calcIds.map(i=>+$(i).value),n=sec*fps,dt=n*de+(n-1)*dg,nt=n*ne+(n-1)*ng;set('videoSecOut',sec+' 秒');set('frameCount',n.toLocaleString()+' 张');set('dayGapOut',dg+' 秒');set('nightExpOut',ne+' 秒');set('nightGapOut',ng+' 秒');set('dayTotal',fmt(dt));set('nightTotal',fmt(nt));for(const [prefix,e,g,t] of [['day',de,dg,dt],['night',ne,ng,nt]]){set(prefix+'Details',`累计曝光 ${fmt(n*e)} · 占空比 ${(100*e/(e+g)).toFixed(2)}% · ${+(t/sec).toFixed(1)}× 压缩`);set(prefix+'BarLabel',fmt(t));$(prefix+'Bar').style.width=100*t/Math.max(dt,nt)+'%'}}listen(calcIds,calc);$('calcReset').onclick=()=>{[10,30,.01,5,20,0].forEach((v,i)=>$(calcIds[i]).value=v);calc()};calc();
-const flow=$('photoFlow');for(let i=0;i<4;i++){let x=24+i*83;el('rect',{x,y:9,width:66,height:42,rx:4,fill:'#18283f'},flow);for(let j=0;j<8;j++)el('circle',{cx:x+5+(j*19+i*2)%55,cy:14+(j*11+i)%29,r:j%3===0?1.2:.6,fill:'#e2ebff'},flow);tx(flow,x+33,64,'照片 '+(i+1),{'text-anchor':'middle','font-size':10})}el('path',{d:'M180 70 V83 H90 V100 M180 83 H270 V100',fill:'none',stroke:'#829cd2'},flow);for(const [x,s,t] of [[17,'顺序播放','延时视频'],[197,'变亮堆栈','星轨照片']]){el('rect',{x,y:100,width:146,height:34,rx:5,fill:'#1a2b43',stroke:'#405a7e'},flow);tx(flow,x+73,113,s,{'text-anchor':'middle',fill:'#dceaff'});tx(flow,x+73,127,t,{'text-anchor':'middle','font-size':10})}
-const stR=rng(39),st=Array.from({length:180},()=>({r:15+stR()*360,a:stR()*Math.PI*2,z:.45+stR()*1.2,alpha:.22+stR()*.72}));function frame(c,n,stack){let g=c.getContext('2d'),w=c.width,h=c.height,cx=w*.55,cy=h*.34;let bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#071020');bg.addColorStop(1,'#23364b');g.fillStyle=bg;g.fillRect(0,0,w,h);let ang=(n-1)*.0048;for(let s of st){g.strokeStyle=g.fillStyle=`rgba(220,233,255,${s.alpha})`;g.lineWidth=s.z;g.lineCap='round';g.beginPath();if(stack&&n>1){g.arc(cx,cy,s.r,s.a,s.a+ang);g.stroke()}else{g.arc(cx+s.r*Math.cos(s.a+ang),cy+s.r*Math.sin(s.a+ang),s.z*.65,0,7);g.fill()}}g.fillStyle='#e8edff';g.beginPath();g.arc(cx,cy,1.5,0,7);g.fill();mountains(g,w,h,rng(4))}function stack(){const n=+$('stackSlider').value;frame($('timelapse'),n,false);frame($('trails'),n,true);set('stackFrame',`第 ${n} / 150 帧`)}listen(['stackSlider'],stack);const stopStack=playable('stackPlay','stackSlider',stack,1,50);$('stackReset').onclick=()=>{stopStack();$('stackSlider').value=1;stack()};$('stackFull').onclick=()=>{stopStack();$('stackSlider').value=150;stack()};stack();
-let catchSeed=19;function catchDraw(){const p=$('catchSvg');p.replaceChildren();const e=+$('catchExp').value,g=+$('catchGap').value,cycle=e+g,scale=330/120;set('catchExpOut',e+' 秒');set('catchGapOut',g+' 秒');const r=rng(catchSeed),events=Array.from({length:12},()=>r()*120).sort((a,b)=>a-b);for(const [y,gap] of [[36,g],[106,0]]){let hits=0;tx(p,15,y-11,gap===0&&y===106?'连续曝光（对照）':'当前设置',{'font-size':11});for(let t=0;t<120;t+=e+gap){el('rect',{x:15+t*scale,y,width:Math.max(.3,Math.min(e,120-t)*scale-.6),height:22,rx:1,fill:'#829cd2',opacity:.85},p)}for(let t of events){let ok=t%(e+gap)<e;hits+=ok;let x=15+t*scale;el('path',{d:`M${x+3} ${y-5} l-5 18`,stroke:ok?'#ffe1ad':'#e58286','stroke-width':2,'stroke-linecap':'round'},p)}if(y===36)set('catchResult',`模拟捕获 ${hits} / ${events.length} · 理想占空比 ${(100*e/cycle).toFixed(1)}%`);tx(p,345,y+37,`${hits}/${events.length} 颗`,{'text-anchor':'end','font-size':10})}tx(p,15,164,'0 s',{'font-size':10});tx(p,345,164,'120 s',{'text-anchor':'end','font-size':10})}listen(['catchExp','catchGap'],catchDraw);$('catchNew').onclick=()=>{catchSeed++;catchDraw()};$('catchZero').onclick=()=>{$('catchGap').value=0;catchDraw()};catchDraw();
-const cal=$('calendarSvg'),cx=d=>22+(d-4)*19.7;el('rect',{x:cx(4),y:42,width:cx(20)-cx(4),height:14,rx:7,fill:'#354862'},cal);el('rect',{x:cx(11)-5,y:35,width:cx(12)-cx(11)+10,height:28,rx:4,fill:'#90b9e4'},cal);el('line',{x1:cx(14),x2:cx(14),y1:23,y2:70,stroke:'#e5bc86','stroke-width':2},cal);tx(cal,cx(14),18,'预计极大',{'text-anchor':'middle',fill:'#e5bc86'});for(let d of [4,8,11,12,14,17,20])tx(cal,cx(d),84,String(d),{'text-anchor':'middle','font-size':10});tx(cal,cx(11.5),103,'出行窗口',{'text-anchor':'middle',fill:'#90b9e4'});tx(cal,22,103,'12 月',{'font-size':10});
-</script></body></html>
+  const heightControl = document.getElementById('rate-height');
+  heightControl.addEventListener('input', () => {
+    const height = Number(heightControl.value);
+    const fraction = Math.sin(height * Math.PI / 180);
+    document.getElementById('rate-readout').value = height + '°';
+    document.getElementById('rate-bar').setAttribute('width', 376 * fraction);
+    document.getElementById('rate-value').textContent = '约 ' + Math.round(100 * fraction) + ' 颗/小时';
+  });
+
+  function openLinkedSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    const disclosure = target?.closest('details');
+    if (disclosure && !disclosure.open) {
+      disclosure.open = true;
+      target.scrollIntoView();
+    }
+  }
+  document.querySelector('[data-open]').addEventListener('click', event => {
+    document.getElementById(event.currentTarget.dataset.open).open = true;
+  });
+  window.addEventListener('hashchange', openLinkedSection);
+  openLinkedSection();
+
+  if (['#field', '#brief'].includes(location.hash)) {
+    location.replace('observations/2026-geminids.html' + location.hash);
+  }
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const root = $('solar-geometry');
+  if (!root) return;
+  const rad = Math.PI/180, eps = 23.44;
+  const nodes = [[-9,-90],[79,0],[172,90],[266,180],[356,270],[444,360]];
+  const seasons = [[79,'春分'],[172,'夏至'],[266,'秋分'],[356,'冬至']];
+  const refs = Array.from(document.querySelectorAll('[data-sg-ref]'));
+  const blue='#81c9ef', gold='#f2c477', purple='#d0a9ef', ink='#d5e3ef', muted='#9ab3cd';
+  let lat=41.67, day=172;
+  const dec = d => {
+    const i=nodes.findIndex((p,i)=>i<nodes.length-1 && d>=p[0] && d<=nodes[i+1][0]);
+    const a=nodes[i], b=nodes[i+1];
+    const L=a[1]+(d-a[0])/(b[0]-a[0])*(b[1]-a[1]);
+    return Math.asin(Math.sin(L*rad)*Math.sin(eps*rad))/rad;
+  };
+  const altitude=(v,d)=>90-Math.abs(v-dec(d));
+  const fmt=v=>(Math.abs(v)<.005?0:v).toFixed(2)+'°';
+  const signed=v=>(v>.005?'+':'')+fmt(v);
+  const text=(x,y,s,c=ink,anchor='start',size=11)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+c+'">'+s+'</text>';
+  const pt=(x,y,a,r)=>[x+r*Math.cos(a*rad),y-r*Math.sin(a*rad)];
+  const line=(p,q,c,w=1.5,extra='')=>'<path d="M'+p.join(' ')+' L'+q.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+  const arc=(x,y,a,b,r,c,w=2)=>Math.abs(a-b)<.001?'': '<path d="M'+pt(x,y,a,r).join(' ')+' A'+r+' '+r+' 0 '+(Math.abs(b-a)>180?1:0)+' '+(b<a?1:0)+' '+pt(x,y,b,r).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
+  const circle=(x,y,r,c,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+extra+'/>';
+  const marker=(id,c)=>'<marker id="'+id+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="'+c+'"/></marker>';
+  const bg=(h)=>'<rect width="360" height="'+h+'" rx="8" fill="#0b1828"/>';
+  const mark=id=>'marker-end="url(#'+id+')"';
+  function earth(delta,h) {
+    const cx=116,cy=190,R=70;
+    const [x,y]=pt(cx,cy,lat,R), base=delta>lat?lat+90:lat-90;
+    const point=(a,r)=>pt(x,y,a,r);
+    const short=v=>v.toFixed(1)+'°';
+    const date=new Date(Date.UTC(2026,0,day));
+    let svg='<defs><radialGradient id="earth2" cx=".35" cy=".35" r=".7"><stop stop-color="#32799b"/><stop offset="1" stop-color="#17374e"/></radialGradient>'+marker('pa2','#81c9ef')+marker('sa2','#f2c477')+'</defs><rect width="360" height="350" rx="10" fill="#0b1828"/>';
+    svg+=circle(cx,cy,R,'url(#earth2)','stroke="#6693b6"');
+    svg+='<path d="M116 29V282 M24 190H205" stroke="#81a6c0" stroke-dasharray="4 4" opacity=".7"/>';
+    svg+=text(107,113,'北极','#adc8df','end')+text(23,205,'赤道','#adc8df')+text(116,222,'地球','#e0ecf5','middle',13);
+    svg+=line([cx,cy],point(lat,52),'#c2d6e6',1,'stroke-dasharray="4 4" opacity=".7"');
+    svg+=arc(cx,cy,0,lat,26,'#a9c4d9',1.4);
+    svg+=text(116+42*Math.cos(lat*rad/2),185-42*Math.sin(lat*rad/2),short(lat),'#cfdeeb','middle',10);
+    svg+=line(point(lat+90,96),point(lat-90,112),'#d5e3ef',1.7);
+    // The north label is kept inside the original viewBox at very high latitudes.
+    const n=point(lat+90,106),south=point(lat-90,124);
+    svg+=text(Math.max(12,n[0]),n[1]+4,'北','#d5e3ef','middle',11)+text(south[0],south[1]+4,'南','#d5e3ef','middle',11);
+    svg+=line([x,y],[x,35],'#81c9ef',2,mark('pa2'))+text(x+9,25,'北极星方向','#81c9ef');
+    svg+=line([x,y],point(delta,135),'#f2c477',2.2,mark('sa2')+(h<0?' stroke-dasharray="5 4"':''));
+    const sun=point(delta,135);
+    svg+=text(sun[0],sun[1]-12,'太阳方向','#f2c477','end',12);
+    svg+=arc(x,y,lat+90,90,35,'#81c9ef',2.3);
+    const pa=point(90+lat/2,49);
+    svg+=text(pa[0]-5,pa[1],short(lat),'#81c9ef','end',12);
+    svg+=arc(x,y,base,delta,44,'#f2c477',2.3);
+    const ha=point((base+delta)/2,62);
+    svg+=text(ha[0],ha[1]+5,short(h),'#f2c477','middle',12);
+    svg+=circle(x,y,4.5,'#fff')+text(x+9,y-10,'观测者','#e0ecf5');
+    svg+=line([20,307],[42,307],'#d5e3ef',2)+text(49,311,'当地地平线','#d5e3ef');
+    svg+=text(340,311,'太阳赤纬 '+signed(delta),'#f2c477','end');
+    svg+=text(180,335,(date.getUTCMonth()+1)+'月'+date.getUTCDate()+'日 · 当地太阳正午','#9ab3cd','middle');
+    $('sg-earth').innerHTML=svg;
+  }
+  function directions(delta) {
+    const x=180,y=154;
+    let svg='<defs>'+marker('sg-axis-arrow',blue)+marker('sg-view-arrow',gold)+marker('sg-ray-arrow',purple)+'</defs>'+bg(328);
+    svg+=line([19,y],[341,y],muted,1,'stroke-dasharray="4 4" opacity=".65"');
+    svg+=line([x,y],[x,32],blue,2,mark('sg-axis-arrow'))+text(x,22,'北极星 / 北向自转轴',blue,'middle',12);
+    svg+=line([x,y],pt(x,y,eps,145),muted,1,'stroke-dasharray="3 5"')+line([x,y],pt(x,y,-eps,145),muted,1,'stroke-dasharray="3 5"');
+    svg+=text(342,91,'+ε 夏至',muted,'end',10)+text(342,225,'−ε 冬至',muted,'end',10);
+    svg+=line([x,y],pt(x,y,delta,145),gold,2.2,mark('sg-view-arrow'));
+    svg+=line([x,y],pt(x,y,delta+180,145),purple,2.2,mark('sg-ray-arrow'));
+    svg+=arc(x,y,90,delta,50,gold,2.1)+arc(x,y,90,delta+180,75,purple,2.1)+arc(x,y,0,delta,110,muted,1.5);
+    const a=pt(x,y,(90+delta)/2,63),b=pt(x,y,(270+delta)/2,90);
+    svg+=text(a[0]+5,a[1]+3,fmt(90-delta),gold,'start',12)+text(b[0]-3,b[1]-3,fmt(90+delta),purple,'end',12);
+    svg+=circle(x,y,4,'#e3edf5')+text(x+5,y+17,'赤道面',muted,'start',10)+text(340,244,'太阳赤纬 δ = '+signed(delta),muted,'end',11);
+    svg+=line([19,264],[39,264],gold,2)+text(46,268,'朝向太阳：90°−δ',gold);
+    svg+=line([19,285],[39,285],purple,2)+text(46,289,'光线传播：90°+δ',purple);
+    svg+=text(180,313,'黄赤交角 ε = 23.44°（固定）；虚线为太阳方向极限',ink,'middle',10);
+    $('sg-directions').innerHTML=svg;
+  }
+  const X=d=>34+(d-1)*341/364;
+  const poly=(fn,Y,c,w,dash='')=>'<polyline points="'+Array.from({length:365},(_,i)=>X(i+1).toFixed(2)+','+Y(fn(i+1)).toFixed(2)).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" fill="none" '+dash+'/>';
+  const grid=(ticks,Y,bottom)=>ticks.map(h=>line([34,Y(h)],[375,Y(h)],muted,h===0?1.2:.65,'stroke-dasharray="3 4" opacity="'+(h===0?.85:.45)+'"')+text(29,Y(h)+3,fmt(h).replace('.00',''),muted,'end',10)).join('')+seasons.map(([d,n])=>line([X(d),14],[X(d),bottom],muted,.7,'stroke-dasharray="3 4" opacity=".25"')+text(X(d),bottom+15,n,ink,d===356?'end':'middle',11)).join('');
+  function chart() {
+    const Y=h=>15+(90-h)*1.82;
+    let svg=grid([-30,0,30,60,90],Y,Y(-30));
+    for (const r of refs) if(r.checked){
+      const v=+r.dataset.sgRef;
+      svg+=poly(d=>altitude(v,d),Y,'#81b9e9',1.4,'stroke-dasharray="5 4" opacity=".83"');
+      svg+=text(380,Y(altitude(v,365))+3,v+'°','#81b9e9','start',9);
+    }
+    svg+=poly(d=>altitude(lat,d),Y,gold,2.8);
+    svg+=seasons.map(([d])=>circle(X(d),Y(altitude(lat,d)),3.2,gold)).join('');
+    svg+=line([X(day),15],[X(day),Y(-30)],ink,1,'stroke-dasharray="2 3" opacity=".65"')+circle(X(day),Y(altitude(lat,day)),4,gold,'stroke="#0b1828"');
+    svg+=text(205,268,'一年中的时间 · 当地太阳正午',muted,'middle',10);
+    $('sg-alt-chart').innerHTML=svg;
+    const A=h=>15+(120-h)*2.9;
+    svg=grid([60,90,120],A,A(60));
+    for(const v of [90+eps,90-eps])svg+=line([34,A(v)],[375,A(v)],muted,1,'stroke-dasharray="4 4"')+text(380,A(v)+3,fmt(v),muted,'start',9);
+    svg+=poly(d=>90+dec(d),A,purple,2.5)+poly(d=>90-dec(d),A,gold,1.8,'stroke-dasharray="5 4"');
+    svg+=line([X(day),15],[X(day),A(60)],ink,1,'stroke-dasharray="2 3" opacity=".65"')+circle(X(day),A(90+dec(day)),3.5,purple)+circle(X(day),A(90-dec(day)),3.5,gold);
+    svg+=text(205,228,'一年中的时间 · 夹角与观测纬度无关',muted,'middle',10);
+    $('sg-angle-chart').innerHTML=svg;
+  }
+  function paint(){
+    const delta=dec(day),h=altitude(lat,day),date=new Date(Date.UTC(2026,0,day));
+    $('sg-lat').value=$('sg-year-lat').value=String(lat);
+    $('sg-day').value=String(day);
+    $('sg-lat-value').value=$('sg-year-lat-value').value=fmt(lat)+' N';
+    $('sg-day-value').value=(date.getUTCMonth()+1)+' 月 '+date.getUTCDate()+' 日';
+    $('sg-polar').value=fmt(lat); $('sg-sun-alt').value=fmt(h);
+    $('sg-dec').value=signed(delta); $('sg-sun-direction').value=Math.abs(lat-delta)<.01?'天顶':h<0?'地平线以下':delta>lat?'偏北':'偏南'; $('sg-view-angle').value=fmt(90-delta); $('sg-ray-angle').value=fmt(90+delta);
+    $('sg-summer').value=fmt(altitude(lat,172)); $('sg-equinox').value=fmt(altitude(lat,79)); $('sg-winter').value=fmt(altitude(lat,356));
+    document.querySelectorAll('[data-sg-lat]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgLat===lat)));
+    document.querySelectorAll('[data-sg-day]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgDay===day)));
+    earth(delta,h); directions(delta); chart();
+  }
+  for(const id of ['sg-lat','sg-year-lat']) $(id).addEventListener('input',e=>{lat=+e.target.value;paint();});
+  $('sg-day').addEventListener('input',e=>{day=+e.target.value;paint();});
+  document.querySelectorAll('[data-sg-lat]').forEach(b=>b.addEventListener('click',()=>{lat=+b.dataset.sgLat;paint();}));
+  document.querySelectorAll('[data-sg-day]').forEach(b=>b.addEventListener('click',()=>{day=+b.dataset.sgDay;paint();}));
+  refs.forEach(r=>r.addEventListener('change',chart));
+  $('sg-geometry-reset').addEventListener('click',()=>{lat=41.67;day=172;paint();});
+  $('sg-reset').addEventListener('click',()=>{lat=41.67;refs.forEach(r=>r.checked=true);paint();});
+  paint();
+})();
+</script>
+</body>
+</html>
