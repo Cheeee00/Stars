@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="geminids.css">
   <script src="../site-location.js?v=1"></script>
   <script src="geminids.js?v=gaze-2" defer></script>
+  <script src="../geminid-forecast.js?v=20261212-1" defer></script>
   <style>
 .gem-linked{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:stretch;min-width:0}
 .gem-linked-body{min-width:0}
@@ -21,7 +22,29 @@
 .gem-linked .gem-controls{grid-template-columns:minmax(0,1fr)}
 @media(max-width:650px){.gem-linked{grid-template-columns:minmax(0,1fr) 44px}.gem-linked-rail{padding:3px}.gem-linked-rail button{font-size:.78rem}}
 </style>
-</head>
+<style>
+.rate-forecast{min-width:0;padding:clamp(10px,2.3vw,20px)}
+.rate-forecast p{font-size:.9rem}
+.rate-settings{display:grid;gap:6px;margin:.8rem 0}
+.rate-settings label{flex-wrap:wrap;align-items:center;font-size:.84rem;gap:4px}
+.rate-settings select{max-width:100%;padding:4px 7px}
+.rate-settings input[type=range]{flex-basis:100%;margin:3px 0}
+.rate-forecast svg{width:100%;max-width:none;display:block}
+.rate-legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:.74rem;color:var(--muted);margin:.4rem 0 .8rem}
+.rate-readings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.6rem 0}
+.rate-readings>div{border-top:1px solid var(--line);padding-top:5px}
+.rate-readings output{display:block;font-size:1.15rem}
+.rate-forecast .rate-best{color:var(--accent);margin:.6rem 0}
+@media(max-width:760px){.rate-forecast{width:100%}}
+
+.gem-guide .rate-forecast{margin:1rem 0;padding:clamp(10px,2.3vw,20px);border:1px solid var(--line);border-radius:12px;background:#101f2b;min-width:0}
+.gem-guide .rate-forecast h3{margin-bottom:.5rem}
+.gem-guide .rate-forecast label{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.gem-guide .rate-forecast input[type=range]{width:100%;accent-color:#e7bd82}
+.gem-guide .rate-forecast output{font-variant-numeric:tabular-nums}
+.gem-guide .rate-forecast .rate-best{color:#e7bd82}
+.rate-windows{display:flex;gap:6px;margin:.35rem 0 .6rem}.rate-windows button{flex:1;min-height:38px;white-space:nowrap}.rate-windows button[aria-pressed=true]{border-color:#d1b17b;color:#ffdd9e}.rate-location{font-size:.85rem;color:var(--muted)}
+</style></head>
 <body class="gem-guide">
   <header class="gem-bar">
     <nav aria-label="观测指南导航"><a href="../index.html#observations">← 观星手册</a><a href="#brief">当晚星空</a><a href="#activity">流量</a><a href="#field">准备</a></nav>
@@ -149,6 +172,22 @@
     <section id="activity" aria-labelledby="rate-title">
       <div class="gem-title"><p class="gem-kicker">读流量</p><h2 id="rate-title">12 日晚离极大有多远？</h2></div>
       <p>IMO 给出的活动期为 12 月 4—20 日，预计极大中心在 14 日 22 时左右，典型峰值 ZHR 为 150。ZHR 将观测统一折算到辐射点在天顶、视野无遮挡、肉眼能看见 6.5 等星的条件。现场数量还取决于辐射点高度、云、灯光和有效观测时长。</p>
+      <figure class="rate-tool rate-forecast" id="geminids-current-forecast" data-rate-forecast="event-">
+<h3>双子座流星雨 · 多日观测预测</h3>
+<p>天顶每小时出现率（ZHR）是理想条件下的标准流量，并不等于现场所见。下面用 2026 年双子座流星雨说明辐射点高度、流量、昼夜与月光的共同影响。</p>
+<div class="rate-settings">
+<p class="rate-location">观测位置：<strong data-site-name>北京</strong> · <span data-site-coords>39.90° N · 116.40° E</span></p><div class="season-actions rate-windows" role="group" aria-label="预测时间范围"><button type="button" data-rate-window="all" aria-pressed="true">多日总览</button><button type="button" data-rate-window="tonight" aria-pressed="false">本次观测夜</button></div>
+<label>无月肉眼极限星等 <output id="event-rate-lm-label">6.0</output><input id="event-rate-lm" type="range" min="3" max="6.5" step=".1" value="6"></label>
+<label>有月时极限星等 <output id="event-rate-moon-lm-label">5.5</output><input id="event-rate-moon-lm" type="range" min="3" max="6.5" step=".1" value="5.5"></label>
+</div>
+<svg id="event-rate-forecast-svg" viewBox="0 0 420 300" role="img" aria-label="2026年12月12日至17日双子座流星雨示意预测，绿色为预计每小时可见数，橙色为辐射点高度"></svg>
+<div class="rate-legend"><span style="color:#90d4bd">━━ 可见流星数（估算）</span><span style="color:#e8af85">━━ 辐射点高度</span><span>┅┅ 理想 ZHR</span><span>浅灰：白昼 / 暮光</span><span style="color:#a0a7c2">紫灰：夜间月亮在地平线上</span><span style="color:#9ecae1">蓝色阴影：本次观测 12日20时–13日04时</span></div>
+<label for="event-rate-time">观测时间（北京时间） <output id="event-rate-time-label"></output></label>
+<input id="event-rate-time" type="range" min="0" max="7200" step="15" value="1320">
+<div class="rate-readings"><div><small>辐射点高度</small><output id="event-rate-alt"></output></div><div><small>理想 ZHR</small><output id="event-rate-zhr"></output></div><div><small>预计可见数 / 小时</small><output id="event-rate-visible"></output></div><div><small>太阳 / 月球高度</small><output id="event-rate-sun-moon"></output></div></div>
+<p class="rate-best" id="event-rate-best"></p>
+<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经 112°、赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
+</figure>
       <figure class="gem-plot"><a href="geminids-zhr.png"><img src="geminids-zhr.png" alt="ZHR 随北京时间变化的曲线。上图展示 12 月 7 至 21 日，下图放大 12 日晚至 13 日凌晨。蓝线连接 2004 年历史观测点，金色星号标出 2026 年预计极大 ZHR 150。"></a>
         <figcaption>横轴为北京时间，纵轴为天顶每小时出现率（ZHR）。蓝线连接 2004 年全球目视观测的采样点，竖线为误差。金色星号单独标出 2026 年预报极大，阴影标出本次从 12 日 20:00 到 13 日 04:00 的观测夜，下图放大这段时间。两年按北京时间的月、日对齐。可点图放大。<a href="https://academic.oup.com/view-large/25807331">历史数据表</a> · <a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 年历</a></figcaption>
       </figure>
