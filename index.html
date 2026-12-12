@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="seasons.css">
   <link rel="stylesheet" href="meteors.css">
   <link rel="stylesheet" href="photo.css">
-  <script src="seasons.js" defer></script>
+  <script src="site-location.js?v=1"></script>
+  <script src="seasons.js?v=site-1" defer></script>
   <script src="meteors.js" defer></script>
   <script src="photo.js?v=2h-frames-1" defer></script>
 
@@ -286,7 +287,11 @@
 .rate-forecast .rate-best{color:var(--accent);margin:.6rem 0}
 @media(max-width:760px){.rate-forecast{width:100%}}
 </style>
-</head>
+<style>
+.site-banner{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:12px 0;color:var(--muted);font-size:.82rem}.site-banner strong{color:var(--ink)}.site-banner small{flex-basis:100%}.site-banner button{padding:5px 9px}
+.solar-inline-actions{display:flex;flex-wrap:wrap;gap:6px;margin:.5rem 0}.solar-inline-actions button{writing-mode:horizontal-tb;min-height:38px;width:auto;flex:1 1 auto;padding:5px 9px;white-space:nowrap}.solar-inline-actions button[aria-pressed=true]{border-color:#d1b17b;color:#ffdd9e}
+#solar-angle-year{margin-top:1.25rem}
+</style></head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
 <header class="topnav">
@@ -330,16 +335,17 @@
       </svg>
     </figure>
   </div>
-  <div class="mast-foot"><span>通用讲解后，可展开每一场的时间、月光和方位。</span><a href="#geminids-2026" data-open="geminids-2026">本次 · 12 月 12 日晚 · 河北沽源 ↘</a></div>
+  <div class="mast-foot"><span>通用讲解后，可展开每一场的时间、月光和方位。</span><a href="#geminids-2026" data-open="geminids-2026">本次 · 12 月 12 日晚 ↘</a></div>
 </div>
 <main class="wrap">
+<div class="site-banner"><span>观测地点：<strong data-site-name>北京</strong> · <span data-site-coords>39.90° N · 116.40° E</span></span><button type="button" data-site-locate>使用当前位置</button><small data-site-status role="status">默认北京，授权后自动更新。</small></div>
 <div id="chapter-return" class="chapter-return" hidden><a href="#top">← 返回主题导航</a></div>
 <section id="chapter-home" aria-labelledby="chapter-home-title"><div class="section-head"><h2 id="chapter-home-title">观星手册 · 主题导航</h2><p>选择一个主题进入，不必从头滚动整本手册。每个主题内保留原有交互图与内容。</p></div><div class="chapter-grid"><a class="chapter-card" href="#seasons"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='32' cy='32' r='8'/><ellipse cx='32' cy='32' rx='27' ry='18' transform='rotate(-28 32 32)'/><circle cx='55' cy='19' r='4' fill='currentColor'/></svg><div><span class="eyebrow">主题 01</span><h3>四季星空与太阳</h3><p>地球公转、星图、太阳与北极星、纬度与黄赤交角</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#night-sky"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M43 7A25 25 0 1 0 56 46A23 23 0 0 1 43 7Z'/><path d='M47 15v10m-5-5h10M57 4v8m-4-4h8'/></svg><div><span class="eyebrow">主题 02</span><h3>天文黑夜与观测条件</h3><p>昼夜长短、暮光、48.56°分界、观测时间与辐射点高度</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#meteors"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M10 52L47 15M25 56L59 22M5 35L29 11'/><circle cx='49' cy='13' r='3' fill='currentColor'/><circle cx='61' cy='20' r='2' fill='currentColor'/></svg><div><span class="eyebrow">主题 03</span><h3>流星雨与辐射点</h3><p>流星形成、母体、地球穿过颗粒带、辐射点与星座</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='6' y='18' width='52' height='34' rx='5'/><circle cx='32' cy='35' r='12'/><path d='M20 18l4-8h16l4 8M46 25h6'/></svg><div><span class="eyebrow">主题 04</span><h3>星空摄影</h3><p>曝光、延时、星轨、相机与拍摄参数</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#observations"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='9' y='12' width='46' height='44' rx='5'/><path d='M9 24h46M20 6v12M44 6v12M20 39l8 8 17-18'/></svg><div><span class="eyebrow">主题 05</span><h3>实地观测场次</h3><p>双子座沽源计划、英仙座示例、现场方位和时间轴</p><span class="chapter-enter">进入主题 →</span></div></a></div></section>
 
 <section id="seasons" aria-labelledby="season-heading">
   <div class="section-head">
     <h2 id="season-heading">为什么夏观银河，冬观繁星？</h2>
-    <p>同在沽源，同是午夜，夏天抬头能沿着银河找到人马座方向的明亮核心区；到了冬天，猎户座和一圈亮星成了路标。把日期向后推半年，看看地球的夜空转向了哪里。</p>
+    <p>同一地点，同是午夜，夏天抬头能沿着银河找到人马座方向的明亮核心区；到了冬天，猎户座和一圈亮星成了路标。把日期向后推半年，看看地球的夜空转向了哪里。</p>
   </div>
   <figure class="season-lab" aria-labelledby="season-figure-title">
     <h3 id="season-figure-title">在太空看公转，在地面认星空</h3>
@@ -373,8 +379,8 @@
         </svg>
       </div>
       <div class="season-view">
-        <h4>在沽源仰望 <span>北京时间 00:00</span></h4>
-        <svg id="season-skymap" viewBox="0 0 360 300" role="img" aria-label="沽源全天星图，圆心为天顶，外圈为地平线，东在左。">
+        <h4>在<span data-site-name>北京</span>仰望 <span>北京时间 00:00</span></h4>
+        <svg id="season-skymap" viewBox="0 0 360 300" role="img" aria-label="观测地点全天星图，圆心为天顶，外圈为地平线，东在左。">
           <defs>
             <radialGradient id="season-dome"><stop stop-color="#152c43"/><stop offset="1" stop-color="#0b1828"/></radialGradient>
             <radialGradient id="season-coreglow"><stop stop-color="#ffdcab" stop-opacity=".36"/><stop offset="1" stop-color="#c39389" stop-opacity="0"/></radialGradient>
@@ -399,29 +405,29 @@
         <button type="button" data-season-day="79">春分</button><button type="button" data-season-day="172" aria-pressed="true">夏至</button><button type="button" data-season-day="266">秋分</button><button type="button" data-season-day="356">冬至</button>
         <button type="button" id="season-play" aria-pressed="false">播放全年</button>
       </div>
-      <p id="season-explanation">夏夜朝向人马座一侧。银心在沽源的南方低空，南面地平线开阔时更容易看清。</p>
+      <p id="season-explanation">夏夜朝向人马座一侧。银心在北半球中纬度的南方低空，南面地平线开阔时更容易看清。</p>
     </div>
-    <figcaption>太阳系图只表示方向，地球到银心约 2.6 万光年。星图按平定堡镇约 41.67°N、115.68°E 绘制，中心为天顶，外圈为地平线。亮星按赤经、赤纬定位，银河带与暗星密度为示意。</figcaption>
+    <figcaption>太阳系图只表示方向，地球到银心约 2.6 万光年。星图按<span data-site-name>北京</span>（<span data-site-coords>39.90° N · 116.40° E</span>）绘制，中心为天顶，外圈为地平线。亮星按赤经、赤纬定位，银河带与暗星密度为示意。</figcaption>
   </figure>
   <details class="season-notes"><summary>四季各看什么？怎样认出冬季大六边形？</summary>
     <p>以中国北方中纬度为例，春夜可以找狮子座和室女座星系群；夏夜沿夏季大三角向南寻找银河；秋夜可用飞马座四边形定位仙女座星系；冬夜有猎户座、昴星团和冬季大六边形。暗弱星系和星云还需要暗空，有些目标要借助双筒镜或望远镜。</p>
     <p>点“冬至”，图中金线连接六颗亮星：五车二、北河三、南河三、天狼星、参宿七和毕宿五。猎户座的参宿四在六边形里面。冬天也能看到较淡的银河；冬夜长，亮星醒目，实际透明度仍取决于云雾、湿度和光污染。</p>
   </details>
 
-  <div class="viz-linked solar-local-group"><div class="viz-body"><figure class="season-lab" id="solar-geometry" aria-labelledby="sg-title">
+  <figure class="season-lab" id="solar-geometry" aria-labelledby="sg-title">
     <h3 id="sg-title"><span class="viz-figure-number" aria-hidden="true">①</span> 太阳与北极星的高度角关系</h3>
     <div class="sg-original">
       <svg id="sg-earth" viewBox="0 0 360 350" role="img" aria-label="地球剖面、当地地平线与太阳及北极星高度角"></svg>
       <div class="sg-control">
         <div class="sg-row"><label for="sg-lat">轴一：观测者纬度</label><output id="sg-lat-value" for="sg-lat sg-year-lat">39.90° N</output></div>
-        <input id="sg-lat" type="range" min="0" max="90" step=".01" value="39.90">
+        <input id="sg-lat" type="range" min="-90" max="90" step=".01" value="39.90">
         
         
-        <p class="muted" id="sg-location-status" role="status" aria-live="polite">默认北京（北纬 39.90°），定位成功后默认使用当前位置。定位仅用于本页计算。</p>
+        <div class="season-actions solar-inline-actions" role="group" aria-label="纬度预设"><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button></div><div class="season-actions solar-inline-actions" role="group" aria-label="定位与复位"><button type="button" id="sg-locate" title="使用当前位置" aria-label="使用当前位置">使用当前位置</button><button id="sg-geometry-reset" type="button" title="恢复默认位置" aria-label="恢复默认位置">恢复默认</button></div><p class="muted" id="sg-location-status" role="status" aria-live="polite">默认北京，授权后全站自动使用当前位置。</p>
         <hr class="sg-divider">
         <div class="sg-row"><label for="sg-day">轴二：一年中的时间</label><output id="sg-day-value" for="sg-day">6 月 21 日</output></div>
         <input id="sg-day" type="range" min="1" max="365" step="1" value="172">
-        <div class="sg-months"><span>1月</span><span>4月</span><span>7月</span><span>10月</span><span>12月</span></div>
+        <div class="sg-months"><span>1月</span><span>4月</span><span>7月</span><span>10月</span><span>12月</span></div><div class="season-actions solar-inline-actions" role="group" aria-label="日期预设"><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div>
         
       </div>
       <div class="sg-stats sg-original-stats">
@@ -433,13 +439,14 @@
       
       <figcaption>太阳赤纬采用黄赤交角 23.44° 的简化周年运动模型；北极星近似为北天极。负高度角表示位于地平线以下。</figcaption>
     </div>
-  </figure></div><aside class="viz-rail solar-local-rail" role="group" aria-label="位置与日期"><span class="viz-rail-title">①<br>位置与日期</span><details class="solar-button-group " open><summary>纬度</summary><div><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button><button type="button" id="sg-locate" title="使用当前位置" aria-label="使用当前位置">定位</button><button id="sg-geometry-reset" type="button" title="恢复默认位置" aria-label="恢复默认位置">复位</button></div></details><details class="solar-button-group "><summary>日期</summary><div><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div></details></aside></div><div class="viz-linked solar-local-group"><div class="viz-body"><figure class="season-lab" id="solar-year" aria-labelledby="sy-title">
+  </figure>
+<figure class="season-lab" id="solar-year" aria-labelledby="sy-title">
     <h3 id="sy-title"><span class="viz-figure-number" aria-hidden="true">②</span> 不同纬度的四季正午太阳高度</h3>
     <div class="sg-control">
       <div class="sg-row"><label for="sg-year-lat">观测地点纬度</label><output id="sg-year-lat-value" for="sg-year-lat">39.90° N</output></div>
-      <input id="sg-year-lat" type="range" min="0" max="90" step=".01" value="39.90">
+      <input id="sg-year-lat" type="range" min="-90" max="90" step=".01" value="39.90">
     </div>
-    <div class="sg-control" id="sg-star-controls">
+    <div class="sg-control"><div class="season-actions solar-inline-actions" role="group" aria-label="纬度预设"><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button></div></div><div class="sg-control" id="sg-star-controls">
       <label><input type="checkbox" id="sg-star-enable"> <strong>叠加恒星全年高度（当地太阳午夜）</strong></label>
       <div id="sg-star-parameters" hidden>
         <div class="sg-row"><label for="sg-star-ra">赤经 α</label><output id="sg-star-ra-value">18.62 h</output></div>
@@ -447,7 +454,7 @@
         <div class="sg-row"><label for="sg-star-dec">赤纬 δ</label><output id="sg-star-dec-value">+38.78°</output></div>
         <input type="range" id="sg-star-dec" min="-90" max="90" step=".01" value="38.78">
         
-        <div class="sg-legend" style="padding:0 0 .5rem"><span style="color:#d0a9ef">━━ 当前恒星</span><label><input type="checkbox" id="sg-star-refs"> 同赤经参考赤纬 0°、30°、60°、90°</label></div>
+        <div class="season-actions solar-inline-actions" role="group" aria-label="恒星预设"><button type="button" data-sg-star="18.6156,38.7837">织女星</button><button type="button" data-sg-star="2.5303,89.2641">北极星</button><button type="button" data-sg-star="17.761,-29.008">银心</button><button type="button" data-sg-star="6.7525,-16.7161">天狼星</button></div><div class="sg-legend" style="padding:0 0 .5rem"><span style="color:#d0a9ef">━━ 当前恒星</span><label><input type="checkbox" id="sg-star-refs"> 同赤经参考赤纬 0°、30°、60°、90°</label></div>
         <div class="sg-stats" style="padding:0 0 .65rem">
           <div><small>全年最高高度</small><output id="sg-star-max" class="sg-purple"></output></div>
           <div><small>全年最低高度</small><output id="sg-star-min"></output></div>
@@ -472,12 +479,14 @@
       <div><small>冬至</small><output id="sg-winter"></output></div>
     </div>
     
-    <figcaption>各图共享相关参数；竖向标记为上图所选日期。高度公式 h=90°−|纬度−太阳赤纬|。采用 2026 年四节气代表日期分段插值的太阳黄经模型，并由黄赤交角 23.44° 计算赤纬，非精密星历。赤道在春秋分太阳最高，北回归线在夏至太阳直射，北极圈是理想几何极夜分界。</figcaption>
-  </figure></div><aside class="viz-rail solar-local-rail" role="group" aria-label="年度高度"><span class="viz-rail-title">②<br>年度高度</span><details class="solar-button-group " open><summary>纬度</summary><div><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button></div></details><details class="solar-button-group "><summary>日期</summary><div><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div></details><details class="solar-button-group solar-star-group"><summary>恒星</summary><div><button type="button" data-sg-star="18.6156,38.7837">织女星</button><button type="button" data-sg-star="2.5303,89.2641">北极星</button><button type="button" data-sg-star="17.761,-29.008">银心</button><button type="button" data-sg-star="6.7525,-16.7161">天狼星</button></div></details><button id="sg-reset" type="button" title="恢复默认纬度及参考线" aria-label="恢复默认纬度及参考线">恢复参考线</button></aside></div><div class="viz-linked solar-local-group"><div class="viz-body"><figure class="season-lab" id="solar-angle-year">
+    <div class="sg-control"><div class="season-actions solar-inline-actions" role="group" aria-label="日期预设"><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div><div class="season-actions solar-inline-actions" role="group" aria-label="恢复默认"><button id="sg-reset" type="button" title="恢复默认纬度及参考线" aria-label="恢复默认纬度及参考线">恢复参考线</button></div></div><figcaption>各图共享相关参数；竖向标记为上图所选日期。高度公式 h=90°−|纬度−太阳赤纬|。采用 2026 年四节气代表日期分段插值的太阳黄经模型，并由黄赤交角 23.44° 计算赤纬，非精密星历。赤道在春秋分太阳最高，北回归线在夏至太阳直射，北极圈是理想几何极夜分界。</figcaption>
+  </figure>
+<figure class="season-lab" id="solar-angle-year">
     <h3 class="sg-angle-title"><span class="viz-figure-number" aria-hidden="true">③</span> 全年方向夹角与黄赤交角</h3>
     <div class="sg-chart"><svg id="sg-angle-chart" viewBox="0 0 430 235" role="img" aria-label="全年太阳光传播夹角和太阳视方向夹角，以及固定黄赤交角的上下限"></svg></div>
     <div class="sg-legend"><span class="sg-purple">━━ 光线传播方向：90°+δ</span><span class="sg-gold">┅┅ 朝向太阳：90°−δ</span></div>
-    <figcaption>日期与前两图同步。黄赤交角固定为 23.44°，曲线表示太阳方向与北天极方向的夹角随日期的变化。</figcaption></figure></div><aside class="viz-rail solar-local-rail" role="group" aria-label="日期"><span class="viz-rail-title">③<br>日期</span><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></aside></div><details class="season-notes" id="solar-direction-angles">
+    <div class="sg-control"><div class="season-actions solar-inline-actions" role="group" aria-label="日期预设"><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div></div><figcaption>日期与前两图同步。黄赤交角固定为 23.44°，曲线表示太阳方向与北天极方向的夹角随日期的变化。</figcaption></figure>
+<details class="season-notes" id="solar-direction-angles">
     <summary>太阳与北极星方向夹角、黄赤交角</summary>
     <div class="sg-original sg-view">
       <svg id="sg-directions" viewBox="0 0 360 328" role="img" aria-label="北向自转轴与朝向太阳方向、太阳光传播方向的两个互补角"></svg>
@@ -622,12 +631,12 @@
     <p>天文黑夜要求太阳高度低于 −18°。令 h<sub>min</sub> = −18°，得到临界纬度 <strong style="color:#81c9ef">φ = 90° − ε − 18° = 48.56° N</strong>。达到这一纬度时，夏至的天文黑夜时长为零；纬度越高，夏季没有天文黑夜的日期通常越多。</p>
   </div>
   <figure class="season-lab" id="night-daily">
-    <h3><span class="viz-figure-number" aria-hidden="true">①</span> 夏至日 · 太阳高度角与天文黑夜</h3>
+    <h3><span class="viz-figure-number" aria-hidden="true">①</span> 当地夏至 · 太阳高度角与天文黑夜</h3>
     <div class="sg-control">
-      <div class="sg-row"><label for="night-lat">观测者纬度</label><output id="night-lat-value">41.67° N</output></div>
-      <input type="range" id="night-lat" min="0" max="90" step=".01" value="41.67">
+      <div class="sg-row"><label for="night-lat">观测者纬度绝对值</label><output id="night-lat-value">39.90° N</output></div>
+      <input type="range" id="night-lat" min="0" max="90" step=".01" value="39.90">
     </div>
-    <div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="41.67" title="沽源 41.67°" aria-label="沽源 41.67°">沽源</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></div>
+    <div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="39.90" title="北京 39.90°" aria-label="北京 39.90°">北京</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></div>
     <div class="night-chart"><svg id="night-daily-svg" viewBox="0 0 360 352" role="img" aria-label="夏至24小时太阳高度与暮光分区"></svg></div>
     <div class="sg-stats">
       <div><small>午夜太阳高度角</small><output id="night-min" class="sg-gold"></output></div>
@@ -661,7 +670,7 @@
   </figure>
   <figure class="season-lab" id="night-length">
     <h3><span class="viz-figure-number" aria-hidden="true">②</span> 不同纬度的夏至天文黑夜时长</h3>
-    <div class="sg-control"><div class="sg-row"><label for="night-length-lat">观测者纬度</label><output id="night-length-lat-value">41.67° N</output></div><input type="range" id="night-length-lat" min="0" max="90" step=".01" value="41.67"></div><div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="41.67" title="沽源 41.67°" aria-label="沽源 41.67°">沽源</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></div>
+    <div class="sg-control"><div class="sg-row"><label for="night-length-lat">观测者纬度绝对值</label><output id="night-length-lat-value">39.90° N</output></div><input type="range" id="night-length-lat" min="0" max="90" step=".01" value="39.90"></div><div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="39.90" title="北京 39.90°" aria-label="北京 39.90°">北京</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></div>
     <div class="night-chart"><svg id="night-length-svg" viewBox="0 0 360 248" role="img" aria-label="纬度与夏至天文黑夜时长曲线，48.56度以上为零"></svg></div>
     <figcaption>横轴为北纬，纵轴为天文黑夜时长。蓝色阴影区域表示夏至没有天文黑夜的纬度；金色点随本图的纬度滑块与快捷按钮变化，两张交互图共享同一纬度，但各自就近操作。近新月时这个时长近似可用于估计无月观星时间，其他月相仍须核对月出月落。</figcaption>
   </figure>
@@ -686,7 +695,7 @@
 <h3>双子座流星雨 · 多日观测预测</h3>
 <p>天顶每小时出现率（ZHR）是理想条件下的标准流量，并不等于现场所见。下面用 2026 年双子座流星雨说明辐射点高度、流量、昼夜与月光的共同影响。</p>
 <div class="rate-settings">
-<label>观测位置 <select id="rate-site"><option value="39.90,116.40">北京</option><option value="41.67,115.68" selected>沽源</option><option value="40.91,115.83">赤城（县城参考）</option></select></label>
+<label>观测位置 <select id="rate-site"><option value="default" selected>北京（默认）</option><option value="39.90,116.40">北京</option><option value="41.67,115.68">沽源</option><option value="40.91,115.83">赤城（县城参考）</option></select></label>
 <label>无月肉眼极限星等 <output id="rate-lm-label">6.0</output><input id="rate-lm" type="range" min="3" max="6.5" step=".1" value="6"></label>
 <label>有月时极限星等 <output id="rate-moon-lm-label">5.5</output><input id="rate-moon-lm" type="range" min="3" max="6.5" step=".1" value="5.5"></label>
 </div>
@@ -847,24 +856,24 @@
   <details class="event" id="geminids-2026">
     <summary>2026 年双子座流星雨观测指南</summary>
     <div>
-      <h3>12 月 12 日晚至 13 日凌晨 · 沽源计划</h3>
-      <p>预计极大在北京时间 14 日 22 时，参考峰值 ZHR 150。我们在预计极大前两晚观测。12 日是娥眉月，邻近张家口市区月落约 19:31，晚上 8 点开始认星时，月光影响已小。</p>
-      <p>晚 10 点用北河二找辐射点，朝东偏北、抬头约四拳。午夜后它继续升高，冬夜久坐记得带隔冷垫和相机备用电池。</p>
-      <p><a href="observations/2026-geminids.html#brief">打开沽源详页，拖动时间看方位 →</a> · <a href="observations/2026-geminids.html#activity">看 ZHR 曲线和当夜放大图</a></p>
+      <h3>12 月 12 日晚至 13 日凌晨 · 观测指南</h3>
+      <p>预计极大在北京时间 14 日 22 时，参考峰值 ZHR 150。我们在预计极大前两晚观测。12 日是娥眉月，具体月落时间请查看按观测地点计算的详页。</p>
+      <p>晚 10 点可参考详页实时计算的方位与高度，用北河二找辐射点。午夜后它继续升高，冬夜久坐记得带隔冷垫和相机备用电池。</p>
+      <p><a href="observations/2026-geminids.html#brief">打开观测详页，拖动时间看方位 →</a> · <a href="observations/2026-geminids.html#activity">看 ZHR 曲线和当夜放大图</a></p>
     </div>
   </details>
 <details class="event" id="perseids-2026">
   <summary>2026 年英仙座流星雨观测指南</summary>
   <div>
-    <h3>8 月 12 日晚至 13 日凌晨 · 沽源教学示例</h3>
+    <h3>8 月 12 日晚至 13 日凌晨 · 教学示例</h3>
     <p>这场夏季流星雨来自斯威夫特–塔特尔彗星留下的颗粒。国际流星组织给出的活动期为 7 月 17 日至 8 月 24 日，常规极大预计在北京时间 8 月 13 日 10—12 时，典型极大 ZHR 约为 100。</p>
     <h3>极大落在白天，挑哪几个小时？</h3>
-    <p>在沽源，可以选极大前一夜的 <strong>13 日 0—3 时</strong>。这三小时里，辐射点从约 34° 升到 57°。13 日 01:36 正逢新月，月光影响很小。若有低云，记下遮挡时段，再比较各时段看到的流星数。</p>
+    <p>可参考极大前一夜的 <strong>13 日 0—3 时</strong>。具体辐射点高度随地点变化，见下表。13 日 01:36 正逢新月，月光影响很小。若有低云，记下遮挡时段，再比较各时段看到的流星数。</p>
     <h3>从仙后座的 W 找到辐射点</h3>
-    <p>凌晨 2 时面朝东北，把手臂伸直，从地平线向上量约五拳。先认出形似 W 的仙后座，再沿星图找仙后座与英仙座之间的双星团，辐射点就在附近。认好天区后，把视线移向东边开阔的半空，留心那些较长的光迹。</p>
+    <p>凌晨 2 时按下表方位和高度寻找辐射点。先认出形似 W 的仙后座，再沿星图找仙后座与英仙座之间的双星团，辐射点就在附近。认好天区后，把视线移向东边开阔的半空，留心那些较长的光迹。</p>
     <div class="table-wrap">
       <table>
-        <caption>平定堡镇上空的辐射点 · 北京时间</caption>
+        <caption><span data-site-name>北京</span>上空的辐射点 · 北京时间</caption>
         <thead><tr><th scope="col">时刻</th><th scope="col">方位（真北起算）</th><th scope="col">高度</th></tr></thead>
         <tbody>
           <tr><td>12 日 22 时</td><td>北偏东 29°</td><td>21°</td></tr>
@@ -874,8 +883,8 @@
         </tbody>
       </table>
     </div>
-    <p class="muted">方向取沽源平定堡镇（北纬 41.67°、东经 115.68°）估算，以极大附近的赤经 48°、赤纬 +58° 和当地恒星时换算，取整至 1°。夏夜拍摄请定时检查镜片是否结露。</p>
-    <p><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a> · <a href="https://www.timeanddate.com/moon/phases/china/zhangjiakou?year=2026">张家口月相</a> · <a href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/">NASA 英仙座资料</a></p>
+    <p class="muted">方向取<span data-site-name>北京</span>（<span data-site-coords>39.90° N · 116.40° E</span>）估算，以极大附近的赤经 48°、赤纬 +58° 和当地恒星时换算，取整至 1°。夏夜拍摄请定时检查镜片是否结露。</p>
+    <p><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc?year=2026">月相参考</a> · <a href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/">NASA 英仙座资料</a></p>
   </div>
 </details>
 <nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#photo" class="chapter-prev" aria-label="上一页：星空摄影">上一页</a><a href="#top" class="chapter-home-link">返回主页</a><span class="chapter-next" aria-disabled="true">下一页</span></nav>
@@ -891,7 +900,7 @@
     const altitude=(ra,dec,lst,lat)=>Math.asin(clip(Math.sin(lat*r)*Math.sin(dec*r)+Math.cos(lat*r)*Math.cos(dec*r)*Math.cos((lst-ra)*r)))/r;
     function sample(min){
       const ms=start+min*60000, d=(ms-Date.UTC(2000,0,1,12))/86400000;
-      const [lat,lon]=$('rate-site').value.split(',').map(Number);
+      const selected=$('rate-site').value;const {lat,lon}=selected==='default'?window.StarSite.current:(()=>{const [lat,lon]=selected.split(',').map(Number);return {lat,lon};})();
       const lst=norm(280.46061837+360.98564736629*d+lon);
       const L=norm(280.46+.9856474*d+1.915*Math.sin((357.528+.9856003*d)*r)+.020*Math.sin(2*(357.528+.9856003*d)*r));
       const sun=eq(L),elong=360*(ms-newMoon)/86400000/29.53059,moon=eq(L+elong);
@@ -932,7 +941,7 @@
     }
     for(const id of ['rate-site','rate-lm','rate-moon-lm'])$(id).addEventListener('input',draw);
     $('rate-time').addEventListener('input',update);
-    draw();
+    window.StarSite.subscribe(site=>{$('rate-site').options[0].textContent=site.name+'（默认）';$('rate-site').value='default';draw();});
   })();
 
   const topicGroups = [
@@ -1105,7 +1114,7 @@
     const delta=dec(day),h=altitude(lat,day),date=new Date(Date.UTC(2026,0,day));
     $('sg-lat').value=$('sg-year-lat').value=String(lat);
     $('sg-day').value=String(day);
-    $('sg-lat-value').value=$('sg-year-lat-value').value=fmt(lat)+' N';
+    $('sg-lat-value').value=$('sg-year-lat-value').value=window.StarSite.coord(lat,'N','S');
     $('sg-day-value').value=(date.getUTCMonth()+1)+' 月 '+date.getUTCDate()+' 日';
     $('sg-polar').value=fmt(lat); $('sg-sun-alt').value=fmt(h);
     $('sg-dec').value=signed(delta); $('sg-sun-direction').value=Math.abs(lat-delta)<.01?'天顶':h<0?'地平线以下':delta>lat?'偏北':'偏南'; $('sg-view-angle').value=fmt(90-delta); $('sg-ray-angle').value=fmt(90+delta);
@@ -1114,52 +1123,14 @@
     document.querySelectorAll('[data-sg-day]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgDay===day)));
     earth(delta,h); directions(delta); chart();
   }
-  let locationRequest=0, attempted=false, manuallyChosen=false;
   const locateButton=$('sg-locate'), locationStatus=$('sg-location-status');
-  function manualLatitude(value, label){
-    manuallyChosen=true;
-    locationRequest++;
-    locateButton.disabled=false;
-    lat=value;
-    locationStatus.textContent=(label||('手动选择北纬 '+fmt(value)+'。'))+' 默认位置：'+defaultDescription()+'。';
-    paint();
-  }
-  function defaultDescription(){return (defaultLocated?'当前位置':'北京')+'（北纬 '+fmt(defaultLat)+'）';}
-  function resetLocation(){
-    manualLatitude(defaultLat,'已恢复默认位置。');
-  }
-  function locate(){
-    attempted=true;
-    if(!navigator.geolocation||!window.isSecureContext){
-      locationStatus.textContent='此浏览器或页面不支持安全定位，保留当前纬度。';return;
-    }
-    const request=++locationRequest;
-    locateButton.disabled=true;
-    locationStatus.textContent='正在请求浏览器定位权限…';
-    const finish=()=>{if(request!==locationRequest)return false;locateButton.disabled=false;return true;};
-    try{
-      navigator.geolocation.getCurrentPosition(position=>{
-        if(!finish())return;
-        const value=position.coords.latitude;
-        if(!Number.isFinite(value)||value<0||value>90){
-          locationStatus.textContent='当前演示仅支持北半球；未应用定位，保留当前纬度。';return;
-        }
-        defaultLat=Math.round(value*100)/100;
-        defaultLocated=true;
-        lat=defaultLat;
-        locationStatus.textContent='默认位置已设为当前位置：北纬 '+fmt(lat)+'（浏览器定位；不上传位置）。';
-        paint();
-      },error=>{
-        if(!finish())return;
-        const reason=({1:'定位权限未获授权',2:'暂时无法获取位置',3:'定位超时'})[error.code]||'定位失败';
-        locationStatus.textContent=reason+'，保留当前纬度；可再次点击使用当前位置。';
-      },{enableHighAccuracy:false,timeout:10000,maximumAge:0});
-    }catch(e){if(finish())locationStatus.textContent='浏览器限制了定位，保留当前纬度。';}
-  }
-  locateButton.addEventListener('click',locate);
+  function defaultDescription(){return window.StarSite.current.name+'（'+window.StarSite.coord(window.StarSite.current.lat,'N','S')+'）';}
+  function manualLatitude(value,label){lat=value;locationStatus.textContent=(label||('手动纬度 '+window.StarSite.coord(value,'N','S')+'。'))+' 默认位置：'+defaultDescription()+'。';paint();}
+  function resetLocation(){manualLatitude(defaultLat,'已恢复默认位置。');}
+  locateButton.addEventListener('click',()=>window.StarSite.locate());
   for(const id of ['sg-lat','sg-year-lat']) $(id).addEventListener('input',e=>manualLatitude(+e.target.value));
   $('sg-day').addEventListener('input',e=>{day=+e.target.value;paint();});
-  document.querySelectorAll('[data-sg-lat]').forEach(b=>b.addEventListener('click',()=>manualLatitude(+b.dataset.sgLat,'已选择 '+b.textContent.trim()+'：北纬 '+fmt(+b.dataset.sgLat)+'。')));
+  document.querySelectorAll('[data-sg-lat]').forEach(b=>b.addEventListener('click',()=>manualLatitude(+b.dataset.sgLat,'已选择 '+b.textContent.trim()+'：纬度 '+fmt(+b.dataset.sgLat)+'。')));
   document.querySelectorAll('[data-sg-day]').forEach(b=>b.addEventListener('click',()=>{day=+b.dataset.sgDay;paint();}));
   refs.forEach(r=>r.addEventListener('change',chart));
   starEnabled.addEventListener('change',()=>{$('sg-star-parameters').hidden=!starEnabled.checked;chart();});
@@ -1172,11 +1143,7 @@
   $('sg-geometry-reset').addEventListener('click',()=>{day=172;resetLocation();});
   $('sg-reset').addEventListener('click',()=>{refs.forEach(r=>r.checked=true);resetLocation();});
   paint();
-  // On every fresh page load, automatically request location when the seasonal topic is opened.
-  // Browser remembers the user's permission; do not store or upload the coordinates.
-  const maybeLocate=()=>{if(!attempted&&!manuallyChosen&&!root.closest('section').hidden)locate();};
-  window.addEventListener('hashchange',maybeLocate);
-  maybeLocate();
+  window.StarSite.subscribe(site=>{defaultLat=Math.round(site.lat*100)/100;defaultLocated=site.located;lat=defaultLat;locationStatus.textContent='默认位置：'+defaultDescription()+'。位置仅用于本地计算。';paint();});
 })();
 </script>
 
@@ -1186,7 +1153,7 @@
   const $=id=>document.getElementById(id), rad=Math.PI/180, eps=23.44, limit=-18, critical=90-eps+limit;
   const blue='#78b8ff',gold='#f1bf70',ink='#c5d5e4',muted='#9ab3cd';
   const latInput=$('night-lat'),winter=$('night-winter');
-  let lat=+latInput.value;
+  let lat=+latInput.value, hemisphere=1;
   const clamp=x=>Math.max(-1,Math.min(1,x));
   const altitude=(phi,delta,t)=>Math.asin(clamp(Math.sin(phi*rad)*Math.sin(delta*rad)+Math.cos(phi*rad)*Math.cos(delta*rad)*Math.cos((t-12)*15*rad)))/rad;
   function duration(phi,delta,h=-18){
@@ -1240,14 +1207,14 @@
     for(const h of [0,3,6,9,12])svg+=line(35,y(h),335,y(h),muted,.7,'stroke-dasharray="3 4" opacity=".35"')+text(29,y(h)+3,h+'h',ink,'end',10);
     for(const v of [0,15,30,45,60,75,90])svg+=text(x(v),214,v+'°',ink,'middle',10);
     svg+=curve(Array.from({length:901},(_,i)=>[x(i/10),y(duration(i/10,eps))]),'#609cce',2.7);
-    for(const [v,n,yy] of [[23.44,'回归线',18],[41.67,'沽源',29],[critical,'48.56°',12],[66.56,'极圈',18]])svg+=line(x(v),32,x(v),195,blue,1,'stroke-dasharray="4 4" opacity=".6"')+text(x(v),yy,n,blue,'middle',10);
+    for(const [v,n,yy] of [[23.44,'回归线',18],[39.90,'北京',29],[critical,'48.56°',12],[66.56,'极圈',18]])svg+=line(x(v),32,x(v),195,blue,1,'stroke-dasharray="4 4" opacity=".6"')+text(x(v),yy,n,blue,'middle',10);
     svg+=text(270,158,'天文黑夜 = 0',blue,'middle',11);
     svg+=point(x(lat),y(duration(lat,eps)),4,gold)+text(185,239,'观测者纬度（北纬）',ink,'middle',10);
     $('night-length-svg').innerHTML=svg;
   }
   function paint(){
     latInput.value=$('night-length-lat').value=String(lat);
-    $('night-lat-value').value=$('night-length-lat-value').value=fmt(lat)+'° N';
+    $('night-lat-value').value=$('night-length-lat-value').value=fmt(lat)+'° '+(hemisphere<0?'S':'N');
     $('night-min').value=fmt(altitude(lat,eps,0))+'°';
     $('night-duration').value=fmt(duration(lat,eps))+' h';
     $('night-winter-duration').value=fmt(duration(lat,-eps))+' h';
@@ -1257,7 +1224,7 @@
   for(const input of [latInput,$('night-length-lat')])input.addEventListener('input',()=>{lat=+input.value;paint();});
   winter.addEventListener('change',daily);
   document.querySelectorAll('[data-night-lat]').forEach(b=>b.addEventListener('click',()=>{lat=+b.dataset.nightLat;paint();}));
-  globe();paint();
+  globe();paint();window.StarSite.subscribe(site=>{hemisphere=site.lat<0?-1:1;lat=Math.round(Math.abs(site.lat)*100)/100;paint();});
 })();
 </script>
 <script>
@@ -1269,6 +1236,9 @@ for(const n of ['day','night']){
  const observer=new MutationObserver(update);observer.observe(count,{childList:true,characterData:true,subtree:true});observer.observe(recipe,{childList:true,characterData:true,subtree:true});update();
 }
 })();
+</script>
+<script>
+window.StarSite.subscribe(site=>{const r=Math.PI/180,rows=document.querySelectorAll('#perseids-2026 tbody tr');[Date.UTC(2026,7,12,14),Date.UTC(2026,7,12,16),Date.UTC(2026,7,12,18),Date.UTC(2026,7,12,19)].forEach((ms,i)=>{const H=(280.46061837+360.98564736629*(ms/86400000+2440587.5-2451545)+site.lon-48)*r,p=site.lat*r,d=58*r;const h=Math.asin(Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(H))/r,az=(Math.atan2(-Math.sin(H),Math.tan(d)*Math.cos(p)-Math.sin(p)*Math.cos(H))/r+360)%360;rows[i].cells[1].textContent=['北','东北','东','东南','南','西南','西','西北'][Math.round(az/45)%8]+' '+Math.round(az)+'°';rows[i].cells[2].textContent=Math.round(h)+'°';});});
 </script>
 </body>
 </html>
