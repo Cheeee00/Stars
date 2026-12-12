@@ -109,6 +109,24 @@
       .season-side-demo .season-view h4 {margin-inline:.6rem;}
     }
   </style>
+<style>
+  .photo-chapter .photo-quick {padding-top:.6rem;border-top:0;}
+  .photo-quick > .eyebrow {display:block;margin-bottom:.5rem;}
+  .photo-recipe {margin:1rem 0;padding:clamp(13px,2.4vw,24px);background:var(--panel);border:1px solid var(--photo-edge);border-radius:10px;min-width:0;}
+  .photo-recipe h4 {color:var(--photo-gold);margin-bottom:.65rem;}
+  .photo-recipe-heading {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem;}
+  .photo-recipe-heading span {font-size:.79rem;color:var(--muted);}
+  .photo-quick-grid {margin:.65rem 0 1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+  .photo-quick-grid > div {border-top:1px solid var(--photo-edge);padding-top:.45rem;min-width:0;}
+  .photo-quick-grid dt {font-size:.8rem;color:var(--muted);}
+  .photo-quick-grid dd {margin:.2rem 0 0;font-weight:600;color:var(--photo-gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+  .photo-recipe table {margin:.45rem 0 .8rem;}
+  .photo-check {padding-left:1.25em;margin:.6rem 0;}
+  .photo-check li {margin:.55rem 0;color:var(--photo-text);}
+  .photo-next {margin-top:1.2rem;}
+  .photo-principle-heading {border-top:1px solid var(--photo-edge);padding-top:1.5rem;margin-top:1rem;}
+  @media(max-width:650px){.photo-quick-grid {grid-template-columns:repeat(2,minmax(0,1fr));}.photo-recipe table {font-size:.84rem;}}
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -529,9 +547,52 @@
 </section>
 <section id="photo" class="photo-chapter">
   <header class="section-head">
-    <h2>用相机留住这一夜</h2>
-    <p>架起相机，把一小时的流云或星空拍成一组照片。每张曝光多久、两张之间等多久、最后以多快的速度播放，分别决定了照片的样子、拍到哪些瞬间，以及成片有多长。</p>
+    <h2>星空摄影</h2>
+    <p>先看现场怎么拍，再了解为什么这样设置。</p>
   </header>
+  <article class="photo-block photo-quick" id="photo-quick" aria-labelledby="photo-quick-title">
+    <span class="eyebrow">现场快查 · 先照着拍</span>
+    <h3 id="photo-quick-title">晚上拍流星雨，参数怎么设？</h3>
+    <p>固定三脚架、广角、手动曝光、手动对焦，连续拍摄，尽量让快门一直开着。以下以无月、少云、较暗的天空为起点；现场试拍后再调整。</p>
+    <div class="photo-recipe">
+      <div class="photo-recipe-heading"><h4>富士 X-T5 · 广角镜头</h4><span>APS-C · 流星 / 星空延时</span></div>
+      <dl class="photo-quick-grid">
+        <div><dt>拍摄模式</dt><dd>M 档 / RAW</dd></div>
+        <div><dt>光圈</dt><dd>F1.4（有则用）</dd></div>
+        <div><dt>ISO</dt><dd>1600–3200</dd></div>
+        <div><dt>白平衡</dt><dd>固定 3800–4200 K</dd></div>
+        <div><dt>对焦</dt><dd>MF 放大亮星</dd></div>
+        <div><dt>间隙</dt><dd>尽量 0 秒</dd></div>
+      </dl>
+      <table aria-label="不同焦距曝光起始值"><thead><tr><th>实际焦距</th><th>曝光起始值</th><th>光圈示例</th></tr></thead><tbody>
+        <tr><td>13 mm</td><td>10–15 秒</td><td>F1.4</td></tr>
+        <tr><td>15 mm</td><td>8–12 秒</td><td>F1.4</td></tr>
+        <tr><td>18 mm</td><td>6–10 秒</td><td>镜头最大光圈</td></tr>
+      </tbody></table>
+      <small>这是优先避免明显星点拖线的试拍起点，不是固定上限。X-T5 像素密度较高，放大检查星点；若需更长曝光，可适当放宽标准。18–135 mm 变焦镜头不能设为 F1.4，18 mm 端用实际最大光圈，必要时提高 ISO 或适度延长曝光。</small>
+    </div>
+    <div class="photo-recipe">
+      <div class="photo-recipe-heading"><h4>运动相机 · 星空延时</h4><span>长时间固定机位</span></div>
+      <p>若设备支持夜间延时或手动长曝光，优先使用广角、固定白平衡、最长可接受的单帧曝光和最短间隙。先拍一小段，检查星点、亮度与噪声；具体可设的快门和间隔取决于机型、固件与模式，不直接照搬富士参数。</p>
+    </div>
+    <div class="photo-recipe">
+      <h4>到现场按这几步操作</h4>
+      <ol class="photo-check">
+        <li>三脚架固定，构图避开路灯、车灯及月亮；流星雨不要只对准辐射点，可偏开约 30–60°，留出较长光迹的空间。</li>
+        <li>切 M 档、RAW、最大可用光圈、固定 ISO 与白平衡；关闭长曝光降噪，三脚架上按设备说明关闭防抖。</li>
+        <li>手动对焦，放大亮星调到最小最锐，不要直接相信无限远刻度。试拍，放大检查星点及直方图。</li>
+        <li>开启间隔连拍，尽量没有额外等待。若设备的“间隔”是两次曝光开始之间的周期，则设为曝光时长加最小必要写入时间，而不是字面填 0 秒。</li>
+        <li>确认供电、存储卡、低温续航及镜头结露情况，开始持续拍摄。途中少开屏幕，保留原始照片，便于流星合成、延时和星轨。</li>
+      </ol>
+      <small>例如 15 秒曝光、1 秒实际空档，时间覆盖率约 94%；1 小时约拍 225 张，可合成 30 fps 约 7.5 秒的延时。实际以相机写入速度和可用容量为准。</small>
+    </div>
+    <p class="photo-next"><a href="#photo-principles">已经设好参数？继续了解为什么这样拍 ↓</a></p>
+  </article>
+  <div id="photo-principles" class="section-head photo-principle-heading">
+    <span class="eyebrow">原理教学 · 再理解</span>
+    <h3>为什么星空要长曝光、尽量连续拍？</h3>
+    <p>每张曝光多久、两张之间等多久、最后以多快的速度播放，分别决定了照片的样子、拍到哪些瞬间，以及成片有多长。下面通过原有交互演示依次解释。</p>
+  </div>
 
   <article class="photo-block">
     <h3>白天拍流云，夜里拍星空</h3>
