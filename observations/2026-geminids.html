@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1722">
-  <title>2026 双子座流星雨 · 沽源观测指南</title>
+  <title>2026 双子座流星雨 · 观测指南</title>
   <link rel="stylesheet" href="../guide.css">
   <link rel="stylesheet" href="geminids.css">
-  <script src="geminids.js" defer></script>
+  <script src="../site-location.js?v=1"></script>
+  <script src="geminids.js?v=site-1" defer></script>
   <style>
 .gem-linked{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:stretch;min-width:0}
 .gem-linked-body{min-width:0}
@@ -27,14 +28,15 @@
   </header>
   <main>
     <div class="gem-mast">
-      <p class="gem-kicker">河北 · 沽源　／　2026 年 12 月 12—13 日</p>
-      <h1>双子座流星雨<span>沽源观测指南</span></h1>
-      <p class="gem-lede">这次赶在预计极大前两晚。月亮在傍晚落下，双子座从东边升起；夜越深，辐射点越高。</p>
+      <p class="gem-kicker"><span data-site-name>北京</span>　／　2026 年 12 月 12—13 日</p>
+      <h1>双子座流星雨<span>观测指南</span></h1>
+      <p class="gem-lede">这次赶在预计极大前两晚。按所选地点计算辐射点高度、月光与天文黑夜，所有时刻统一使用北京时间。</p>
       <dl class="gem-facts">
-        <div><dt>建议集中观测</dt><dd>22:00 — 02:00</dd></div>
-        <div><dt>参考地点 · 平定堡镇</dt><dd>41.67° N　115.68° E</dd></div>
+        <div><dt>原计划参考窗口</dt><dd>22:00 — 02:00</dd></div>
+        <div><dt>观测地点 · <span data-site-name>北京</span></dt><dd data-site-coords>39.90° N · 116.40° E</dd></div>
         <div><dt>预计极大 · 北京时间</dt><dd>12 月 14 日　22:00</dd></div>
       </dl>
+      <button type="button" data-site-locate>使用当前位置</button> <small data-site-status role="status">默认北京，授权后自动更新。</small>
     </div>
     <div class="gem-linked"><div class="gem-linked-body"><section id="brief" aria-labelledby="sky-title">
       <div class="gem-title"><p class="gem-kicker">认方向</p><h2 id="sky-title">这一刻，双子座在哪边？</h2></div>
@@ -43,7 +45,7 @@
       <div class="gem-dialpanel">
         <div class="gem-skyframe">
           <svg id="local-sky" viewBox="0 0 380 380" role="img" aria-labelledby="local-sky-title local-sky-desc">
-            <title id="local-sky-title">沽源整夜辐射点方位图</title>
+            <title id="local-sky-title">观测地点整夜辐射点方位图</title>
             <desc id="local-sky-desc">同心圆从外向内表示高度零、三十、六十和九十度。实线为本夜轨迹，金色十字圈是此刻辐射点，蓝色区域是可选观看方向。</desc>
             <defs>
               <radialGradient id="sky-field"><stop stop-color="#1a3440"/><stop offset=".83" stop-color="#102330"/><stop offset="1" stop-color="#1b2e38"/></radialGradient>
@@ -81,7 +83,7 @@
           
         </div>
       </div>
-      <p class="gem-note">以平定堡镇为临时参考点，营地尚待确定。方位角从真北顺时针计，手机指南针请设为真北。星点标出部分冬夜亮星，朝向以地形、云量和光害为准。<a href="https://xiangcunbaike.com/en/item/2325">参考点坐标</a></p>
+      <p class="gem-note">按<span data-site-name>北京</span>（<span data-site-coords>39.90° N · 116.40° E</span>）计算。方位角从真北顺时针计，手机指南针请设为真北。星点标出部分冬夜亮星，朝向以地形、云量和光害为准。</p>
       <details class="gem-details"><summary>逐时方位表与计算依据</summary>
         <table><caption>2026 年 12 月 12 日晚至 13 日凌晨，北京时间</caption><thead><tr><th>当地时刻</th><th>辐射点方位</th><th>高度</th></tr></thead><tbody>
           <tr><td>12 日 20:00</td><td>东北偏东 62°</td><td>19°</td></tr>
@@ -90,30 +92,30 @@
           <tr><td>13 日 02:00</td><td>南偏东 161°</td><td>81°</td></tr>
           <tr><td>13 日 04:00</td><td>西偏南 256°</td><td>67°</td></tr>
         </tbody></table>
-        <p>用北纬 41.6680°、东经 115.6846° 和当地恒星时换算地平坐标。根据 IMO 表 6，在 12 月 10 日（赤经 108°）和 15 日（113°）间线性插值，赤纬取 +33°，读数取整。手臂伸直时，一拳约占 10°。</p>
+        <p>用<span data-site-coords>39.90° N · 116.40° E</span> 和当地恒星时换算地平坐标。根据 IMO 表 6，在 12 月 10 日（赤经 108°）和 15 日（113°）间线性插值，赤纬取 +33°，读数取整。手臂伸直时，一拳约占 10°。</p>
       </details>
     </section>
     <section aria-labelledby="moon-title">
       <div class="gem-title"><p class="gem-kicker">选时间</p><h2 id="moon-title">月落以后，什么时候看？</h2></div>
-      <p>12 月 9 日 08:51 是新月。12 日的娥眉月约在 19:31 落下（张家口市区参考），晚 8 点开始认星时，月光影响已小。22 时至次日 2 时，辐射点从约 40° 升到 81°。</p>
+      <p>12 月 9 日 08:51 是新月。下面按当前观测地点估算月光与天文黑夜，并以固定时间窗口演示辐射点的变化。</p>
       <figure class="gem-nightline">
-        <svg viewBox="0 0 340 130" role="img" aria-label="月落约19时31分，天文暮光终约18时30分；22时到次日2时为建议观测窗口">
+        <svg viewBox="0 0 340 130" role="img" aria-label="月光和天文黑夜时间轴，按地点更新；22时到次日2时为参考窗口">
           <g font-size="10" fill="#b2c4ca"><text x="5" y="22">月光</text><text x="5" y="53">夜色</text><text x="5" y="84">观测</text></g>
           <g stroke="#324552"><path d="M45 19H327M45 50H327M45 81H327"/></g>
-          <path d="M45 19H109.5" stroke="#e1b879" stroke-width="5"/><text x="116" y="22" fill="#eac894" font-size="10">娥眉月落下 ≈ 19:31</text>
-          <path d="M83.5 50H327" stroke="#83a4b7" stroke-width="5"/><text x="90" y="43" fill="#c8d6dc" font-size="10">天文暮光结束后</text>
-          <path d="M173.2 81H275.7" stroke="#afd4c9" stroke-width="6"/><text x="180" y="73" fill="#d7e8df" font-size="10">建议集中观测</text>
+          <path id="site-moon-track" stroke="#e1b879" stroke-width="5"/><text id="site-moon-label" x="45" y="12" fill="#eac894" font-size="10">月亮在地平线上</text>
+          <path id="site-dark-track" stroke="#83a4b7" stroke-width="5"/><text x="45" y="43" fill="#c8d6dc" font-size="10">天文黑夜（太阳低于−18°）</text>
+          <path d="M173.2 81H275.7" stroke="#afd4c9" stroke-width="6"/><text x="180" y="73" fill="#d7e8df" font-size="10">原计划参考窗口</text>
           <g font-size="10" fill="#aec1ca" text-anchor="middle"><text x="45" y="110">17 时</text><text x="122" y="110">20 时</text><text x="173" y="110">22 时</text><text x="224.5" y="110">零时</text><text x="276" y="110">2 时</text><text x="327" y="110">4 时</text></g>
           <path id="night-cursor" d="M173.2 10V96" stroke="#fff" stroke-dasharray="2 4" stroke-opacity=".7"/>
         </svg>
-        <figcaption>全部为北京时间。月落约 19:31 采用邻近张家口市区数据。平定堡镇天文暮光终以太阳中心低于地平线 18° 估算，约在 18:30 前后；山脊会挡住低空天体。虚线跟随上方时刻。<a href="https://www.timeanddate.com/moon/phases/china/zhangjiakou?year=2026">月相</a> · <a href="https://www.timeanddate.com/moon/china/zhangjiakou?month=12&amp;year=2026">月落</a></figcaption>
+        <figcaption>全部为北京时间。月光和天文黑夜为几何近似计算，月亮轨道采用简化模型，不计折射、地形与天气。<span id="site-night-summary"></span> 虚线跟随上方时刻。</figcaption>
       </figure>
       <figure class="gem-nightline" id="radiant-altitude" aria-labelledby="altitude-heading">
         <div class="gem-altitude-head">
           <h3 id="altitude-heading">辐射点高度随时间变化</h3>
           <output id="altitude-readout" for="sky-time">12 日 22:00 · 40°</output>
         </div>
-        <svg viewBox="0 0 340 161" role="img" aria-label="沽源辐射点高度。12 日 20 时约 19 度，22 时约 40 度，13 日零时约 62 度，最高约 81 度，4 时约 67 度。">
+        <svg viewBox="0 0 340 161" role="img" aria-label="按地点计算的辐射点高度随时间变化">
           <rect x="116" y="16" width="140" height="102" fill="#9ecae1" opacity=".10"/>
           <path d="M46 16H326M46 50H326M46 84H326M46 118H326" fill="none" stroke="#334452"/>
           <g fill="#b9cbd2" font-size="11" text-anchor="end">
@@ -130,7 +132,7 @@
           <path id="altitude-cursor" fill="none" stroke="#f1c582" stroke-dasharray="3 4" opacity=".7"/>
           <circle id="altitude-marker" r="4.5" fill="#f1c582" stroke="#111c2b" stroke-width="1.5"/>
         </svg>
-        <figcaption>蓝色阴影是建议的集中观测时段（22:00–02:00）。曲线按平定堡镇的参考坐标计算，辐射点约在 13 日 02:14 升至最高约 81°。拖动上方的时间滑块可查看曲线上任一时刻。</figcaption>
+        <figcaption>蓝色阴影为原计划参考窗口（22:00–02:00），不代表所有地点的最佳时段。曲线按<span data-site-name>北京</span>的坐标计算。拖动上方的时间滑块可查看曲线上任一时刻。</figcaption>
       </figure>
       <div class="gem-height-explanation">
           <h3>辐射点越高，为什么更容易看到流星？</h3>
