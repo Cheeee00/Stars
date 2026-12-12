@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1722">
+  <title>2026 双子座流星雨观测指南 · 司天台</title>
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="geminids.css">
+  <script src="../site-location.js?v=1"></script>
+  <script src="../astro.js?v=1"></script>
+  <script src="geminids.js?v=local-controls-2" defer></script>
+  <script src="../geminid-forecast.js?v=conditions-3" defer></script>
+  <style>
+.gem-local-group{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:center;min-width:0;gap:0}
+.gem-local-body{min-width:0}
+.gem-local-group .gem-dialpanel{margin:12px 0}
+.gem-local-group .gem-nightline{margin:12px 0}
+.gem-local-controls{padding:10px 0}
+.gem-linked-rail{align-self:center;display:flex;flex-direction:column;gap:7px;padding:4px;position:static}
+.gem-linked-rail span{font-size:.73rem;color:#9ecae1;text-align:center;line-height:1.35}
+.gem-linked-rail button{writing-mode:vertical-rl;text-orientation:upright;min-height:44px;padding:7px 2px;white-space:nowrap;display:flex;align-items:center;justify-content:center;width:100%;font-size:.83rem}
+.gem-linked-rail button[aria-pressed=true]{color:#ffdfaa;border-color:#d1b17b}
+.gem-linked-scope{font-size:.86rem;color:#9ecae1;border-left:2px solid #527c9d;padding-left:.65rem}
+.gem-local-group .gem-controls{grid-template-columns:minmax(0,1fr)}
+@media(max-width:650px){.gem-local-group{grid-template-columns:minmax(0,1fr) 44px}.gem-linked-rail{padding:3px}.gem-linked-rail button{font-size:.78rem}}
+</style>
+<style>
+.rate-forecast{min-width:0;padding:clamp(10px,2.3vw,20px)}
+.rate-forecast p{font-size:.9rem}
+.rate-settings{display:grid;gap:6px;margin:.8rem 0}
+.rate-settings label{flex-wrap:wrap;align-items:center;font-size:.84rem;gap:4px}
+.rate-settings select{max-width:100%;padding:4px 7px}
+.rate-settings input[type=range]{flex-basis:100%;margin:3px 0}
+.rate-forecast svg{width:100%;max-width:none;display:block}
+.rate-legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:.74rem;color:var(--muted);margin:.4rem 0 .8rem}
+.rate-readings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.6rem 0}
+.rate-readings>div{border-top:1px solid var(--line);padding-top:5px}
+.rate-readings output{display:block;font-size:1.15rem}
+.rate-forecast .rate-best{color:var(--accent);margin:.6rem 0}
+@media(max-width:760px){.rate-forecast{width:100%}}
+
+.gem-guide .rate-forecast{margin:1rem 0;padding:clamp(10px,2.3vw,20px);border:1px solid var(--line);border-radius:12px;background:#101f2b;min-width:0}
+.gem-guide .rate-forecast h3{margin-bottom:.5rem}
+.gem-guide .rate-forecast label{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.gem-guide .rate-forecast input[type=range]{width:100%;accent-color:#e7bd82}
+.gem-guide .rate-forecast output{font-variant-numeric:tabular-nums}
+.gem-guide .rate-forecast .rate-best{color:#e7bd82}
+.rate-windows{display:flex;gap:6px;margin:.35rem 0 .6rem}.rate-windows button{flex:1;min-height:38px;white-space:nowrap}.rate-windows button[aria-pressed=true]{border-color:#d1b17b;color:#ffdd9e}.rate-location{font-size:.85rem;color:var(--muted)}
+</style></head>
+<body class="gem-guide">
+  <header class="gem-bar">
+    <nav aria-label="观测指南导航"><a href="../index.html#observations">← 司天台</a><a href="#brief">当晚星空</a><a href="#activity">流量</a><a href="#field">准备</a></nav>
+  </header>
+  <main>
+    <div class="gem-mast">
+      <p class="gem-kicker"><span data-site-name>北京</span>　／　2026 年 12 月 12—13 日</p>
+      <h1>双子座流星雨<span>观测指南</span></h1>
+      <p class="gem-lede">这次赶在预计极大前两晚。按所选地点计算辐射点高度、月光与天文黑夜，所有时刻统一使用北京时间。</p>
+      <dl class="gem-facts">
+        <div><dt>原计划参考窗口</dt><dd>22:00 — 02:00</dd></div>
+        <div><dt>观测地点 · <span data-site-name>北京</span></dt><dd data-site-coords>39.90° N · 116.40° E</dd></div>
+        <div><dt>预计极大 · 北京时间</dt><dd>12 月 14 日　22:00</dd></div>
+      </dl>
+      <button type="button" data-site-locate>使用当前位置</button> <small data-site-status role="status">默认北京，授权后自动更新。</small>
+    </div>
+    <section id="brief" aria-labelledby="sky-title">
+      <div class="gem-title"><p class="gem-kicker">认方向</p><h2 id="sky-title">这一刻，双子座在哪边？</h2></div>
+      <p class="gem-linked-scope">三图联动：① 当晚星空、② 月光与观测时间轴、③ 辐射点高度曲线。两组就近控件共享时刻，播放或拖动都会同步更新三幅图。</p>
+      <p>拖动时间，查看<span data-site-name>北京</span>上空的辐射点。图按指南针摆放，北在上、东在右；外圈是地平线，越靠中心就要抬头越高。</p>
+      <div class="gem-local-group"><div class="gem-local-body"><div class="gem-dialpanel">
+        <div class="gem-skyframe">
+          <svg id="local-sky" viewBox="0 0 380 380" role="img" aria-labelledby="local-sky-title local-sky-desc">
+            <title id="local-sky-title">观测地点整夜辐射点方位图</title>
+            <desc id="local-sky-desc">同心圆从外向内表示高度零、三十、六十和九十度。实线为本夜轨迹，金色十字圈是此刻辐射点，两块蓝色斜线区是仰角约四十度、距辐射点约五十度的观看示例。辐射点在地平线以下时不显示蓝区。</desc>
+            <defs>
+              <radialGradient id="sky-field"><stop stop-color="#1a3440"/><stop offset=".83" stop-color="#102330"/><stop offset="1" stop-color="#1b2e38"/></radialGradient>
+              <pattern id="gaze-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(35)"><path d="M0 0V5" fill="none" stroke="#9cced4" stroke-opacity=".55" stroke-width="1.4"/></pattern>
+              <clipPath id="horizon"><circle cx="190" cy="190" r="145"/></clipPath>
+            </defs>
+            <circle cx="190" cy="190" r="145" fill="url(#sky-field)" stroke="#687a80"/>
+            <g fill="none" stroke="#71949e" stroke-width=".6" opacity=".6">
+              <circle cx="190" cy="190" r="96.67" stroke-dasharray="2 4"/><circle cx="190" cy="190" r="48.33" stroke-dasharray="2 4"/>
+              <path d="M45 190H335M190 45V335M87.47 87.47L292.53 292.53M292.53 87.47L87.47 292.53"/>
+            </g>
+            <g id="sky-dial-ticks"></g>
+            <g fill="#b9c6c9" font-size="14" text-anchor="middle"><text x="190" y="30">北</text><text x="355" y="195">东</text><text x="190" y="362">南</text><text x="25" y="195">西</text></g>
+            <g clip-path="url(#horizon)">
+              <g id="reference-stars" fill="#ebedda"></g>
+              <path id="radiant-track" fill="none" stroke="#e4ba7f" stroke-opacity=".65" stroke-width="1.5"/>
+              <path id="gaze-area" fill="url(#gaze-hatch)" stroke="#add9db" stroke-width="1.2"/>
+              <g id="radiant-marker" stroke="#ffce88"><circle r="6.5" fill="#152836" stroke-width="1.6"/><path d="M0 -12V-8 M0 8V12 M-12 0H-8 M8 0H12"/><circle r="2" fill="#ffce88"/></g>
+            </g>
+            <g fill="#b7c5c8" font-size="9"><text x="94" y="203">30°</text><text x="143" y="203">60°</text><text x="193" y="203">天顶</text></g>
+          </svg>
+          <div class="gem-legend"><span><i class="gold-mark"></i>辐射点及轨迹</span><span><i class="blue-mark"></i>观看方向示例</span></div>
+        </div>
+        <div class="gem-readout">
+          <p class="gem-kicker" id="dial-date">12 月 12 日 · 北京时间</p>
+          <h3><output id="sky-clock" for="sky-time">22:00</output></h3>
+          <dl><div><dt>辐射点</dt><dd id="dial-bearing">东偏北 78°</dd></div><div><dt>仰角</dt><dd id="dial-altitude">40°</dd></div></dl>
+          <p id="dial-instruction">面朝正东，略向北转，抬头约四拳，找相邻的北河二、北河三。辐射点靠近北河二。</p>
+          <p id="dial-gaze">看流星时，选一片开阔、背向灯光的天空。</p>
+        </div>
+        <div class="gem-controls">
+          <label for="sky-time">观测时刻 · 北京时间</label>
+          <input type="range" id="sky-time" min="0" max="480" step="5" value="120" aria-valuetext="12 月 12 日 22:00">
+          <div class="gem-scale" aria-hidden="true"><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span></div>
+          
+        </div>
+      </div>
+      </div><aside class="gem-linked-rail" role="group" aria-label="星图播放"><button type="button" id="sky-play" data-sky-play aria-pressed="false">播放一夜</button></aside></div>
+      <details class="gem-details"><summary>为什么有两个蓝圈？一定要朝南看吗？</summary>
+        <p>先认金圈，它标出双子座流星的轨迹反向延长后汇聚的方向。正朝那里飞来的颗粒，运动方向接近你的视线，光迹看起来短。把目光移开几十度，同样长的发光路径通常能在天空中划出更长的一道。</p>
+        <p>试着把手臂伸直，抬高约四拳（40°），再保持这个仰角水平转身。通常有两个方向，视线与金圈的夹角都约为 50°，图上便各画一个蓝圈。这里的 50° 是两条视线在天空中的夹角。南边有路灯、另一侧更暗时，就看更暗的那侧。蓝圈之外也能看到流星。</p>
+      </details>
+      <p class="gem-note">按<span data-site-name>北京</span>（<span data-site-coords>39.90° N · 116.40° E</span>）计算。方位角从真北顺时针计，手机指南针请设为真北。星点标出部分冬夜亮星，朝向以地形、云量和光害为准。</p>
+      <details class="gem-details"><summary>逐时方位表与计算依据</summary>
+        <table><caption>2026 年 12 月 12 日晚至 13 日凌晨，北京时间</caption><thead><tr><th>北京时间</th><th>辐射点方位</th><th>高度</th></tr></thead><tbody>
+          <tr><td>12 日 20:00</td><td>东北偏东 62°</td><td>19°</td></tr>
+          <tr><td>12 日 22:00</td><td>东偏北 78°</td><td>40°</td></tr>
+          <tr><td>13 日 00:00</td><td>东偏南 97°</td><td>62°</td></tr>
+          <tr><td>13 日 02:00</td><td>南偏东 161°</td><td>81°</td></tr>
+          <tr><td>13 日 04:00</td><td>西偏南 256°</td><td>67°</td></tr>
+        </tbody></table>
+        <p>用<span data-site-coords>39.90° N · 116.40° E</span> 和当地恒星时换算地平坐标。根据 IMO 表 6，在 12 月 10 日（赤经 108°）和 15 日（113°）间线性插值，赤纬取 +33°，读数取整。手臂伸直时，一拳约占 10°。</p>
+      </details>
+    </section>
+    <section aria-labelledby="moon-title">
+      <div class="gem-title"><p class="gem-kicker">选时间</p><h2 id="moon-title">月落以后，什么时候看？</h2></div>
+      <p>12 月 9 日 08:51 是新月。下面按当前观测地点估算月光与天文黑夜，并以固定时间窗口演示辐射点的变化。</p>
+      <div class="gem-local-group"><div class="gem-local-body"><figure class="gem-nightline">
+        <svg viewBox="0 0 340 130" role="img" aria-label="月光和天文黑夜时间轴，按地点更新；22时到次日2时为参考窗口">
+          <g font-size="10" fill="#b2c4ca"><text x="5" y="22">月光</text><text x="5" y="53">夜色</text><text x="5" y="84">观测</text></g>
+          <g stroke="#324552"><path d="M45 19H327M45 50H327M45 81H327"/></g>
+          <path id="site-moon-track" stroke="#e1b879" stroke-width="5"/><text id="site-moon-label" x="45" y="12" fill="#eac894" font-size="10">月亮在地平线上</text>
+          <path id="site-dark-track" stroke="#83a4b7" stroke-width="5"/><text x="45" y="43" fill="#c8d6dc" font-size="10">天文黑夜（太阳低于−18°）</text>
+          <path d="M173.2 81H275.7" stroke="#afd4c9" stroke-width="6"/><text x="180" y="73" fill="#d7e8df" font-size="10">原计划参考窗口</text>
+          <g font-size="10" fill="#aec1ca" text-anchor="middle"><text x="45" y="110">17 时</text><text x="122" y="110">20 时</text><text x="173" y="110">22 时</text><text x="224.5" y="110">零时</text><text x="276" y="110">2 时</text><text x="327" y="110">4 时</text></g>
+          <path id="night-cursor" d="M173.2 10V96" stroke="#fff" stroke-dasharray="2 4" stroke-opacity=".7"/>
+        </svg>
+        <figcaption>全部为北京时间。月光和天文黑夜为几何近似计算，月亮轨道采用简化模型，不计折射、地形与天气。<span id="site-night-summary"></span> 虚线跟随共享观测时刻。</figcaption>
+      </figure>
+      <figure class="gem-nightline" id="radiant-altitude" aria-labelledby="altitude-heading">
+        <div class="gem-altitude-head">
+          <h3 id="altitude-heading">辐射点高度随时间变化</h3>
+          <output id="altitude-readout" for="sky-time">12 日 22:00 · 40°</output>
+        </div>
+        <svg viewBox="0 0 340 161" role="img" aria-label="按地点计算的辐射点高度随时间变化">
+          <rect x="116" y="16" width="140" height="102" fill="#9ecae1" opacity=".10"/>
+          <path d="M46 16H326M46 50H326M46 84H326M46 118H326" fill="none" stroke="#334452"/>
+          <g fill="#b9cbd2" font-size="11" text-anchor="end">
+            <text x="37" y="20">90°</text><text x="37" y="54">60°</text>
+            <text x="37" y="88">30°</text><text x="37" y="122">0°</text>
+          </g>
+          <g fill="#b9cbd2" font-size="10" text-anchor="middle">
+            <text x="46" y="138">20:00</text><text x="116" y="138">22:00</text>
+            <text x="186" y="138">00:00</text><text x="256" y="138">02:00</text>
+            <text x="326" y="138">04:00</text>
+            <text x="186" y="156">北京时间 · 12 日晚至 13 日凌晨</text>
+          </g>
+          <defs><clipPath id="altitude-plot-clip"><rect x="40" y="10" width="292" height="108"/></clipPath></defs>
+          <path clip-path="url(#altitude-plot-clip)" id="altitude-curve" fill="none" stroke="#9ecae1" stroke-width="2.2" stroke-linecap="round"/>
+          <path id="altitude-cursor" fill="none" stroke="#f1c582" stroke-dasharray="3 4" opacity=".7"/>
+          <circle clip-path="url(#altitude-plot-clip)" id="altitude-marker" r="4.5" fill="#f1c582" stroke="#111c2b" stroke-width="1.5"/>
+        </svg>
+        <figcaption>蓝色阴影为原计划参考窗口（22:00–02:00），不代表所有地点的最佳时段。曲线按<span data-site-name>北京</span>的坐标计算。曲线只画地平线以上的部分，滑块读数也会显示地平线以下的负高度。</figcaption>
+      </figure>
+      <div class="gem-controls gem-local-controls"><label for="sky-time-alt">共享观测时刻 · <output id="sky-time-alt-label">22:00</output></label><input type="range" id="sky-time-alt" min="0" max="480" step="5" value="120"><div class="gem-scale"><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span></div></div>
+      </div><aside class="gem-linked-rail" role="group" aria-label="时间轴和高度图播放"><button type="button" id="sky-play-alt" data-sky-play aria-pressed="false">播放一夜</button></aside></div>
+      <div class="gem-height-explanation">
+          <h3>辐射点越高，为什么更容易看到流星？</h3>
+          <p>同一时刻、同样的天空条件下，辐射点越高，目视通常能数到更多流星。ZHR 已折算到辐射点位于天顶的标准条件，因此辐射点随地球自转升高时，单凭高度变化不会让 ZHR 升高。</p>
+          <p>只考虑高度时，可用「ZHR × sin（高度角）」粗略估算目视每小时流量。假设同一场流星雨在两个时刻的 ZHR 都是 100，高度从 40° 升到 81°，估算值会从约 64 增至约 99 颗/小时。当晚实际看到多少，还受流星雨本身的活动、云、月光和光污染影响。</p>
+      </div>
+    </section>
+    <section id="activity" aria-labelledby="rate-title">
+      <div class="gem-title"><p class="gem-kicker">读流量</p><h2 id="rate-title">12 日晚离极大有多远？</h2></div>
+      <p>IMO 给出的活动期为 12 月 4—20 日，预计极大中心在 14 日 22 时左右，典型峰值 ZHR 为 150。ZHR 将观测统一折算到辐射点在天顶、视野无遮挡、肉眼能看见 6.5 等星的条件。现场数量还取决于辐射点高度、云、灯光和有效观测时长。</p>
+      <figure class="rate-tool rate-forecast" id="geminids-current-forecast" data-rate-forecast="event-" data-rate-default="tonight">
+<h3>双子座流星雨 · 多日观测预测</h3>
+<p>天顶每小时出现率（ZHR）是理想条件下的标准流量，并不等于现场所见。下面用 2026 年双子座流星雨说明辐射点高度、流量、昼夜与月光的共同影响。</p>
+<div class="rate-settings">
+<p class="rate-location">观测位置：<strong data-site-name>北京</strong> · <span data-site-coords>39.90° N · 116.40° E</span></p><div class="season-actions rate-windows" role="group" aria-label="预测时间范围"><button type="button" data-rate-window="all" aria-pressed="false">多日总览</button><button type="button" data-rate-window="tonight" aria-pressed="true">本次观测夜</button></div>
+<label>无月肉眼极限星等 <output id="event-rate-lm-label">6.0</output><input id="event-rate-lm" type="range" min="3" max="6.5" step=".1" value="6"></label>
+<label>有月时极限星等 <output id="event-rate-moon-lm-label">5.5</output><input id="event-rate-moon-lm" type="range" min="3" max="6.5" step=".1" value="5.5"></label>
+</div>
+<svg id="event-rate-forecast-svg" viewBox="0 0 420 300" role="img" aria-label="2026年12月12日至17日双子座流星雨示意预测，绿色为预计每小时可见数，橙色为辐射点高度"></svg>
+<div class="rate-legend"><span style="color:#90d4bd">━━ 可见流星数（估算）</span><span style="color:#e8af85">━━ 辐射点高度</span><span>┅┅ 理想 ZHR</span><span>浅灰：白昼 / 暮光</span><span style="color:#a0a7c2">紫灰：夜间月亮在地平线上</span><span style="color:#9ecae1">蓝色阴影：本次观测 12日20时–13日04时</span></div>
+<label for="event-rate-time">观测时间（北京时间） <output id="event-rate-time-label"></output></label>
+<input id="event-rate-time" type="range" min="1200" max="1680" step="15" value="1320">
+<div class="rate-readings"><div><small>辐射点高度</small><output id="event-rate-alt"></output></div><div><small>理想 ZHR</small><output id="event-rate-zhr"></output></div><div><small>预计可见数 / 小时</small><output id="event-rate-visible"></output></div><div><small>太阳 / 月球高度</small><output id="event-rate-sun-moon"></output></div></div>
+<p class="rate-best" id="event-rate-best"></p>
+<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经按 IMO 表 6 的 12 月 10 日 108°、15 日 113° 线性近似（延伸到 17 日），赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
+</figure>
+      <figure class="gem-plot"><a href="geminids-zhr.png"><img src="geminids-zhr.png" alt="ZHR 随北京时间变化的曲线。上图展示 12 月 7 至 21 日，下图放大 12 日晚至 13 日凌晨。蓝线连接 2004 年历史观测点，金色星号标出 2026 年预计极大 ZHR 150。"></a>
+        <figcaption>横轴为北京时间，纵轴为天顶每小时出现率（ZHR）。蓝线连接 2004 年全球目视观测的采样点，竖线为误差。金色星号单独标出 2026 年预报极大，阴影标出本次从 12 日 20:00 到 13 日 04:00 的观测夜，下图放大这段时间。两年按北京时间的月、日对齐。可点图放大。<a href="https://academic.oup.com/view-large/25807331">历史数据表</a> · <a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 年历</a></figcaption>
+      </figure>
+      <p>按 2004 年历史数据，换算为北京时间后，落在对应观测窗口内的一笔样本是 13 日约 01:46，ZHR 为 42.1 ± 1.4。这个数值用于对照往年峰前活动。2026 年 IMO 日历给出预计峰值，12 日晚的实际情况要看当晚观测。</p>
+    </section>
+    <section id="field" aria-labelledby="prep-title">
+      <div class="gem-title"><p class="gem-kicker">到现场</p><h2 id="prep-title">第一眼先认星，接下来放宽视野</h2></div>
+      <div class="gem-prep"><article><h3>目视与记录</h3><p>找视野开阔、远离直射灯光的位置，给眼睛 20—30 分钟适应黑暗。先按方位认北河二，再把视线移开约 40°—60°。用躺椅或隔冷垫仰看；给每段记录写上起止时刻、休息时长、云量和流星条数，群内与偶发分开。</p></article>
+      <article><h3>拍摄与保暖</h3><p>三脚架配广角镜头，手动对焦到亮星。可从 RAW、10—20 秒、最大可用光圈、ISO 1600—3200 试起，再看星点和直方图调整。让相邻曝光紧接，关闭会产生额外间隙的机内长曝光降噪。带备用电池、防露用品、保暖层，提前确认返程路线和路况。</p></article></div>
+      <p class="gem-note">出发前用最终营地核对云量、风速、道路通行和当地开放情况。本指南使用历表和几何模型。<a href="../index.html#photo">回顾白天与夜间延时摄影</a> · <a href="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">NASA 双子座资料与实拍</a></p>
+    </section>
+  </main>
+  <footer class="gem-foot"><a href="../index.html#observations">← 返回观测场次</a><a href="../index.html#radiant">回顾辐射点演示</a></footer>
+</body>
+</html>
