@@ -91,6 +91,7 @@ try {
     await noOverflow('detail');
     assert.deepEqual(errors,[],'runtime errors');
     results.push({width,path:base.slice(origin.length),photo,checks:'chapters, anchors, Beijing fallback, reset, exposure, forecast, linked sliders, no runtime errors'});
+    console.log(JSON.stringify(results.at(-1)));
     await context.close();
   }
   const context=await browser.newContext({viewport:{width:390,height:844},geolocation:{latitude:-33.86,longitude:151.2},permissions:['geolocation']});
@@ -106,7 +107,9 @@ try {
   assert.equal(await page.locator('#sg-summer').textContent(),'79.58°');
   assert.equal(await page.locator('#sg-winter').textContent(),'32.70°');
   await context.setGeolocation({latitude:-89.9,longitude:0});
-  await page.goto(origin+'/Stars/index.html#geminids-current-forecast');await page.waitForFunction(()=>window.StarSite?.current.located);
+  await page.goto(origin+'/Stars/index.html#geminids-current-forecast');
+  await page.locator('[data-site-locate]').first().click();
+  await page.waitForFunction(()=>window.StarSite?.current.located&&Math.abs(window.StarSite.current.lat+89.9)<.001);
   assert.match(await page.locator('#event-rate-best').textContent(),/不具备本模型设定的观测条件/);
   assert.deepEqual(errors,[]);
   results.push({location:'南半球、恢复当前位置、无有效窗口',status:'PASS'});
