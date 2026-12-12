@@ -200,7 +200,13 @@
 #solar-angle-year{margin-top:1.25rem}
 </style><style>
 .rate-windows{display:flex;gap:6px;margin:.35rem 0 .6rem}.rate-windows button{flex:1;min-height:38px;white-space:nowrap}.rate-windows button[aria-pressed=true]{border-color:#d1b17b;color:#ffdd9e}.rate-location{font-size:.85rem;color:var(--muted)}
-</style></head>
+</style><style>
+.season-orbit-linked{border-block:1px solid #293e51;background:#0b1625;align-items:center}
+.season-orbit-linked .season-views{border:0;min-width:0}
+.season-orbit-rail{align-self:center;position:static}
+@media(max-width:650px){.season-orbit-linked{grid-template-columns:minmax(0,1fr) 42px}.season-orbit-rail button{padding:5px 1px;min-height:42px}.season-orbit-linked .season-view h4{margin-inline:.6rem}}
+</style>
+</head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
 <header class="topnav">
@@ -259,7 +265,7 @@
   <figure class="season-lab" aria-labelledby="season-figure-title">
     <h3 id="season-figure-title">在太空看公转，在地面认星空</h3>
     
-    <div class="season-views">
+    <div class="viz-linked season-orbit-linked"><div class="season-views">
       <div class="season-view">
         <h4>从太阳系上方看</h4>
         <svg viewBox="0 0 360 300" role="img" aria-label="地球绕太阳公转，浅色半球朝向太阳，夜半球背向太阳；箭头标出夜半球中央的背日方向。">
@@ -307,13 +313,15 @@
         </svg>
       </div>
     </div>
+<aside class="viz-rail season-orbit-rail" role="group" aria-label="联动两图：太阳系公转和午夜星图">
+        <span class="viz-rail-title">两图联动</span><button type="button" data-season-day="79">春分</button><button type="button" data-season-day="172" aria-pressed="true">夏至</button><button type="button" data-season-day="266">秋分</button><button type="button" data-season-day="356">冬至</button>
+        <button type="button" id="season-play" aria-pressed="false">播放全年</button>
+      </aside>
+    </div>
     <div class="season-inputs">
       <div class="season-date"><label for="season-date">观测日期</label> <output for="season-date" id="season-date-label">6 月 21 日</output></div>
       <input id="season-date" type="range" min="1" max="365" value="172" aria-label="2026 年观测日期">
-      <div class="season-actions" role="group" aria-label="联动两图：太阳系公转和午夜星图">
-        <button type="button" data-season-day="79">春分</button><button type="button" data-season-day="172" aria-pressed="true">夏至</button><button type="button" data-season-day="266">秋分</button><button type="button" data-season-day="356">冬至</button>
-        <button type="button" id="season-play" aria-pressed="false">播放全年</button>
-      </div>
+      
       <p id="season-explanation">夏夜朝向人马座一侧。银心在北半球中纬度的南方低空，南面地平线开阔时更容易看清。</p>
     </div>
     <figcaption>太阳系图只表示方向，地球到银心约 2.6 万光年。星图按<span data-site-name>北京</span>（<span data-site-coords>39.90° N · 116.40° E</span>）绘制，中心为天顶，外圈为地平线。亮星按赤经、赤纬定位，银河带与暗星密度为示意。</figcaption>

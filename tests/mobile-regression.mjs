@@ -36,7 +36,15 @@ try {
     const value=async(sel)=>page.locator(sel).inputValue();
     await go('#seasons');
     assert.equal(await page.locator('[data-site-name]').first().textContent(),'北京');
-    assert.equal(await page.locator('#seasons .viz-rail').count(),0);
+    assert.equal(await page.locator('#seasons .viz-rail').count(),1);
+    assert.equal(await page.locator('.season-orbit-rail button').count(),5);
+    const seasonRail=await page.locator('.season-orbit-linked').evaluate(g=>{const v=g.querySelector('.season-views').getBoundingClientRect(),r=g.querySelector('.season-orbit-rail').getBoundingClientRect();return {right:r.left>=v.right-1,centerDelta:Math.abs(r.top+r.height/2-v.top-v.height/2),position:getComputedStyle(g.querySelector('.season-orbit-rail')).position,writing:getComputedStyle(g.querySelector('button')).writingMode};});
+    assert.ok(seasonRail.right&&seasonRail.centerDelta<2&&seasonRail.position==='static'&&seasonRail.writing==='vertical-rl',JSON.stringify(seasonRail));
+    await page.locator('.season-orbit-rail [data-season-day="79"]').click();
+    assert.equal(await value('#season-date'),'79');
+    await page.locator('.season-orbit-rail [data-season-day="172"]').click();
+    assert.equal(await value('#season-date'),'172');
+    console.log('Season rail '+JSON.stringify({width,...seasonRail}));
     assert.ok(await page.locator('#season-play').isVisible());
     assert.equal(await page.locator('#sg-summer').textContent(),'73.54°');
     assert.equal(await page.locator('#sg-winter').textContent(),'26.66°');
