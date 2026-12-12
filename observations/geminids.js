@@ -9,8 +9,8 @@
   const get = (id) => document.getElementById(id);
   const svgNS = 'http://www.w3.org/2000/svg';
   const rad = Math.PI / 180;
-  const latitude = 41.668 * rad;
-  const longitude = 115.6846;
+  let latitude = window.StarSite.current.lat * rad;
+  let longitude = window.StarSite.current.lon;
   const firstJD = Date.UTC(2026, 11, 12, 12) / 86400000 + 2440587.5;
   const center = 190;
   const radius = 145;
@@ -60,15 +60,31 @@
     const coords = [plot({ az, alt: -1 }), plot({ az, alt: az % 30 ? -2.5 : -4 })];
     node('path', { d: path(coords), stroke: az % 30 ? '#47616b' : '#94b0ba' }, dialTicks);
   }
-  const track = [];
-  const altitudeTrack = [];
-  for (let t = 0; t <= 480; t += 5) {
-    const position = radiantAt(t);
-    track.push(plot(position));
-    altitudeTrack.push(altitudePoint(t, position.alt));
+  function updateTracks(){
+    const track=[],altitudeTrack=[];
+    for(let t=0;t<=480;t+=5){const p=radiantAt(t);track.push(plot(p));altitudeTrack.push(altitudePoint(t,p.alt));}
+    get('radiant-track').setAttribute('d',path(track));
+    get('altitude-curve').setAttribute('d',path(altitudeTrack));
   }
-  get('radiant-track').setAttribute('d', path(track));
-  get('altitude-curve').setAttribute('d', path(altitudeTrack));
+  function updateNight(){
+    const eps=23.44*rad,newMoon=Date.UTC(2026,11,9,0,51),start=Date.UTC(2026,11,12,9);
+    const eq=L=>[Math.atan2(Math.cos(eps)*Math.sin(L*rad),Math.cos(L*rad))/rad,Math.asin(Math.sin(eps)*Math.sin(L*rad))/rad];
+    function sample(t){
+      const ms=start+t*60000,d=(ms-Date.UTC(2000,0,1,12))/86400000,jd=ms/86400000+2440587.5;
+      const L=280.46+.9856474*d+1.915*Math.sin((357.528+.9856003*d)*rad)+.020*Math.sin(2*(357.528+.9856003*d)*rad);
+      const sun=ground(...eq(L),jd).alt,moon=ground(...eq(L+360*(ms-newMoon)/86400000/29.53059),jd).alt;
+      return {sun,moon};
+    }
+    const x=t=>45+t/660*282;
+    const track=(key,y,test)=>{let d='',open=false;for(let t=0;t<=660;t+=1){const yes=test(sample(t)[key]);if(yes&&!open){d+='M'+x(t).toFixed(2)+' '+y;open=true;}if(open&&(!yes||t===660)){d+='H'+x(t).toFixed(2);open=false;}}return d;};
+    get('site-moon-track').setAttribute('d',track('moon',19,h=>h>0));get('site-dark-track').setAttribute('d',track('sun',50,h=>h<-18));
+    let minutes=0;for(let t=0;t<660;t++){const p=sample(t+.5);if(p.sun<-18&&p.moon<=0)minutes++;}
+    get('site-night-summary').textContent='图示11小时窗口内，无月天文黑夜约 '+Math.floor(minutes/60)+' 小时 '+minutes%60+' 分钟。';
+  }
+  function updateTable(){
+    const rows=document.querySelectorAll('.gem-details tbody tr');
+    [0,120,240,360,480].forEach((t,i)=>{const p=radiantAt(t);if(!rows[i])return;rows[i].cells[1].textContent=directionName(p.az)+' '+Math.round(p.az)+'°';rows[i].cells[2].textContent=Math.round(p.alt)+'°';});
+  }
 
   // Bright reference stars, approximate equatorial coordinates (degrees).
   // Farther from the horizon than the rounding precision required for finding Gemini.
@@ -142,8 +158,7 @@
     const bearing = directionName(radiant.az);
     get('dial-bearing').textContent = bearing + ' ' + Math.round(radiant.az) + '°';
     get('dial-altitude').textContent = Math.round(radiant.alt) + '°';
-    get('dial-instruction').textContent = '面向' + bearing + '，抬头约' + Math.round(radiant.alt / 10)
-      + '拳，找相邻的北河二、北河三。辐射点靠近北河二。';
+    get('dial-instruction').textContent = radiant.alt<0?'此时辐射点在地平线以下，不适合观测该群流星。':'面向' + bearing + '，抬头约' + Math.round(radiant.alt / 10) + '拳，找相邻的北河二、北河三。辐射点靠近北河二。';
     get('dial-gaze').textContent = '看流星可转向' + directionName(gazeBearing) + '，仰角约 40°。图中蓝区距辐射点约 50°，也可另选更暗的天区。';
     const timelineX = 45 + (180 + minutes) / 660 * 282;
     get('night-cursor').setAttribute('d', 'M' + timelineX + ' 10V96');
@@ -177,5 +192,5 @@
   slider.addEventListener('input', () => { pause(); render(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('pagehide', pause);
-  render();
+  window.StarSite.subscribe(site=>{latitude=site.lat*rad;longitude=site.lon;updateTracks();updateNight();updateTable();render();});
 })();
