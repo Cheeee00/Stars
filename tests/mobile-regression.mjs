@@ -51,6 +51,8 @@ try {
     await noOverflow('seasons');
     await page.locator('#seasons .chapter-next').click();await page.waitForFunction(()=>location.hash==='#night-sky');
     assert.ok(await page.locator('#night-sky').isVisible());
+    assert.equal(await page.locator('#night-sky [data-rate-forecast]').count(),0);
+    assert.equal(await page.locator('#observations [data-rate-forecast]').count(),1);
     await page.locator('#night-daily [data-night-lat="90"]').click();
     assert.equal(await page.locator('#night-lat-value').textContent(),'90.00° N');
     await page.locator('#night-length [data-night-default]').click();
