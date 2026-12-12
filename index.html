@@ -55,6 +55,23 @@
       .sg-chart { padding:.25rem; }
     }
   </style>
+
+<style>
+  [hidden] { display:none!important; }
+  .chapter-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .chapter-card { display:flex; gap:18px; align-items:flex-start; padding:clamp(18px,3vw,28px); border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); text-decoration:none; min-width:0; }
+  .chapter-card:hover,.chapter-card:focus-visible { border-color:var(--accent); }
+  .chapter-card svg { color:var(--accent); width:52px; flex:none; }
+  .chapter-card h3 { margin:.25rem 0 .4rem; }
+  .chapter-card p { color:var(--muted); font-size:.9rem; }
+  .chapter-enter { display:block; color:var(--blue); margin-top:.8rem; font-size:.85rem; }
+  .chapter-return { padding:18px 0 0; }
+  .chapter-return a { text-decoration:none; font-size:.9rem; color:var(--blue); }
+  .night-chart { width:min(100%,600px); padding:.5rem 1rem; margin:auto; }
+  .night-chart svg { display:block; width:100%; height:auto; }
+  .night-table { padding:0 1.25rem 1rem; }
+  @media(max-width:650px) { .chapter-grid {grid-template-columns:1fr;gap:10px;} .chapter-card {gap:12px;} .chapter-card svg{width:42px;} .night-chart {padding:.25rem .5rem;} }
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -62,7 +79,7 @@
   <div class="nav-inner">
     <a class="brand" href="#top"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 25 25"><path d="M12.5 1Q13.8 11.2 24 12.5Q13.8 13.8 12.5 24Q11.2 13.8 1 12.5Q11.2 11.2 12.5 1Z" fill="currentColor"/></svg>观星手册</a>
     <nav class="navlinks" aria-label="章节">
-      <a href="#seasons">四季星空</a><a href="#meteors">流星原理</a><a href="#basics">怎么观测</a><a href="#photo">摄影</a><a href="#observations">场次</a>
+      <a href="#seasons">四季星空</a><a href="#night-sky">黑夜与观测</a><a href="#meteors">流星原理</a><a href="#photo">摄影</a><a href="#observations">场次</a>
     </nav>
   </div>
 </header>
@@ -102,6 +119,9 @@
   <div class="mast-foot"><span>通用讲解后，可展开每一场的时间、月光和方位。</span><a href="#geminids-2026" data-open="geminids-2026">本次 · 12 月 12 日晚 · 河北沽源 ↘</a></div>
 </div>
 <main class="wrap">
+<div id="chapter-return" class="chapter-return" hidden><a href="#top">← 返回主题导航</a></div>
+<section id="chapter-home" aria-labelledby="chapter-home-title"><div class="section-head"><h2 id="chapter-home-title">观星手册 · 主题导航</h2><p>选择一个主题进入，不必从头滚动整本手册。每个主题内保留原有交互图与内容。</p></div><div class="chapter-grid"><a class="chapter-card" href="#seasons"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='32' cy='32' r='8'/><ellipse cx='32' cy='32' rx='27' ry='18' transform='rotate(-28 32 32)'/><circle cx='55' cy='19' r='4' fill='currentColor'/></svg><div><span class="eyebrow">主题 01</span><h3>四季星空与太阳</h3><p>地球公转、星图、太阳与北极星、纬度与黄赤交角</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#night-sky"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M43 7A25 25 0 1 0 56 46A23 23 0 0 1 43 7Z'/><path d='M47 15v10m-5-5h10M57 4v8m-4-4h8'/></svg><div><span class="eyebrow">主题 02</span><h3>天文黑夜与观测条件</h3><p>昼夜长短、暮光、48.56°分界、观测时间与辐射点高度</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#meteors"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M10 52L47 15M25 56L59 22M5 35L29 11'/><circle cx='49' cy='13' r='3' fill='currentColor'/><circle cx='61' cy='20' r='2' fill='currentColor'/></svg><div><span class="eyebrow">主题 03</span><h3>流星雨与辐射点</h3><p>流星形成、母体、地球穿过颗粒带、辐射点与星座</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='6' y='18' width='52' height='34' rx='5'/><circle cx='32' cy='35' r='12'/><path d='M20 18l4-8h16l4 8M46 25h6'/></svg><div><span class="eyebrow">主题 04</span><h3>星空摄影</h3><p>曝光、延时、星轨、相机与拍摄参数</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#observations"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='9' y='12' width='46' height='44' rx='5'/><path d='M9 24h46M20 6v12M44 6v12M20 39l8 8 17-18'/></svg><div><span class="eyebrow">主题 05</span><h3>实地观测场次</h3><p>双子座沽源计划、英仙座示例、现场方位和时间轴</p><span class="chapter-enter">进入主题 →</span></div></a></div></section>
+
 <section id="seasons" aria-labelledby="season-heading">
   <div class="section-head">
     <h2 id="season-heading">为什么夏观银河，冬观繁星？</h2>
@@ -358,6 +378,63 @@
   </div>
   <p class="mt-body-note">双子座群的辐射点在北河二附近，因此用双子座命名。看得越靠近辐射点，流星运动沿视线的分量往往越大，天空中的可见轨迹也往往越短。认准方向后，让目光移到旁边宽阔、少灯光的天空去等。</p>
 </section>
+
+<section id="night-sky" aria-labelledby="night-title">
+  <div class="section-head">
+    <h2 id="night-title">为什么夏至可能没有天文黑夜？</h2>
+    <p>太阳落山不等于天空完全黑暗。冬夏天文黑夜的差异来自黄赤交角；真正的无月观星时间还要与月亮位于地平线以下的时段取交集。</p>
+  </div>
+  <div class="panel">
+    <h3>从黄赤交角推导临界纬度</h3>
+    <p>北半球夏至，太阳赤纬 δ = +ε = +23.44°。在当地太阳午夜，最低高度角 h<sub>min</sub> = φ + ε − 90°。</p>
+    <p>天文黑夜要求太阳高度低于 −18°。令 h<sub>min</sub> = −18°，得到临界纬度 <strong style="color:#81c9ef">φ = 90° − ε − 18° = 48.56° N</strong>。达到这一纬度时，夏至的天文黑夜时长为零；纬度越高，夏季没有天文黑夜的日期通常越多。</p>
+  </div>
+  <figure class="season-lab" id="night-daily">
+    <h3>夏至日 · 太阳高度角与天文黑夜</h3>
+    <div class="sg-control">
+      <div class="sg-row"><label for="night-lat">观测者纬度</label><output id="night-lat-value">41.67° N</output></div>
+      <input type="range" id="night-lat" min="0" max="90" step=".01" value="41.67">
+    </div>
+    <div class="night-chart"><svg id="night-daily-svg" viewBox="0 0 360 352" role="img" aria-label="夏至24小时太阳高度与暮光分区"></svg></div>
+    <div class="sg-stats">
+      <div><small>午夜太阳高度角</small><output id="night-min" class="sg-gold"></output></div>
+      <div><small>夏至天文黑夜时长</small><output id="night-duration" class="sg-blue"></output></div>
+      <div><small>冬至天文黑夜时长（对照）</small><output id="night-winter-duration" class="sg-blue"></output></div>
+    </div>
+    <div class="sg-control">
+      <div class="season-actions" role="group" aria-label="选择观测纬度">
+        <button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="41.67">沽源 41.67°</button><button type="button" data-night-lat="48.56">天文黑夜分界 48.56°</button><button type="button" data-night-lat="53">漠河（约53°）</button><button type="button" data-night-lat="66.56">北极圈 66.56°</button><button type="button" data-night-lat="90">北极</button>
+      </div>
+      <label><input id="night-winter" type="checkbox"> 叠加冬至太阳高度曲线</label>
+    </div>
+    <figcaption>以当地太阳时为横轴（0 时为下中天、12 时为上中天），采用几何地平线，不计太阳视圆面和大气折射。暮光界限依次为 −6°、−12°、−18°。</figcaption>
+  </figure>
+  <figure class="season-lab" id="night-latitudes">
+    <h3>四条特殊纬线 · 夏至午夜太阳高度</h3>
+    <div class="night-chart">
+      <svg viewBox="0 0 360 288" role="img" aria-label="地球剖面及夏至四条暮光与极昼临界纬线">
+        <defs><clipPath id="night-globe-clip"><circle cx="113" cy="143" r="100"/></clipPath><radialGradient id="night-globe"><stop stop-color="#306081"/><stop offset="1" stop-color="#142c44"/></radialGradient></defs>
+        <rect width="360" height="288" rx="10" fill="#0b1828"/>
+        <circle cx="113" cy="143" r="100" fill="url(#night-globe)" stroke="#7198b7"/>
+        <g id="night-bands" clip-path="url(#night-globe-clip)"></g>
+        <g id="night-lat-labels"></g>
+        <text x="113" y="31" font-size="11" text-anchor="middle" fill="#c5d5e4">北极 90°</text>
+        <text x="180" y="274" font-size="11" text-anchor="middle" fill="#b5c9df">北半球夏至 · 特殊纬度分界</text>
+      </svg>
+    </div>
+    <div class="night-table">
+      <table><thead><tr><th>临界纬度</th><th>计算公式</th><th>午夜太阳高度</th></tr></thead>
+      <tbody><tr><td>48.56°</td><td>90°−ε−18°</td><td>−18°</td></tr><tr><td>54.56°</td><td>90°−ε−12°</td><td>−12°</td></tr><tr><td>60.56°</td><td>90°−ε−6°</td><td>−6°</td></tr><tr><td>66.56°</td><td>90°−ε</td><td>0°</td></tr></tbody></table>
+    </div>
+    <figcaption>从南向北依次失去天文黑夜、低于航海暮光界限的时段、低于民用暮光界限的时段，最终进入几何极昼。真实日出日落受折射影响，边界略有差异。</figcaption>
+  </figure>
+  <figure class="season-lab" id="night-length">
+    <h3>不同纬度的夏至天文黑夜时长</h3>
+    <div class="night-chart"><svg id="night-length-svg" viewBox="0 0 360 248" role="img" aria-label="纬度与夏至天文黑夜时长曲线，48.56度以上为零"></svg></div>
+    <figcaption>横轴为北纬，纵轴为天文黑夜时长。蓝色阴影区域表示夏至没有天文黑夜的纬度；金色点联动上方纬度滑块。近新月时这个时长近似可用于估计无月观星时间，其他月相仍须核对月出月落。</figcaption>
+  </figure>
+</section>
+
 <section id="basics" aria-labelledby="basics-title">
   <div class="section-head"><h2 id="basics-title">把预报变成一晚的计划</h2>
   <p>辐射点告诉我们这群流星看起来从哪里来。选观测时间，还要把流量预报、天黑和月光放到同一晚来看。</p></div>
@@ -525,14 +602,29 @@
     document.getElementById('rate-value').textContent = '约 ' + Math.round(100 * fraction) + ' 颗/小时';
   });
 
+  const topicGroups = [
+    ['seasons'], ['night-sky','basics'], ['meteors','radiant'], ['photo'], ['observations']
+  ];
   function openLinkedSection() {
-    const target = document.getElementById(location.hash.slice(1));
+    const hash = location.hash.slice(1);
+    if (hash==='field'||hash==='brief') { location.replace('observations/2026-geminids.html#'+hash); return; }
+    const target = document.getElementById(hash);
+    const section = target?.closest('main.wrap > section');
+    const group = topicGroups.find(ids=>ids.includes(section?.id));
+    const showHome = !group;
+    document.querySelector('.mast').hidden = !showHome;
+    document.getElementById('chapter-home').hidden = !showHome;
+    document.getElementById('chapter-return').hidden = showHome;
+    topicGroups.flat().forEach(id=>{ document.getElementById(id).hidden = showHome || !group.includes(id); });
+    document.querySelectorAll('.navlinks a').forEach(a=>{
+      if(!showHome&&group.includes(a.hash.slice(1))) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    if (showHome) { window.scrollTo(0,0); return; }
     if (target instanceof HTMLDetailsElement) target.open = true;
-    const disclosure = target?.closest('details');
-    if (disclosure && !disclosure.open) {
-      disclosure.open = true;
-      target.scrollIntoView();
-    }
+    let disclosure = target?.closest('details');
+    while(disclosure){disclosure.open=true;disclosure=disclosure.parentElement?.closest('details');}
+    requestAnimationFrame(()=>target?.scrollIntoView({block:'start'}));
   }
   document.querySelector('[data-open]').addEventListener('click', event => {
     document.getElementById(event.currentTarget.dataset.open).open = true;
@@ -670,6 +762,87 @@
   $('sg-geometry-reset').addEventListener('click',()=>{lat=41.67;day=172;paint();});
   $('sg-reset').addEventListener('click',()=>{lat=41.67;refs.forEach(r=>r.checked=true);paint();});
   paint();
+})();
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id), rad=Math.PI/180, eps=23.44, limit=-18, critical=90-eps+limit;
+  const blue='#78b8ff',gold='#f1bf70',ink='#c5d5e4',muted='#9ab3cd';
+  const latInput=$('night-lat'),winter=$('night-winter');
+  let lat=+latInput.value;
+  const clamp=x=>Math.max(-1,Math.min(1,x));
+  const altitude=(phi,delta,t)=>Math.asin(clamp(Math.sin(phi*rad)*Math.sin(delta*rad)+Math.cos(phi*rad)*Math.cos(delta*rad)*Math.cos((t-12)*15*rad)))/rad;
+  function duration(phi,delta,h=-18){
+    const min=Math.abs(phi+delta)-90, max=90-Math.abs(phi-delta);
+    if(min>=h-1e-9)return 0;
+    if(max<=h+1e-9)return 24;
+    const ratio=(Math.sin(h*rad)-Math.sin(phi*rad)*Math.sin(delta*rad))/(Math.cos(phi*rad)*Math.cos(delta*rad));
+    return 24-2*Math.acos(clamp(ratio))/rad/15;
+  }
+  const fmt=v=>(Math.abs(v)<.005?0:v).toFixed(2);
+  const text=(x,y,t,c=ink,a='start',size=10)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+a+'">'+t+'</text>';
+  const line=(x1,y1,x2,y2,c,w=1,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+  const rect=(x,y,w,h,c,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" '+extra+'/>';
+  const point=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+  const curve=(pts,c,w=2.5,extra='')=>'<polyline points="'+pts.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round" '+extra+'/>';
+  const X=t=>39+t/24*299,Y=h=>15+(90-h)*1.85;
+  function daily(){
+    // Full −90…90° range keeps all summer/winter values visible even at the equator.
+    const y=h=>15+(90-h)*1.65, x=X, bottom=y(-90);
+    let svg=rect(0,0,360,352,'#0b1828','rx="8"');
+    svg+=rect(39,y(90),299,y(0)-y(90),'#bca35f','opacity=".10"');
+    for(const [hi,lo,c] of [[0,-6,'#9e865d'],[-6,-12,'#567a9c'],[-12,-18,'#344e79'],[-18,-90,'#020711']])svg+=rect(39,y(hi),299,y(lo)-y(hi),c,'opacity=".65"');
+    for(const h of [90,60,30,0,-6,-12,-18,-30,-60,-90]){
+      svg+=line(39,y(h),338,y(h),h===-18?blue:muted,h===-18?1.5:.65,'stroke-dasharray="4 4" opacity="'+(h===0||h===-18?.9:.45)+'"');
+      // The 6° twilight labels use small text to avoid crowding.
+      svg+=text(33,y(h)+2.6,h+'°',ink,'end',h===-6||h===-12?8:9);
+    }
+    for(const t of [0,6,12,18,24])svg+=line(x(t),15,x(t),bottom,muted,.6,'opacity=".22"')+text(x(t),bottom+17,String(t).padStart(2,'0')+':00',ink,'middle',9);
+    svg+=curve(Array.from({length:289},(_,i)=>[x(i/12),y(altitude(lat,eps,i/12))]),gold,2.6);
+    if(winter.checked)svg+=curve(Array.from({length:289},(_,i)=>[x(i/12),y(altitude(lat,-eps,i/12))]),blue,2.3,'stroke-dasharray="5 3"');
+    for(const t of [0,24])svg+=point(x(t),y(altitude(lat,eps,t)),3.5,gold);
+    svg+=text(333,y(0)-5,'地平线',ink,'end',9)+text(333,y(-18)+13,'−18° 天文黑夜界限',blue,'end',9);
+    svg+=text(185,bottom-13,'天文黑夜区域',muted,'middle',10);
+    svg+=text(185,346,'当地太阳时 · 橙色夏至'+(winter.checked?' / 蓝色冬至':''),muted,'middle',10);
+    $('night-daily-svg').innerHTML=svg;
+  }
+  function globe(){
+    const gy=a=>143-100*Math.sin(a*rad);
+    let b='',l='';
+    for(const [hi,lo,c] of [[90,66.56,'#e2ae55'],[66.56,60.56,'#bfa366'],[60.56,54.56,'#829dba'],[54.56,48.56,'#537caa']])b+=rect(13,gy(hi),200,gy(lo)-gy(hi),c,'opacity=".65"');
+    b+=line(13,143,213,143,ink,1,'stroke-dasharray="3 4" opacity=".55"')+line(113,43,113,243,ink,1,'stroke-dasharray="3 4" opacity=".55"')+'<ellipse cx="113" cy="143" rx="37" ry="100" stroke="#95aec6" fill="none" opacity=".2"/>';
+    for(const a of [23.44,48.56,54.56,60.56,66.56])b+=line(13,gy(a),213,gy(a),'#f0dcae',1.2,'stroke-dasharray="4 3"');
+    for(const [a,y,n,c] of [[66.56,25,'极昼分界','#efc477'],[60.56,58,'无低于−6°时段','#cbb784'],[54.56,91,'无低于−12°时段','#a6c0d8'],[48.56,124,'无天文黑夜','#83b6eb'],[23.44,191,'北回归线',ink],[0,230,'赤道',ink]]){
+      l+='<path d="M'+(113+100*Math.cos(a*rad))+' '+gy(a)+' L222 '+y+'H231" stroke="'+c+'" stroke-width=".9" fill="none"/>'+text(235,y-2,a+'°',c,'start',11)+text(235,y+11,n,c,'start',10);
+    }
+    $('night-bands').innerHTML=b;$('night-lat-labels').innerHTML=l;
+  }
+  function annual(){
+    const x=v=>35+v/90*300,y=h=>195-h*14;
+    let svg=rect(x(critical),27,x(90)-x(critical),168,blue,'opacity=".09"');
+    for(const h of [0,3,6,9,12])svg+=line(35,y(h),335,y(h),muted,.7,'stroke-dasharray="3 4" opacity=".35"')+text(29,y(h)+3,h+'h',ink,'end',10);
+    for(const v of [0,15,30,45,60,75,90])svg+=text(x(v),214,v+'°',ink,'middle',10);
+    svg+=curve(Array.from({length:901},(_,i)=>[x(i/10),y(duration(i/10,eps))]),'#609cce',2.7);
+    for(const [v,n,yy] of [[23.44,'回归线',18],[41.67,'沽源',29],[critical,'48.56°',12],[66.56,'极圈',18]])svg+=line(x(v),32,x(v),195,blue,1,'stroke-dasharray="4 4" opacity=".6"')+text(x(v),yy,n,blue,'middle',10);
+    svg+=text(270,158,'天文黑夜 = 0',blue,'middle',11);
+    svg+=point(x(lat),y(duration(lat,eps)),4,gold)+text(185,239,'观测者纬度（北纬）',ink,'middle',10);
+    $('night-length-svg').innerHTML=svg;
+  }
+  function paint(){
+    latInput.value=String(lat);
+    $('night-lat-value').value=fmt(lat)+'° N';
+    $('night-min').value=fmt(altitude(lat,eps,0))+'°';
+    $('night-duration').value=fmt(duration(lat,eps))+' h';
+    $('night-winter-duration').value=fmt(duration(lat,-eps))+' h';
+    document.querySelectorAll('[data-night-lat]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.nightLat===lat)));
+    daily();annual();
+  }
+  latInput.addEventListener('input',()=>{lat=+latInput.value;paint();});
+  winter.addEventListener('change',daily);
+  document.querySelectorAll('[data-night-lat]').forEach(b=>b.addEventListener('click',()=>{lat=+b.dataset.nightLat;paint();}));
+  globe();paint();
 })();
 </script>
 </body>
