@@ -235,11 +235,13 @@
     <div class="sg-original">
       <svg id="sg-earth" viewBox="0 0 360 350" role="img" aria-label="地球剖面、当地地平线与太阳及北极星高度角"></svg>
       <div class="sg-control">
-        <div class="sg-row"><label for="sg-lat">轴一：观测者纬度</label><output id="sg-lat-value" for="sg-lat sg-year-lat">41.67° N</output></div>
-        <input id="sg-lat" type="range" min="0" max="90" step=".01" value="41.67">
+        <div class="sg-row"><label for="sg-lat">轴一：观测者纬度</label><output id="sg-lat-value" for="sg-lat sg-year-lat">39.90° N</output></div>
+        <input id="sg-lat" type="range" min="0" max="90" step=".01" value="39.90">
         <div class="season-actions sg-original-lats" role="group" aria-label="选择纬度">
-          <button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button>
+          <button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button>
         </div>
+        <div class="season-actions" role="group" aria-label="定位观测地点"><button type="button" id="sg-locate">使用当前位置</button></div>
+        <p class="muted" id="sg-location-status" role="status" aria-live="polite">默认北京（北纬 39.90°）。定位仅用于本页计算。</p>
         <hr class="sg-divider">
         <div class="sg-row"><label for="sg-day">轴二：一年中的时间</label><output id="sg-day-value" for="sg-day">6 月 21 日</output></div>
         <input id="sg-day" type="range" min="1" max="365" step="1" value="172">
@@ -249,20 +251,20 @@
         </div>
       </div>
       <div class="sg-stats sg-original-stats">
-        <div><small>北极星高度角（近似）</small><output id="sg-polar" class="sg-blue">41.67°</output></div>
-        <div><small>正午太阳高度角</small><output id="sg-sun-alt" class="sg-gold">71.77°</output></div>
+        <div><small>北极星高度角（近似）</small><output id="sg-polar" class="sg-blue">39.90°</output></div>
+        <div><small>正午太阳高度角</small><output id="sg-sun-alt" class="sg-gold">73.54°</output></div>
         <div><small>太阳赤纬</small><output id="sg-dec">+23.44°</output></div>
         <div><small>正午太阳方向</small><output id="sg-sun-direction">偏南</output></div>
       </div>
-      <div class="sg-control"><button id="sg-geometry-reset" type="button">恢复默认位置</button></div>
+      <div class="sg-control"><button id="sg-geometry-reset" type="button">恢复北京默认位置</button></div>
       <figcaption>太阳赤纬采用黄赤交角 23.44° 的简化周年运动模型；北极星近似为北天极。负高度角表示位于地平线以下。</figcaption>
     </div>
   </figure>
   <figure class="season-lab" id="solar-year" aria-labelledby="sy-title">
     <h3 id="sy-title">不同纬度的四季正午太阳高度</h3>
     <div class="sg-control">
-      <div class="sg-row"><label for="sg-year-lat">观测地点纬度</label><output id="sg-year-lat-value" for="sg-year-lat">41.67° N</output></div>
-      <input id="sg-year-lat" type="range" min="0" max="90" step=".01" value="41.67">
+      <div class="sg-row"><label for="sg-year-lat">观测地点纬度</label><output id="sg-year-lat-value" for="sg-year-lat">39.90° N</output></div>
+      <input id="sg-year-lat" type="range" min="0" max="90" step=".01" value="39.90">
     </div>
     <div class="sg-control" id="sg-star-controls">
       <label><input type="checkbox" id="sg-star-enable"> <strong>叠加恒星全年高度（当地太阳午夜）</strong></label>
@@ -301,7 +303,7 @@
       <div><small>春秋分</small><output id="sg-equinox"></output></div>
       <div><small>冬至</small><output id="sg-winter"></output></div>
     </div>
-    <div class="sg-control"><button id="sg-reset" type="button">恢复沽源纬度及参考线</button></div>
+    <div class="sg-control"><button id="sg-reset" type="button">恢复北京纬度及参考线</button></div>
     <hr class="sg-divider">
     <h4 class="sg-angle-title">全年方向夹角与黄赤交角</h4>
     <div class="sg-chart"><svg id="sg-angle-chart" viewBox="0 0 430 235" role="img" aria-label="全年太阳光传播夹角和太阳视方向夹角，以及固定黄赤交角的上下限"></svg></div>
@@ -708,7 +710,8 @@
   const seasons = [[79,'春分'],[172,'夏至'],[266,'秋分'],[356,'冬至']];
   const refs = Array.from(document.querySelectorAll('[data-sg-ref]'));
   const blue='#81c9ef', gold='#f2c477', purple='#d0a9ef', ink='#d5e3ef', muted='#9ab3cd';
-  let lat=41.67, day=172;
+  const defaultLat=39.90;
+  let lat=defaultLat, day=172;
   const dec = d => {
     const i=nodes.findIndex((p,i)=>i<nodes.length-1 && d>=p[0] && d<=nodes[i+1][0]);
     const a=nodes[i], b=nodes[i+1];
@@ -840,9 +843,46 @@
     document.querySelectorAll('[data-sg-day]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgDay===day)));
     earth(delta,h); directions(delta); chart();
   }
-  for(const id of ['sg-lat','sg-year-lat']) $(id).addEventListener('input',e=>{lat=+e.target.value;paint();});
+  let locationRequest=0, attempted=false, manuallyChosen=false;
+  const locateButton=$('sg-locate'), locationStatus=$('sg-location-status');
+  function manualLatitude(value, label){
+    manuallyChosen=true;
+    locationRequest++;
+    locateButton.disabled=false;
+    lat=value;
+    locationStatus.textContent=label||('手动选择北纬 '+fmt(value)+'。');
+    paint();
+  }
+  function locate(){
+    attempted=true;
+    if(!navigator.geolocation||!window.isSecureContext){
+      locationStatus.textContent='此浏览器或页面不支持安全定位，保留当前纬度。';return;
+    }
+    const request=++locationRequest;
+    locateButton.disabled=true;
+    locationStatus.textContent='正在请求浏览器定位权限…';
+    const finish=()=>{if(request!==locationRequest)return false;locateButton.disabled=false;return true;};
+    try{
+      navigator.geolocation.getCurrentPosition(position=>{
+        if(!finish())return;
+        const value=position.coords.latitude;
+        if(!Number.isFinite(value)||value<0||value>90){
+          locationStatus.textContent='当前演示仅支持北半球；未应用定位，保留当前纬度。';return;
+        }
+        lat=Math.round(value*100)/100;
+        locationStatus.textContent='已使用当前位置：北纬 '+fmt(lat)+'（浏览器定位；不上传位置）。';
+        paint();
+      },error=>{
+        if(!finish())return;
+        const reason=({1:'定位权限未获授权',2:'暂时无法获取位置',3:'定位超时'})[error.code]||'定位失败';
+        locationStatus.textContent=reason+'，保留当前纬度；可再次点击使用当前位置。';
+      },{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+    }catch(e){if(finish())locationStatus.textContent='浏览器限制了定位，保留当前纬度。';}
+  }
+  locateButton.addEventListener('click',locate);
+  for(const id of ['sg-lat','sg-year-lat']) $(id).addEventListener('input',e=>manualLatitude(+e.target.value));
   $('sg-day').addEventListener('input',e=>{day=+e.target.value;paint();});
-  document.querySelectorAll('[data-sg-lat]').forEach(b=>b.addEventListener('click',()=>{lat=+b.dataset.sgLat;paint();}));
+  document.querySelectorAll('[data-sg-lat]').forEach(b=>b.addEventListener('click',()=>manualLatitude(+b.dataset.sgLat,'已选择 '+b.textContent.trim()+'：北纬 '+fmt(+b.dataset.sgLat)+'。')));
   document.querySelectorAll('[data-sg-day]').forEach(b=>b.addEventListener('click',()=>{day=+b.dataset.sgDay;paint();}));
   refs.forEach(r=>r.addEventListener('change',chart));
   starEnabled.addEventListener('change',()=>{$('sg-star-parameters').hidden=!starEnabled.checked;chart();});
@@ -852,9 +892,22 @@
     const [a,d]=b.dataset.sgStar.split(',').map(Number);
     starRA.value=String(a);starDec.value=String(d);chart();
   }));
-  $('sg-geometry-reset').addEventListener('click',()=>{lat=41.67;day=172;paint();});
-  $('sg-reset').addEventListener('click',()=>{lat=41.67;refs.forEach(r=>r.checked=true);paint();});
+  $('sg-geometry-reset').addEventListener('click',()=>{day=172;manualLatitude(defaultLat,'已恢复默认北京（北纬 39.90°）。');});
+  $('sg-reset').addEventListener('click',()=>{refs.forEach(r=>r.checked=true);manualLatitude(defaultLat,'已恢复默认北京（北纬 39.90°）。');});
   paint();
+  // Request once when this specific diagram first becomes visible, not on unrelated pages.
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        observer.disconnect();
+        if(!attempted&&!manuallyChosen)locate();
+      }
+    });
+    observer.observe(root);
+  }else{
+    const maybeLocate=()=>{if(!attempted&&!manuallyChosen&&!root.closest('section').hidden)locate();};
+    window.addEventListener('hashchange',maybeLocate);maybeLocate();
+  }
 })();
 </script>
 
