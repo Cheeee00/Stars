@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="photo.css">
   <script src="site-location.js?v=1"></script>
   <script src="astro.js?v=1"></script>
-  <script src="seasons.js?v=site-1" defer></script>
+  <script src="seasons.js?v=site-2" defer></script>
   <script src="meteors.js" defer></script>
   <script src="photo.js?v=2h-frames-1" defer></script>
   <script src="geminid-forecast.js?v=night-2" defer></script>
@@ -349,7 +349,7 @@
 <section id="seasons" aria-labelledby="season-heading">
   <div class="section-head">
     <h2 id="season-heading">为什么夏观银河，冬观繁星？</h2>
-    <p>同一地点，同是午夜，夏天抬头能沿着银河找到人马座方向的明亮核心区；到了冬天，猎户座和一圈亮星成了路标。把日期向后推半年，看看地球的夜空转向了哪里。</p>
+    <p>以中国北方中纬度为例，同一地点、同是午夜，夏天能沿银河找到人马座方向的明亮核心区；冬天猎户座和一圈亮星成了路标。实际可见星空随观测地点变化。把日期向后推半年，看看地球的夜空转向了哪里。</p>
   </div>
   <figure class="season-lab" aria-labelledby="season-figure-title">
     <h3 id="season-figure-title">在太空看公转，在地面认星空</h3>
@@ -414,7 +414,7 @@
     <figcaption>太阳系图只表示方向，地球到银心约 2.6 万光年。星图按<span data-site-name>北京</span>（<span data-site-coords>39.90° N · 116.40° E</span>）绘制，中心为天顶，外圈为地平线。亮星按赤经、赤纬定位，银河带与暗星密度为示意。</figcaption>
   </figure>
   <details class="season-notes"><summary>四季各看什么？怎样认出冬季大六边形？</summary>
-    <p>以中国北方中纬度为例，春夜可以找狮子座和室女座星系群；夏夜沿夏季大三角向南寻找银河；秋夜可用飞马座四边形定位仙女座星系；冬夜有猎户座、昴星团和冬季大六边形。暗弱星系和星云还需要暗空，有些目标要借助双筒镜或望远镜。</p>
+    <p>以下季节名称以北半球为准；以中国北方中纬度为例，春夜可以找狮子座和室女座星系群；夏夜沿夏季大三角向南寻找银河；秋夜可用飞马座四边形定位仙女座星系；冬夜有猎户座、昴星团和冬季大六边形。暗弱星系和星云还需要暗空，有些目标要借助双筒镜或望远镜。</p>
     <p>点“冬至”，图中金线连接六颗亮星：五车二、北河三、南河三、天狼星、参宿七和毕宿五。猎户座的参宿四在六边形里面。冬天也能看到较淡的银河；冬夜长，亮星醒目，实际透明度仍取决于云雾、湿度和光污染。</p>
   </details>
 
@@ -427,7 +427,7 @@
         <input id="sg-lat" type="range" min="-90" max="90" step=".01" value="39.90">
         
         
-        <div class="season-actions solar-inline-actions" role="group" aria-label="纬度预设"><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button></div><div class="season-actions solar-inline-actions" role="group" aria-label="定位与复位"><button type="button" id="sg-locate" title="使用当前位置" aria-label="使用当前位置">使用当前位置</button><button id="sg-geometry-reset" type="button" title="恢复默认位置" aria-label="恢复默认位置">恢复默认</button></div><p class="muted" id="sg-location-status" role="status" aria-live="polite">默认北京，授权后全站自动使用当前位置。</p>
+        <div class="season-actions solar-inline-actions" role="group" aria-label="纬度预设"><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-default>默认地点</button><button type="button" data-sg-lat="90">北极</button></div><div class="season-actions solar-inline-actions" role="group" aria-label="定位与复位"><button type="button" id="sg-locate" title="使用当前位置" aria-label="使用当前位置">使用当前位置</button><button id="sg-geometry-reset" type="button" title="恢复默认位置" aria-label="恢复默认位置">恢复默认</button></div><p class="muted" id="sg-location-status" role="status" aria-live="polite">默认北京，授权后全站自动使用当前位置。</p>
         <hr class="sg-divider">
         <div class="sg-row"><label for="sg-day">轴二：一年中的时间</label><output id="sg-day-value" for="sg-day">6 月 21 日</output></div>
         <input id="sg-day" type="range" min="1" max="365" step="1" value="172">
@@ -450,7 +450,7 @@
       <div class="sg-row"><label for="sg-year-lat">观测地点纬度</label><output id="sg-year-lat-value" for="sg-year-lat">39.90° N</output></div>
       <input id="sg-year-lat" type="range" min="-90" max="90" step=".01" value="39.90">
     </div>
-    <div class="sg-control"><div class="season-actions solar-inline-actions" role="group" aria-label="纬度预设"><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button></div></div><div class="sg-control" id="sg-star-controls">
+    <div class="sg-control"><div class="season-actions solar-inline-actions" role="group" aria-label="纬度预设"><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-default>默认地点</button><button type="button" data-sg-lat="90">北极</button></div></div><div class="sg-control" id="sg-star-controls">
       <label><input type="checkbox" id="sg-star-enable"> <strong>叠加恒星全年高度（当地太阳午夜）</strong></label>
       <div id="sg-star-parameters" hidden>
         <div class="sg-row"><label for="sg-star-ra">赤经 α</label><output id="sg-star-ra-value">18.62 h</output></div>
@@ -626,7 +626,7 @@
 
 <section id="night-sky" aria-labelledby="night-title">
   <div class="section-head">
-    <h2 id="night-title">为什么夏至可能没有天文黑夜？</h2>
+    <h2 id="night-title">为什么当地夏至可能没有天文黑夜？</h2>
     <p>太阳落山不等于天空完全黑暗。冬夏天文黑夜的差异来自黄赤交角；真正的无月观星时间还要与月亮位于地平线以下的时段取交集。</p>
   </div>
   <div class="panel">
@@ -635,12 +635,12 @@
     <p>天文黑夜要求太阳高度低于 −18°。令 h<sub>min</sub> = −18°，得到临界纬度 <strong style="color:#81c9ef">φ = 90° − ε − 18° = 48.56° N</strong>。达到这一纬度时，夏至的天文黑夜时长为零；纬度越高，夏季没有天文黑夜的日期通常越多。</p>
   </div>
   <figure class="season-lab" id="night-daily">
-    <h3><span class="viz-figure-number" aria-hidden="true">①</span> 当地夏至 · 太阳高度角与天文黑夜</h3>
+    <h3><span class="viz-figure-number" aria-hidden="true">①</span> <span id="night-season-name">北半球夏至</span> · 太阳高度角与天文黑夜</h3>
     <div class="sg-control">
       <div class="sg-row"><label for="night-lat">观测者纬度绝对值</label><output id="night-lat-value">39.90° N</output></div>
       <input type="range" id="night-lat" min="0" max="90" step=".01" value="39.90">
     </div>
-    <div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="39.90" title="北京 39.90°" aria-label="北京 39.90°">北京</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></div>
+    <div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="39.90" title="北京 39.90°" aria-label="北京 39.90°">北京</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button><button type="button" data-night-default>恢复默认地点</button></div>
     <div class="night-chart"><svg id="night-daily-svg" viewBox="0 0 360 352" role="img" aria-label="夏至24小时太阳高度与暮光分区"></svg></div>
     <div class="sg-stats">
       <div><small>午夜太阳高度角</small><output id="night-min" class="sg-gold"></output></div>
@@ -674,9 +674,9 @@
   </figure>
   <figure class="season-lab" id="night-length">
     <h3><span class="viz-figure-number" aria-hidden="true">②</span> 不同纬度的夏至天文黑夜时长</h3>
-    <div class="sg-control"><div class="sg-row"><label for="night-length-lat">观测者纬度绝对值</label><output id="night-length-lat-value">39.90° N</output></div><input type="range" id="night-length-lat" min="0" max="90" step=".01" value="39.90"></div><div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="39.90" title="北京 39.90°" aria-label="北京 39.90°">北京</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></div>
+    <div class="sg-control"><div class="sg-row"><label for="night-length-lat">观测者纬度绝对值</label><output id="night-length-lat-value">39.90° N</output></div><input type="range" id="night-length-lat" min="0" max="90" step=".01" value="39.90"></div><div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="39.90" title="北京 39.90°" aria-label="北京 39.90°">北京</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button><button type="button" data-night-default>恢复默认地点</button></div>
     <div class="night-chart"><svg id="night-length-svg" viewBox="0 0 360 248" role="img" aria-label="纬度与夏至天文黑夜时长曲线，48.56度以上为零"></svg></div>
-    <figcaption>横轴为北纬，纵轴为天文黑夜时长。蓝色阴影区域表示夏至没有天文黑夜的纬度；金色点随本图的纬度滑块与快捷按钮变化，两张交互图共享同一纬度，但各自就近操作。近新月时这个时长近似可用于估计无月观星时间，其他月相仍须核对月出月落。</figcaption>
+    <figcaption>横轴为纬度绝对值，纵轴为当地夏至天文黑夜时长；曲线对南北半球均适用。蓝色阴影区域表示夏至没有天文黑夜的纬度；金色点随本图的纬度滑块与快捷按钮变化，两张交互图共享同一纬度，但各自就近操作。近新月时这个时长近似可用于估计无月观星时间，其他月相仍须核对月出月落。</figcaption>
   </figure>
 
 </section>
@@ -1088,6 +1088,7 @@
     $('sg-dec').value=signed(delta); $('sg-sun-direction').value=Math.abs(lat-delta)<.01?'天顶':h<0?'地平线以下':delta>lat?'偏北':'偏南'; $('sg-view-angle').value=fmt(90-delta); $('sg-ray-angle').value=fmt(90+delta);
     $('sg-summer').value=fmt(altitude(lat,172)); $('sg-equinox').value=fmt(altitude(lat,79)); $('sg-winter').value=fmt(altitude(lat,356));
     document.querySelectorAll('[data-sg-lat]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgLat===lat)));
+    document.querySelectorAll('[data-sg-default]').forEach(b=>{b.textContent=window.StarSite.current.name+'（默认）';b.setAttribute('aria-pressed',String(lat===defaultLat));});
     document.querySelectorAll('[data-sg-day]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgDay===day)));
     earth(delta,h); directions(delta); chart();
   }
@@ -1108,6 +1109,7 @@
     const [a,d]=b.dataset.sgStar.split(',').map(Number);
     starRA.value=String(a);starDec.value=String(d);chart();
   }));
+  document.querySelectorAll('[data-sg-default]').forEach(b=>b.addEventListener('click',resetLocation));
   $('sg-geometry-reset').addEventListener('click',()=>{day=172;resetLocation();});
   $('sg-reset').addEventListener('click',()=>{refs.forEach(r=>r.checked=true);resetLocation();});
   paint();
@@ -1177,22 +1179,26 @@
     svg+=curve(Array.from({length:901},(_,i)=>[x(i/10),y(duration(i/10,eps))]),'#609cce',2.7);
     for(const [v,n,yy] of [[23.44,'回归线',18],[39.90,'北京',29],[critical,'48.56°',12],[66.56,'极圈',18]])svg+=line(x(v),32,x(v),195,blue,1,'stroke-dasharray="4 4" opacity=".6"')+text(x(v),yy,n,blue,'middle',10);
     svg+=text(270,158,'天文黑夜 = 0',blue,'middle',11);
-    svg+=point(x(lat),y(duration(lat,eps)),4,gold)+text(185,239,'观测者纬度（北纬）',ink,'middle',10);
+    svg+=point(x(lat),y(duration(lat,eps)),4,gold)+text(185,239,'观测者纬度绝对值',ink,'middle',10);
     $('night-length-svg').innerHTML=svg;
   }
   function paint(){
     latInput.value=$('night-length-lat').value=String(lat);
     $('night-lat-value').value=$('night-length-lat-value').value=fmt(lat)+'° '+(hemisphere<0?'S':'N');
+    $('night-season-name').textContent=(hemisphere<0?'南':'北')+'半球夏至';
     $('night-min').value=fmt(altitude(lat,eps,0))+'°';
     $('night-duration').value=fmt(duration(lat,eps))+' h';
     $('night-winter-duration').value=fmt(duration(lat,-eps))+' h';
-    document.querySelectorAll('[data-night-lat]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.nightLat===lat)));
+    document.querySelectorAll('[data-night-lat]').forEach(b=>b.setAttribute('aria-pressed',String(hemisphere>0&&+b.dataset.nightLat===lat)));
+    document.querySelectorAll('[data-night-default]').forEach(b=>{const site=window.StarSite.current;b.textContent='恢复'+site.name;b.setAttribute('aria-pressed',String(lat===Math.round(Math.abs(site.lat)*100)/100&&hemisphere===(site.lat<0?-1:1)));});
     daily();annual();
   }
   for(const input of [latInput,$('night-length-lat')])input.addEventListener('input',()=>{lat=+input.value;paint();});
   winter.addEventListener('change',daily);
-  document.querySelectorAll('[data-night-lat]').forEach(b=>b.addEventListener('click',()=>{lat=+b.dataset.nightLat;paint();}));
-  globe();paint();window.StarSite.subscribe(site=>{hemisphere=site.lat<0?-1:1;lat=Math.round(Math.abs(site.lat)*100)/100;paint();});
+  document.querySelectorAll('[data-night-lat]').forEach(b=>b.addEventListener('click',()=>{hemisphere=1;lat=+b.dataset.nightLat;paint();}));
+  function restoreNight(site=window.StarSite.current){hemisphere=site.lat<0?-1:1;lat=Math.round(Math.abs(site.lat)*100)/100;paint();}
+  document.querySelectorAll('[data-night-default]').forEach(b=>b.addEventListener('click',()=>restoreNight()));
+  globe();window.StarSite.subscribe(restoreNight);
 })();
 </script>
 <script>
