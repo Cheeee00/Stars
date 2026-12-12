@@ -265,6 +265,12 @@
 #photo .viz-form-reset button{writing-mode:horizontal-tb;text-orientation:mixed;padding:7px 14px;min-height:40px}
 @media(max-width:650px){.solar-local-group{grid-template-columns:minmax(0,1fr) 42px}.solar-local-group .sg-control,.solar-local-group .sg-stats{padding-inline:.65rem}#photo-timeline #photo-live-group.photo-compact-three{grid-template-columns:minmax(0,1fr) 42px}}
 </style>
+<style>
+.chapter-end-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chapter-end-nav a,.chapter-end-nav span[aria-disabled=true]{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 3px;white-space:nowrap;font-size:.9rem;font-weight:600;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none}
+.chapter-end-nav .chapter-next:not([aria-disabled]){text-align:center;color:var(--accent);border-color:#b99c68}
+.chapter-end-nav span[aria-disabled=true]{opacity:.35}
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -467,7 +473,7 @@
       <p class="sg-intro">夏至光线传播夹角为 90°+ε=113.44°，冬至为 90°−ε=66.56°，春秋分为 90°。朝向太阳与光线传播方向相反。固定的黄赤交角不是随季节变化的太阳赤纬。日期与上图同步。</p>
     </div>
   </details>
-<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#night-sky" class="chapter-next">进入下一章<small>黑夜与观测 →</small></a></nav>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><span class="chapter-prev" aria-disabled="true">上一页</span><a href="#top" class="chapter-home-link">返回主页</a><a href="#night-sky" class="chapter-next" aria-label="下一页：黑夜与观测">下一页</a></nav>
 </section>
 <section id="meteors" class="meteor-lesson" aria-labelledby="mt-title">
   <div class="section-head">
@@ -586,7 +592,7 @@
     
   </div>
   <p class="mt-body-note">双子座群的辐射点在北河二附近，因此用双子座命名。看得越靠近辐射点，流星运动沿视线的分量往往越大，天空中的可见轨迹也往往越短。认准方向后，让目光移到旁边宽阔、少灯光的天空去等。</p>
-<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#photo" class="chapter-next">进入下一章<small>星空摄影 →</small></a></nav>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#night-sky" class="chapter-prev" aria-label="上一页：黑夜与观测">上一页</a><a href="#top" class="chapter-home-link">返回主页</a><a href="#photo" class="chapter-next" aria-label="下一页：星空摄影">下一页</a></nav>
 </section>
 
 <section id="night-sky" aria-labelledby="night-title">
@@ -675,7 +681,7 @@
       <figcaption>假设 ZHR 为 100，用 100 × sin（高度角）演示辐射点高度一项的影响。现场数量还受云、月光、视野和观测时长影响。</figcaption>
     </figure>
   </div>
-<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#meteors" class="chapter-next">进入下一章<small>流星原理 →</small></a></nav>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#seasons" class="chapter-prev" aria-label="上一页：四季星空">上一页</a><a href="#top" class="chapter-home-link">返回主页</a><a href="#meteors" class="chapter-next" aria-label="下一页：流星原理">下一页</a></nav>
 </section>
 <section id="photo" class="photo-chapter">
   <header class="section-head">
@@ -816,7 +822,7 @@
     <div><dt>星空延时</dt><dd>按时序统一调色、连续播放，云和星空随时间移动。</dd></div>
     <div><dt>星轨照片</dt><dd>固定机位，以地景为基准逐张取亮，累积出恒星在天空走过的轨迹。</dd></div>
   </dl>
-<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#observations" class="chapter-next">进入下一章<small>实地观测场次 →</small></a></nav>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#meteors" class="chapter-prev" aria-label="上一页：流星原理">上一页</a><a href="#top" class="chapter-home-link">返回主页</a><a href="#observations" class="chapter-next" aria-label="下一页：实地观测场次">下一页</a></nav>
 </section>
 <section id="observations" aria-labelledby="observations-title">
   <div class="section-head"><h2 id="observations-title">观测场次</h2><p>展开一场，查看当晚的时间、月光和寻星方向。</p></div>
@@ -854,7 +860,7 @@
     <p><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a> · <a href="https://www.timeanddate.com/moon/phases/china/zhangjiakou?year=2026">张家口月相</a> · <a href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/">NASA 英仙座资料</a></p>
   </div>
 </details>
-<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#seasons" class="chapter-next">回到第一章<small>四季星空 →</small></a></nav>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#photo" class="chapter-prev" aria-label="上一页：星空摄影">上一页</a><a href="#top" class="chapter-home-link">返回主页</a><span class="chapter-next" aria-disabled="true">下一页</span></nav>
 </section>
 </main>
 <footer class="guide-footer"><a href="#top">返回页首 ↑</a><span class="ref-links"><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a><a href="https://science.nasa.gov/solar-system/meteors-meteorites/">NASA 流星与陨石</a></span></footer>
