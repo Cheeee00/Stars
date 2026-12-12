@@ -100,13 +100,18 @@
     ra, dec, element: node('circle', { r: size, opacity: .82 }, get('reference-stars'))
   }));
 
-  // Choose an example view center exactly 50° from the radiant, 40° above the horizon.
-  // Draw its ten-degree small-circle boundary on the sphere before projecting it.
-  function exampleGaze({ az, alt }) {
+  // At elevation 40°, the spherical cosine rule gives two azimuths at
+  // a separation of 50°. Since sin(40°) = cos(50°), this form is stable at the zenith.
+  function gazeBearings({ az, alt }) {
+    if (alt <= 0) return [];
+    const height = alt * rad;
+    const cosOffset = Math.tan(40 * rad) * Math.cos(height) / (1 + Math.sin(height));
+    const offset = Math.acos(cosOffset) / rad;
+    return [(az + offset) % 360, (az - offset + 360) % 360];
+  }
+
+  function gazeOutline(bearing) {
     const altitude = 40 * rad;
-    const cosine = (Math.cos(50 * rad) - Math.sin(alt * rad) * Math.sin(altitude))
-      / (Math.cos(alt * rad) * Math.cos(altitude));
-    const bearing = (az + Math.acos(Math.max(-1, Math.min(1, cosine))) / rad) % 360;
     const angle = 10 * rad;
     const points = [];
     for (let direction = 0; direction <= 360; direction += 10) {
@@ -117,8 +122,7 @@
         Math.cos(angle) - Math.sin(altitude) * Math.sin(h)) / rad;
       points.push(plot({ az: a, alt: h / rad }));
     }
-    get('gaze-area').setAttribute('d', path(points) + ' Z');
-    return bearing;
+    return path(points) + ' Z';
   }
 
   function directionName(angle) {
@@ -140,7 +144,8 @@
     const radiant = radiantAt(minutes);
     const [x, y] = plot(radiant);
     get('radiant-marker').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
-    const gazeBearing = exampleGaze(radiant);
+    const bearings = gazeBearings(radiant);
+    get('gaze-area').setAttribute('d', bearings.map(gazeOutline).join(' '));
     for (const star of stars) {
       const position = ground(star.ra, star.dec, firstJD + minutes / 1440);
       const [sx, sy] = plot(position);
@@ -158,8 +163,11 @@
     const bearing = directionName(radiant.az);
     get('dial-bearing').textContent = bearing + ' ' + Math.round(radiant.az) + '°';
     get('dial-altitude').textContent = Math.round(radiant.alt) + '°';
-    get('dial-instruction').textContent = radiant.alt<0?'此时辐射点在地平线以下，不适合观测该群流星。':'面向' + bearing + '，抬头约' + Math.round(radiant.alt / 10) + '拳，找相邻的北河二、北河三。辐射点靠近北河二。';
-    get('dial-gaze').textContent = '看流星可转向' + directionName(gazeBearing) + '，仰角约 40°。图中蓝区距辐射点约 50°，也可另选更暗的天区。';
+    get('dial-instruction').textContent = radiant.alt<=0?'此时辐射点在地平线以下，不适合观测该群流星。':'面向' + bearing + '，抬头约' + Math.round(radiant.alt / 10) + '拳，找相邻的北河二、北河三。辐射点靠近北河二。';
+    const directions = bearings.map(a => directionName(a) + '（' + (Math.round(a) % 360) + '°）');
+    get('dial-gaze').textContent = directions.length
+      ? '仰头约 40°，可看' + directions.join('或') + '。选更暗、更开阔的一侧。'
+      : '当前没有标出观看天区。拖动时间滑块，查看今晚辐射点能否升起。';
     const timelineX = 45 + (180 + minutes) / 660 * 282;
     get('night-cursor').setAttribute('d', 'M' + timelineX + ' 10V96');
     const [altitudeX, altitudeY] = altitudePoint(minutes, radiant.alt);

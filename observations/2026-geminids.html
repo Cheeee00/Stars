@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../guide.css">
   <link rel="stylesheet" href="geminids.css">
   <script src="../site-location.js?v=1"></script>
-  <script src="geminids.js?v=site-1" defer></script>
+  <script src="geminids.js?v=gaze-2" defer></script>
   <style>
 .gem-linked{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:stretch;min-width:0}
 .gem-linked-body{min-width:0}
@@ -41,12 +41,12 @@
     <div class="gem-linked"><div class="gem-linked-body"><section id="brief" aria-labelledby="sky-title">
       <div class="gem-title"><p class="gem-kicker">认方向</p><h2 id="sky-title">这一刻，双子座在哪边？</h2></div>
       <p class="gem-linked-scope">三图联动：① 当晚星空、② 月光与观测时间轴、③ 辐射点高度曲线。右侧播放会同步更新三幅图。</p>
-      <p>拖动北京时间，跟着辐射点走过一夜。图按指南针摆放，北在上、东在右；外圈是地平线，越靠中心就要抬头越高。</p>
+      <p>拖动时间，查看<span data-site-name>北京</span>上空的辐射点。图按指南针摆放，北在上、东在右；外圈是地平线，越靠中心就要抬头越高。</p>
       <div class="gem-dialpanel">
         <div class="gem-skyframe">
           <svg id="local-sky" viewBox="0 0 380 380" role="img" aria-labelledby="local-sky-title local-sky-desc">
             <title id="local-sky-title">观测地点整夜辐射点方位图</title>
-            <desc id="local-sky-desc">同心圆从外向内表示高度零、三十、六十和九十度。实线为本夜轨迹，金色十字圈是此刻辐射点，蓝色区域是可选观看方向。</desc>
+            <desc id="local-sky-desc">同心圆从外向内表示高度零、三十、六十和九十度。实线为本夜轨迹，金色十字圈是此刻辐射点，两块蓝色斜线区是仰角约四十度、距辐射点约五十度的观看示例。辐射点在地平线以下时不显示蓝区。</desc>
             <defs>
               <radialGradient id="sky-field"><stop stop-color="#1a3440"/><stop offset=".83" stop-color="#102330"/><stop offset="1" stop-color="#1b2e38"/></radialGradient>
               <pattern id="gaze-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(35)"><path d="M0 0V5" fill="none" stroke="#9cced4" stroke-opacity=".55" stroke-width="1.4"/></pattern>
@@ -67,14 +67,14 @@
             </g>
             <g fill="#b7c5c8" font-size="9"><text x="94" y="203">30°</text><text x="143" y="203">60°</text><text x="193" y="203">天顶</text></g>
           </svg>
-          <div class="gem-legend"><span><i class="gold-mark"></i>辐射点及轨迹</span><span><i class="blue-mark"></i>可选观看天区</span></div>
+          <div class="gem-legend"><span><i class="gold-mark"></i>辐射点及轨迹</span><span><i class="blue-mark"></i>观看方向示例</span></div>
         </div>
         <div class="gem-readout">
           <p class="gem-kicker" id="dial-date">12 月 12 日 · 北京时间</p>
           <h3><output id="sky-clock" for="sky-time">22:00</output></h3>
           <dl><div><dt>辐射点</dt><dd id="dial-bearing">东偏北 78°</dd></div><div><dt>仰角</dt><dd id="dial-altitude">40°</dd></div></dl>
           <p id="dial-instruction">面朝正东，略向北转，抬头约四拳，找相邻的北河二、北河三。辐射点靠近北河二。</p>
-          <p id="dial-gaze">看流星时，把视线移向东南侧光害较少的一片开阔天空。</p>
+          <p id="dial-gaze">看流星时，选一片开阔、背向灯光的天空。</p>
         </div>
         <div class="gem-controls">
           <label for="sky-time">观测时刻 · 北京时间</label>
@@ -83,9 +83,13 @@
           
         </div>
       </div>
+      <details class="gem-details"><summary>为什么有两个蓝圈？一定要朝南看吗？</summary>
+        <p>先认金圈，它标出双子座流星的轨迹反向延长后汇聚的方向。正朝那里飞来的颗粒，运动方向接近你的视线，光迹看起来短。把目光移开几十度，同样长的发光路径通常能在天空中划出更长的一道。</p>
+        <p>试着把手臂伸直，抬高约四拳（40°），再保持这个仰角水平转身。通常有两个方向，视线与金圈的夹角都约为 50°，图上便各画一个蓝圈。这里的 50° 是两条视线在天空中的夹角。南边有路灯、另一侧更暗时，就看更暗的那侧。蓝圈之外也能看到流星。</p>
+      </details>
       <p class="gem-note">按<span data-site-name>北京</span>（<span data-site-coords>39.90° N · 116.40° E</span>）计算。方位角从真北顺时针计，手机指南针请设为真北。星点标出部分冬夜亮星，朝向以地形、云量和光害为准。</p>
       <details class="gem-details"><summary>逐时方位表与计算依据</summary>
-        <table><caption>2026 年 12 月 12 日晚至 13 日凌晨，北京时间</caption><thead><tr><th>当地时刻</th><th>辐射点方位</th><th>高度</th></tr></thead><tbody>
+        <table><caption>2026 年 12 月 12 日晚至 13 日凌晨，北京时间</caption><thead><tr><th>北京时间</th><th>辐射点方位</th><th>高度</th></tr></thead><tbody>
           <tr><td>12 日 20:00</td><td>东北偏东 62°</td><td>19°</td></tr>
           <tr><td>12 日 22:00</td><td>东偏北 78°</td><td>40°</td></tr>
           <tr><td>13 日 00:00</td><td>东偏南 97°</td><td>62°</td></tr>
@@ -128,11 +132,12 @@
             <text x="326" y="138">04:00</text>
             <text x="186" y="156">北京时间 · 12 日晚至 13 日凌晨</text>
           </g>
-          <path id="altitude-curve" fill="none" stroke="#9ecae1" stroke-width="2.2" stroke-linecap="round"/>
+          <defs><clipPath id="altitude-plot-clip"><rect x="40" y="10" width="292" height="108"/></clipPath></defs>
+          <path clip-path="url(#altitude-plot-clip)" id="altitude-curve" fill="none" stroke="#9ecae1" stroke-width="2.2" stroke-linecap="round"/>
           <path id="altitude-cursor" fill="none" stroke="#f1c582" stroke-dasharray="3 4" opacity=".7"/>
-          <circle id="altitude-marker" r="4.5" fill="#f1c582" stroke="#111c2b" stroke-width="1.5"/>
+          <circle clip-path="url(#altitude-plot-clip)" id="altitude-marker" r="4.5" fill="#f1c582" stroke="#111c2b" stroke-width="1.5"/>
         </svg>
-        <figcaption>蓝色阴影为原计划参考窗口（22:00–02:00），不代表所有地点的最佳时段。曲线按<span data-site-name>北京</span>的坐标计算。拖动上方的时间滑块可查看曲线上任一时刻。</figcaption>
+        <figcaption>蓝色阴影为原计划参考窗口（22:00–02:00），不代表所有地点的最佳时段。曲线按<span data-site-name>北京</span>的坐标计算。曲线只画地平线以上的部分，滑块读数也会显示地平线以下的负高度。</figcaption>
       </figure>
       <div class="gem-height-explanation">
           <h3>辐射点越高，为什么更容易看到流星？</h3>
