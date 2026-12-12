@@ -54,6 +54,7 @@
       draw();
     }
     root.querySelectorAll('[data-rate-window]').forEach(b=>b.addEventListener('click',()=>setWindow(b.dataset.rateWindow==='tonight')));
+    if(root.dataset.rateDefault==='tonight')setWindow(true);
     window.StarSite.subscribe(()=>draw());
   }
 })();
