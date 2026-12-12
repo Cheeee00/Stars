@@ -8,6 +8,18 @@
   <link rel="stylesheet" href="../guide.css">
   <link rel="stylesheet" href="geminids.css">
   <script src="geminids.js" defer></script>
+  <style>
+.gem-linked{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:stretch;min-width:0}
+.gem-linked-body{min-width:0}
+.gem-linked-body>section{padding:clamp(35px,5vw,62px) 0;border-top:1px solid var(--line)}
+.gem-linked-rail{align-self:center;display:flex;flex-direction:column;gap:7px;padding:4px;position:static}
+.gem-linked-rail span{font-size:.73rem;color:#9ecae1;text-align:center;line-height:1.35}
+.gem-linked-rail button{writing-mode:vertical-rl;text-orientation:upright;min-height:44px;padding:7px 2px;white-space:nowrap;display:flex;align-items:center;justify-content:center;width:100%;font-size:.83rem}
+.gem-linked-rail button[aria-pressed=true]{color:#ffdfaa;border-color:#d1b17b}
+.gem-linked-scope{font-size:.86rem;color:#9ecae1;border-left:2px solid #527c9d;padding-left:.65rem}
+.gem-linked .gem-controls{grid-template-columns:minmax(0,1fr)}
+@media(max-width:650px){.gem-linked{grid-template-columns:minmax(0,1fr) 44px}.gem-linked-rail{padding:3px}.gem-linked-rail button{font-size:.78rem}}
+</style>
 </head>
 <body class="gem-guide">
   <header class="gem-bar">
@@ -24,8 +36,9 @@
         <div><dt>预计极大 · 北京时间</dt><dd>12 月 14 日　22:00</dd></div>
       </dl>
     </div>
-    <section id="brief" aria-labelledby="sky-title">
+    <div class="gem-linked"><div class="gem-linked-body"><section id="brief" aria-labelledby="sky-title">
       <div class="gem-title"><p class="gem-kicker">认方向</p><h2 id="sky-title">这一刻，双子座在哪边？</h2></div>
+      <p class="gem-linked-scope">三图联动：① 当晚星空、② 月光与观测时间轴、③ 辐射点高度曲线。右侧播放会同步更新三幅图。</p>
       <p>拖动北京时间，跟着辐射点走过一夜。图按指南针摆放，北在上、东在右；外圈是地平线，越靠中心就要抬头越高。</p>
       <div class="gem-dialpanel">
         <div class="gem-skyframe">
@@ -65,7 +78,7 @@
           <label for="sky-time">观测时刻 · 北京时间</label>
           <input type="range" id="sky-time" min="0" max="480" step="5" value="120" aria-valuetext="12 月 12 日 22:00">
           <div class="gem-scale" aria-hidden="true"><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span></div>
-          <button type="button" id="sky-play" aria-pressed="false">播放一夜</button>
+          
         </div>
       </div>
       <p class="gem-note">以平定堡镇为临时参考点，营地尚待确定。方位角从真北顺时针计，手机指南针请设为真北。星点标出部分冬夜亮星，朝向以地形、云量和光害为准。<a href="https://xiangcunbaike.com/en/item/2325">参考点坐标</a></p>
@@ -125,6 +138,7 @@
           <p>只考虑高度时，可用「ZHR × sin（高度角）」粗略估算目视每小时流量。假设同一场流星雨在两个时刻的 ZHR 都是 100，高度从 40° 升到 81°，估算值会从约 64 增至约 99 颗/小时。当晚实际看到多少，还受流星雨本身的活动、云、月光和光污染影响。</p>
       </div>
     </section>
+    </div><aside class="gem-linked-rail" role="group" aria-label="三图联动"><span>三图<br>联动</span><button type="button" id="sky-play" aria-pressed="false">播放一夜</button></aside></div>
     <section id="activity" aria-labelledby="rate-title">
       <div class="gem-title"><p class="gem-kicker">读流量</p><h2 id="rate-title">12 日晚离极大有多远？</h2></div>
       <p>IMO 给出的活动期为 12 月 4—20 日，预计极大中心在 14 日 22 时左右，典型峰值 ZHR 为 150。ZHR 将观测统一折算到辐射点在天顶、视野无遮挡、肉眼能看见 6.5 等星的条件。现场数量还取决于辐射点高度、云、灯光和有效观测时长。</p>
