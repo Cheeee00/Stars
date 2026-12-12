@@ -103,3 +103,29 @@ ZHR 多日演示参照天文通的阅读结构：辐射点高度、估计可见�
 ## 10. 2026-12-12 最新手机反馈：去除第二章重复预测图
 
 用户明确要求第五章已有双子座多日观测预测图，第二章不再重复展示。删除第二章整个重复预测组件，保留其余黑夜与观测内容。第五章及独立详页的当夜默认范围、多日总览切换、共享定位和星历算法不变。该决定覆盖第7、8节关于第二章保留预测图的历史记录。
+
+## 11. 2026-12-12 双站部署与验收
+
+发布分支为 `guide/observation-pages`，网站源码为 [`1fdfabdb5f03e353b6efd27b8360357036ad9cf4`](https://github.com/Cheeee00/Stars/commit/1fdfabdb5f03e353b6efd27b8360357036ad9cf4)。部署前再次拉取远端并确认该提交仍为分支最新版本。
+
+- GitHub Pages 已从该提交发布，[站点首页](https://cheeee00.github.io/Stars/)与[发布记录 #48946573571](https://github.com/Cheeee00/Stars/actions/runs/48946573571)。
+- Cloudflare Pages 于北京时间 17:38 通过控制台 Direct Upload 部署到现有 `stars` 项目的生产环境。部署 ID 为 `c0db4601-52f6-40bd-87b3-0d3396d15319`，[站点首页](https://stars-17x.pages.dev/)与[部署详情](https://dash.cloudflare.com/2f8ab20a80d6dbc2a252e1f7089cda52/pages/view/stars/c0db4601-52f6-40bd-87b3-0d3396d15319)。
+- 按 README 的静态文件清单从 Git 打包，归档时关闭 Windows 的 CRLF 转换。ZIP 内 16 个文件均与该提交的 Git blob 逐字节一致，ZIP 的 SHA-256 为 `b062e9e59b04b6b4f3b076788aa8d563bce730ffeaef880d39c582b3fa561686`。Windows 交接文件中记录的 NAS API Token 访问 Pages 返回 403，本次使用已有凭据登录控制台完成上传。此次控制台上传没有填写 Git SHA 的字段，部署内容以公开响应与 Git blob 的比对结果确认。
+
+### 公开文件比对
+
+对两个入口发起带独立缓存参数的 GET 请求，跟随重定向并对最终响应正文计算 SHA-256。两站首页及 16 个发布文件均返回 HTTP 200 且逐字节匹配，包括全部 CSS、JS、`observations/` 下的 HTML、CSS、JS 和 PNG，以及根目录微信验证 TXT。Cloudflare 的 `/index.html` 跳转到 `/`，`/observations/2026-geminids.html` 跳转到 `/observations/2026-geminids`，两条跳转后的正文均通过比对。
+
+| 关键文件 | Git SHA-256 | GitHub Pages | Cloudflare Pages |
+| --- | --- | --- | --- |
+| `index.html` | `fdd2ebd9e7a989a17b264d223457dfdec069651f48d7094146d871bbe8cbf7ed` | MATCH | MATCH |
+| `astro.js` | `fb99e27d094c42c11d7c5de189886b9eb51ebfa2786af9c03fc2420ccbece299` | MATCH | MATCH |
+| `site-location.js` | `690b9bfde61412828636520d806d6979ac1ea5cfead61cb3529e218dd74bc46b` | MATCH | MATCH |
+| `geminid-forecast.js` | `2555f933a94c47dfa29ca2f7e16a6f48316305166f68b7ae9b99f78b05852429` | MATCH | MATCH |
+| `observations/2026-geminids.html` | `39ebfc26fd499c27682d0f2c2c4e07b271cda3e5063b09371827ea99c6e48308` | MATCH | MATCH |
+
+### 浏览器回归
+
+发布后用 GitHub Actions 的 Linux Chromium 在同一提交运行原版 `tests/mobile-regression.mjs`。定位拒绝回退北京、授权定位与复位、南半球及南极场景、图形与播放控件联动、摄影曝光时间轴、章节导航及旧锚点均通过。360×800（`/Stars/`）和 390×844（`/`）两种视口均无横向溢出或 JavaScript 页面错误，摄影组分别占 594.66 / 749 px 和 620.34 / 793 px。该工作流独立复验两站五个关键文件共十次比对，全部匹配。[Mobile regression #48958893119](https://github.com/Cheeee00/Stars/actions/runs/48958893119)
+
+两站已同步到同一静态版本。Windows 原生运行回归脚本时，本地静态服务器的路径断言依赖 Linux 路径分隔符，仍需使用 Linux CI 跑原版脚本。本次仅发布现有源码并补充交接记录。
