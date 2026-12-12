@@ -72,6 +72,48 @@
   .night-table { padding:0 1.25rem 1rem; }
   @media(max-width:650px) { .chapter-grid {grid-template-columns:1fr;gap:10px;} .chapter-card {gap:12px;} .chapter-card svg{width:42px;} .night-chart {padding:.25rem .5rem;} }
 </style>
+
+  <style>
+    /* Only the first seasonal demonstration: reserve a right rail so controls never cover the SVG. */
+    .season-lab.season-side-demo {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 90px;
+      grid-template-rows:auto auto auto auto;
+      overflow:visible;
+    }
+    .season-side-demo > h3 {grid-column:1/-1;grid-row:1;}
+    .season-side-demo > .season-views {grid-column:1;grid-row:2;min-width:0;}
+    .season-side-demo > .season-inputs {grid-column:1;grid-row:3;min-width:0;}
+    .season-side-demo > figcaption {grid-column:1/-1;grid-row:4;}
+    .season-side-demo > .season-side-controls {
+      grid-column:2;grid-row:2/4;align-self:start;
+      position:sticky;top:clamp(72px,26vh,168px);
+      display:flex;flex-flow:column nowrap;gap:6px;
+      margin:8px 5px;padding:5px;
+      border:1px solid #33485c;border-radius:9px;background:#101e2af5;
+      z-index:2;
+    }
+    .season-side-demo .season-side-controls button {
+      width:100%;min-height:42px;padding:5px 2px;white-space:nowrap;
+      line-height:1.25;font-size:.85rem;
+    }
+    .season-side-demo .season-side-controls button[aria-pressed="true"] {
+      background:#3a352c;border-color:#d1b17b;color:#ffdd9e;
+    }
+    .season-side-demo #season-play {margin-top:3px;font-size:.75rem;}
+    @media(max-width:650px){
+      .season-lab.season-side-demo {grid-template-columns:minmax(0,1fr) 64px;}
+      .season-side-demo > .season-side-controls {margin:6px 3px;padding:3px;gap:5px;top:clamp(68px,25vh,144px);}
+      .season-side-demo .season-side-controls button {font-size:.8rem;min-height:40px;padding:5px 1px;}
+      .season-side-demo #season-play {font-size:.72rem;white-space:normal;min-height:44px;}
+      .season-side-demo .season-view h4 {margin-inline:.6rem;}
+      .season-side-demo .season-inputs {padding-inline:.6rem;}
+    }
+    @media(max-height:420px){
+      .season-side-demo > .season-side-controls {top:64px;gap:3px;}
+      .season-side-demo .season-side-controls button {min-height:32px;padding-block:4px;}
+    }
+  </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -127,8 +169,12 @@
     <h2 id="season-heading">为什么夏观银河，冬观繁星？</h2>
     <p>同在沽源，同是午夜，夏天抬头能沿着银河找到人马座方向的明亮核心区；到了冬天，猎户座和一圈亮星成了路标。把日期向后推半年，看看地球的夜空转向了哪里。</p>
   </div>
-  <figure class="season-lab" aria-labelledby="season-figure-title">
+  <figure class="season-lab season-side-demo" aria-labelledby="season-figure-title">
     <h3 id="season-figure-title">在太空看公转，在地面认星空</h3>
+    <div class="season-actions season-side-controls" role="group" aria-label="选择代表日期或播放全年变化">
+        <button type="button" data-season-day="79">春分</button><button type="button" data-season-day="172" aria-pressed="true">夏至</button><button type="button" data-season-day="266">秋分</button><button type="button" data-season-day="356">冬至</button>
+        <button type="button" id="season-play" aria-pressed="false">播放全年</button>
+      </div>
     <div class="season-views">
       <div class="season-view">
         <h4>从太阳系上方看</h4>
@@ -180,10 +226,6 @@
     <div class="season-inputs">
       <div class="season-date"><label for="season-date">观测日期</label> <output for="season-date" id="season-date-label">6 月 21 日</output></div>
       <input id="season-date" type="range" min="1" max="365" value="172" aria-label="2026 年观测日期">
-      <div class="season-actions" role="group" aria-label="选择代表日期或播放全年变化">
-        <button type="button" data-season-day="79">春分</button><button type="button" data-season-day="172" aria-pressed="true">夏至</button><button type="button" data-season-day="266">秋分</button><button type="button" data-season-day="356">冬至</button>
-        <button type="button" id="season-play" aria-pressed="false">播放全年</button>
-      </div>
       <p id="season-explanation">夏夜朝向人马座一侧。银心在沽源的南方低空，南面地平线开阔时更容易看清。</p>
     </div>
     <figcaption>太阳系图只表示方向，地球到银心约 2.6 万光年。星图按平定堡镇约 41.67°N、115.68°E 绘制，中心为天顶，外圈为地平线。亮星按赤经、赤纬定位，银河带与暗星密度为示意。</figcaption>
