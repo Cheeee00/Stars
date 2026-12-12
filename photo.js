@@ -95,26 +95,95 @@
     return x;
   }
 
+  const clockMax=7200, zoomLength=60, omega=2*Math.PI/86164;
   const cameraStars = get('camera-stars'), cameraRandom = random(73);
-  for(let i=0;i<100;i++) {
-    shape(cameraStars,'circle',{cx:cameraRandom()*420-10,cy:cameraRandom()*100,r:.35+cameraRandom(),fill:'#f5e6d2',opacity:.48+cameraRandom()*.5});
+  const pole={x:160,y:36};
+  const field=Array.from({length:150},()=> {
+    const x=cameraRandom()*500-50,y=cameraRandom()*220-45;
+    return {rho:Math.max(.1,Math.hypot(x-pole.x,y-pole.y)),angle:Math.atan2(y-pole.y,x-pole.x),r:.35+cameraRandom(),opacity:.48+cameraRandom()*.5};
+  });
+  const pos=(star,t)=>[pole.x+star.rho*Math.cos(star.angle-t*omega),pole.y+star.rho*Math.sin(star.angle-t*omega)];
+  for(const star of field){
+    const [cx,cy]=pos(star,0);
+    shape(cameraStars,'circle',{cx,cy,r:star.r,fill:'#f5e6d2',opacity:star.opacity});
   }
-
-  const tracks = {};
+  const clouds=get('cloud-layer'), originalCloud=clouds.firstElementChild;
+  // Tile cloud patterns so new clouds enter naturally as old clouds leave the view.
+  for(const dx of [-420,420]){
+    const copy=originalCloud.cloneNode(true);copy.setAttribute('transform','translate('+dx+' 0)');clouds.append(copy);
+  }
+  const stackSvg=get('clock-stack');
+  shape(stackSvg,'rect',{width:400,height:130,fill:'url(#ph-night)'});
+  const stackGroup=shape(stackSvg,'g',{'stroke-linecap':'butt',fill:'none'});
+  const stackPaths=field.map(star=>shape(stackGroup,'path',{stroke:'#f5e6d2','stroke-width':star.r*1.5,opacity:star.opacity}));
+  shape(stackSvg,'path',{d:'M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0',fill:'#263650'});
+  shape(stackSvg,'path',{d:'M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0',fill:'#142335'});
+  const tracks={};
+  const completed=(time,exp,gap)=>Math.max(0,Math.floor((time+gap+1e-8)/(exp+gap)));
+  function overview(svg,exposure,gap,color){
+    svg.replaceChildren();
+    const x=t=>8+384*t/clockMax,cycle=exposure+gap,periods=Math.ceil(clockMax/cycle);
+    const g=shape(svg,'g',{fill:color,opacity:.8});
+    if(periods>450||384*cycle/clockMax<1.5){
+      // Dense overview is intentionally an aggregate, not a fake continuous exposure.
+      shape(g,'rect',{x:8,y:7,width:384,height:12,rx:2,opacity:Math.max(.16,exposure/cycle)});
+      for(let t=0;t<clockMax;t+=300)shape(g,'path',{d:'M'+x(t)+' 7v12',stroke:'#101d2b','stroke-width':.65,opacity:.55});
+    }else for(let k=0;k<periods;k++){
+      const st=k*cycle,en=Math.min(clockMax,st+exposure);
+      shape(g,'rect',{x:x(st),y:7,width:Math.max(.4,x(en)-x(st)),height:12,stroke:'#101d2b','stroke-width':.35});
+    }
+    for(let t=0;t<=clockMax;t+=1800)caption(svg,x(t),38,t===0?'0':t/3600+' h',t===0?'start':t===clockMax?'end':'middle');
+    return x;
+  }
+  function zoomTrack(svg,time,exp,gap,color){
+    svg.replaceChildren();
+    const start=Math.min(clockMax-zoomLength,Math.max(0,Math.floor(time/zoomLength)*zoomLength)),end=start+zoomLength;
+    const x=t=>8+384*(t-start)/zoomLength,cycle=exp+gap;
+    const first=Math.max(0,Math.floor(start/cycle)),last=Math.ceil(end/cycle);
+    shape(svg,'rect',{x:8,y:7,width:384,height:20,rx:2,fill:'#07121e'});
+    if(last-first>240){
+      shape(svg,'rect',{x:8,y:7,width:384,height:20,fill:color,opacity:Math.max(.15,exp/cycle)});
+      caption(svg,200,40,'曝光过密，局部图以占空比显示');
+    }else for(let k=first;k<last;k++){
+      const st=k*cycle,en=st+exp,lo=Math.max(start,st),hi=Math.min(end,en);
+      if(hi<=lo)continue;
+      const w=x(hi)-x(lo);
+      shape(svg,'rect',{x:x(lo),y:7,width:Math.min(x(end)-x(lo),Math.max(1.2,w)),height:20,fill:color,opacity:k%2?.72:1});
+      // Frame boundary remains visible even with zero real gap; do not subtract from exposure time.
+      if(st>=start&&st<end)shape(svg,'path',{d:'M'+x(st)+' 7v20',stroke:'#07121e','stroke-width':.85});
+      if(w>24)caption(svg,x(lo)+w/2,20,'#'+(k+1));
+    }
+    for(let t=0;t<=60;t+=15)caption(svg,x(start+t),52,t+' s',t===0?'start':t===60?'end':'middle');
+    const at=x(Math.max(start,Math.min(end,time)));
+    shape(svg,'path',{d:'M'+at+' 2v30',stroke:'#fff6dd','stroke-width':1.7});
+    return duration(start)+' – '+duration(end);
+  }
+  function drawClockStack(n,exp,gap){
+    const elapsed=n>0?(n-1)*(exp+gap)+exp:0;
+    for(const [i,star] of field.entries()){
+      const path=stackPaths[i];
+      if(n===0){path.setAttribute('d','');continue;}
+      const a=pos(star,0),b=pos(star,elapsed);
+      path.setAttribute('d','M'+a.join(' ')+' A'+star.rho+' '+star.rho+' 0 0 0 '+b.join(' '));
+      if(gap>0)path.setAttribute('stroke-dasharray',(star.rho*omega*exp)+' '+(star.rho*omega*gap));
+      else path.removeAttribute('stroke-dasharray');
+    }
+    write('clock-stack-state',n+' 张 · '+(elapsed*omega*180/Math.PI).toFixed(2)+'°');
+    write('clock-stack-exposure','累计曝光 '+duration(n*exp));
+  }
   function updateClock() {
-    const time = value('clock');
-    write('clock-label', Number(time.toFixed(1))+' 秒');
-    get('cloud-layer').setAttribute('transform','translate('+time*1.45+' 0)');
-    cameraStars.setAttribute('transform','rotate('+(-time/240)+' 160 36)');
-    for (const [name, track] of Object.entries(tracks)) {
-      const cycle = track.exposure + track.gap;
-      const complete = Math.max(0, Math.floor((time + track.gap + 1e-8)/cycle));
-      const currentPeriod = Math.floor((time + 1e-8)/cycle);
-      const active = time-currentPeriod*cycle < track.exposure;
-      const x = track.x(time);
-      track.cursor.setAttribute('d','M'+x+' 2v20');
-      write(name+'-state',active?'曝光中':'等待中');
-      write(name+'-frames','已拍 '+complete+' 张');
+    const time=value('clock');
+    write('clock-label',duration(time));
+    clouds.setAttribute('transform','translate('+((time*.15)%420)+' 0)');
+    cameraStars.setAttribute('transform','rotate('+(-time*omega*180/Math.PI)+' '+pole.x+' '+pole.y+')');
+    for(const [name,track] of Object.entries(tracks)){
+      const cycle=track.exposure+track.gap,n=completed(time,track.exposure,track.gap);
+      const active=time%cycle<track.exposure;
+      track.cursor.setAttribute('d','M'+track.x(time)+' 2v20');
+      write(name+'-state',time>=clockMax?'结束':active?'曝光中':'等待中');
+      write(name+'-frames','已拍 '+n.toLocaleString('zh-CN')+' 张');
+      write(name+'-window',zoomTrack(get(name+'-zoom'),time,track.exposure,track.gap,track.color));
+      if(name==='night')drawClockStack(n,track.exposure,track.gap);
     }
   }
 
@@ -133,9 +202,9 @@
       write(name+'-total',duration(total));
       write(name+'-details','累计曝光 '+duration(count*exposure)+' · 理想占空比 '+Number((100*exposure/(exposure+gap)).toFixed(2))+'% · 时间压缩 '+Number((total/seconds).toFixed(2))+'×');
       const svg=get(name+'-track');
-      const x=makeTrack(svg,exposure,gap,60,400,color);
+      const x=overview(svg,exposure,gap,color);
       const cursor=shape(svg,'path',{stroke:'#fff6dd','stroke-width':2});
-      tracks[name]={exposure,gap,x,cursor};
+      tracks[name]={exposure,gap,x,cursor,color};
     }
     const maximum=Math.max(...totals);
     for (const [i,name] of ['day','night'].entries()) get(name+'-bar').style.width=totals[i]/maximum*100+'%';
@@ -144,11 +213,12 @@
   const parameters=['sec','fps','day-exp','day-gap','night-exp','night-gap'];
   for (const id of parameters) get(id).addEventListener('input',calculate);
   get('reset').addEventListener('click', () => {
-    parameters.forEach((id,i) => { get(id).value=[10,30,'.01',5,20,0][i]; });
+    parameters.forEach((id,i) => { get(id).value=[10,30,'.01',5,20,1][i]; });
     calculate();
   });
   calculate();
-  playback('clock-play','clock',4,updateClock,get('clock').closest('article'));
+  const stopClock=playback('clock-play','clock',480,updateClock,get('clock').closest('article'));
+  chapter.querySelectorAll('[data-ph-clock]').forEach(b=>b.addEventListener('click',()=>{stopClock();get('clock').value=b.dataset.phClock;updateClock();}));
 
   const fieldRandom = random(49);
   const stars = Array.from({length:125}, () => {
