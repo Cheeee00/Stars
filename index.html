@@ -13,6 +13,7 @@
   <script src="seasons.js?v=site-1" defer></script>
   <script src="meteors.js" defer></script>
   <script src="photo.js?v=2h-frames-1" defer></script>
+  <script src="geminid-forecast.js?v=20261212-1" defer></script>
 
   <style>
     #solar-geometry,#solar-year { margin-top:1.25rem; }
@@ -291,6 +292,8 @@
 .site-banner{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:12px 0;color:var(--muted);font-size:.82rem}.site-banner strong{color:var(--ink)}.site-banner small{flex-basis:100%}.site-banner button{padding:5px 9px}
 .solar-inline-actions{display:flex;flex-wrap:wrap;gap:6px;margin:.5rem 0}.solar-inline-actions button{writing-mode:horizontal-tb;min-height:38px;width:auto;flex:1 1 auto;padding:5px 9px;white-space:nowrap}.solar-inline-actions button[aria-pressed=true]{border-color:#d1b17b;color:#ffdd9e}
 #solar-angle-year{margin-top:1.25rem}
+</style><style>
+.rate-windows{display:flex;gap:6px;margin:.35rem 0 .6rem}.rate-windows button{flex:1;min-height:38px;white-space:nowrap}.rate-windows button[aria-pressed=true]{border-color:#d1b17b;color:#ffdd9e}.rate-location{font-size:.85rem;color:var(--muted)}
 </style></head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -340,7 +343,7 @@
 <main class="wrap">
 <div class="site-banner"><span>观测地点：<strong data-site-name>北京</strong> · <span data-site-coords>39.90° N · 116.40° E</span></span><button type="button" data-site-locate>使用当前位置</button><small data-site-status role="status">默认北京，授权后自动更新。</small></div>
 <div id="chapter-return" class="chapter-return" hidden><a href="#top">← 返回主题导航</a></div>
-<section id="chapter-home" aria-labelledby="chapter-home-title"><div class="section-head"><h2 id="chapter-home-title">观星手册 · 主题导航</h2><p>选择一个主题进入，不必从头滚动整本手册。每个主题内保留原有交互图与内容。</p></div><div class="chapter-grid"><a class="chapter-card" href="#seasons"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='32' cy='32' r='8'/><ellipse cx='32' cy='32' rx='27' ry='18' transform='rotate(-28 32 32)'/><circle cx='55' cy='19' r='4' fill='currentColor'/></svg><div><span class="eyebrow">主题 01</span><h3>四季星空与太阳</h3><p>地球公转、星图、太阳与北极星、纬度与黄赤交角</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#night-sky"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M43 7A25 25 0 1 0 56 46A23 23 0 0 1 43 7Z'/><path d='M47 15v10m-5-5h10M57 4v8m-4-4h8'/></svg><div><span class="eyebrow">主题 02</span><h3>天文黑夜与观测条件</h3><p>昼夜长短、暮光、48.56°分界、观测时间与辐射点高度</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#meteors"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M10 52L47 15M25 56L59 22M5 35L29 11'/><circle cx='49' cy='13' r='3' fill='currentColor'/><circle cx='61' cy='20' r='2' fill='currentColor'/></svg><div><span class="eyebrow">主题 03</span><h3>流星雨与辐射点</h3><p>流星形成、母体、地球穿过颗粒带、辐射点与星座</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='6' y='18' width='52' height='34' rx='5'/><circle cx='32' cy='35' r='12'/><path d='M20 18l4-8h16l4 8M46 25h6'/></svg><div><span class="eyebrow">主题 04</span><h3>星空摄影</h3><p>曝光、延时、星轨、相机与拍摄参数</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#observations"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='9' y='12' width='46' height='44' rx='5'/><path d='M9 24h46M20 6v12M44 6v12M20 39l8 8 17-18'/></svg><div><span class="eyebrow">主题 05</span><h3>实地观测场次</h3><p>双子座沽源计划、英仙座示例、现场方位和时间轴</p><span class="chapter-enter">进入主题 →</span></div></a></div></section>
+<section id="chapter-home" aria-labelledby="chapter-home-title"><div class="section-head"><h2 id="chapter-home-title">观星手册 · 主题导航</h2><p>选择一个主题进入，不必从头滚动整本手册。每个主题内保留原有交互图与内容。</p></div><div class="chapter-grid"><a class="chapter-card" href="#seasons"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='32' cy='32' r='8'/><ellipse cx='32' cy='32' rx='27' ry='18' transform='rotate(-28 32 32)'/><circle cx='55' cy='19' r='4' fill='currentColor'/></svg><div><span class="eyebrow">主题 01</span><h3>四季星空与太阳</h3><p>地球公转、星图、太阳与北极星、纬度与黄赤交角</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#night-sky"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M43 7A25 25 0 1 0 56 46A23 23 0 0 1 43 7Z'/><path d='M47 15v10m-5-5h10M57 4v8m-4-4h8'/></svg><div><span class="eyebrow">主题 02</span><h3>天文黑夜与观测条件</h3><p>昼夜长短、暮光、48.56°分界、观测时间与辐射点高度</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#meteors"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d='M10 52L47 15M25 56L59 22M5 35L29 11'/><circle cx='49' cy='13' r='3' fill='currentColor'/><circle cx='61' cy='20' r='2' fill='currentColor'/></svg><div><span class="eyebrow">主题 03</span><h3>流星雨与辐射点</h3><p>流星形成、母体、地球穿过颗粒带、辐射点与星座</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='6' y='18' width='52' height='34' rx='5'/><circle cx='32' cy='35' r='12'/><path d='M20 18l4-8h16l4 8M46 25h6'/></svg><div><span class="eyebrow">主题 04</span><h3>星空摄影</h3><p>曝光、延时、星轨、相机与拍摄参数</p><span class="chapter-enter">进入主题 →</span></div></a><a class="chapter-card" href="#observations"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='9' y='12' width='46' height='44' rx='5'/><path d='M9 24h46M20 6v12M44 6v12M20 39l8 8 17-18'/></svg><div><span class="eyebrow">主题 05</span><h3>实地观测场次</h3><p>双子座观测指南、英仙座示例、现场方位和时间轴</p><span class="chapter-enter">进入主题 →</span></div></a></div></section>
 
 <section id="seasons" aria-labelledby="season-heading">
   <div class="section-head">
@@ -691,16 +694,16 @@
       <dt>按时段留下记录</dt>
       <dd>记起止时间、休息、云量，以及群内和偶发流星各几颗。下次比较时，把观测条件和看了多久一起说清楚。</dd>
     </dl>
-    <figure class="rate-tool rate-forecast" id="geminid-forecast">
+    <figure class="rate-tool rate-forecast" id="geminid-forecast" data-rate-forecast="">
 <h3>双子座流星雨 · 多日观测预测</h3>
 <p>天顶每小时出现率（ZHR）是理想条件下的标准流量，并不等于现场所见。下面用 2026 年双子座流星雨说明辐射点高度、流量、昼夜与月光的共同影响。</p>
 <div class="rate-settings">
-<label>观测位置 <select id="rate-site"><option value="default" selected>北京（默认）</option><option value="39.90,116.40">北京</option><option value="41.67,115.68">沽源</option><option value="40.91,115.83">赤城（县城参考）</option></select></label>
+<p class="rate-location">观测位置：<strong data-site-name>北京</strong> · <span data-site-coords>39.90° N · 116.40° E</span></p><div class="season-actions rate-windows" role="group" aria-label="预测时间范围"><button type="button" data-rate-window="all" aria-pressed="true">多日总览</button><button type="button" data-rate-window="tonight" aria-pressed="false">本次观测夜</button></div>
 <label>无月肉眼极限星等 <output id="rate-lm-label">6.0</output><input id="rate-lm" type="range" min="3" max="6.5" step=".1" value="6"></label>
 <label>有月时极限星等 <output id="rate-moon-lm-label">5.5</output><input id="rate-moon-lm" type="range" min="3" max="6.5" step=".1" value="5.5"></label>
 </div>
 <svg id="rate-forecast-svg" viewBox="0 0 420 300" role="img" aria-label="2026年12月12日至17日双子座流星雨示意预测，绿色为预计每小时可见数，橙色为辐射点高度"></svg>
-<div class="rate-legend"><span style="color:#90d4bd">━━ 可见流星数（估算）</span><span style="color:#e8af85">━━ 辐射点高度</span><span>┅┅ 理想 ZHR</span><span>浅灰：白昼 / 暮光</span><span style="color:#a0a7c2">紫灰：月亮在地平线上</span></div>
+<div class="rate-legend"><span style="color:#90d4bd">━━ 可见流星数（估算）</span><span style="color:#e8af85">━━ 辐射点高度</span><span>┅┅ 理想 ZHR</span><span>浅灰：白昼 / 暮光</span><span style="color:#a0a7c2">紫灰：夜间月亮在地平线上</span><span style="color:#9ecae1">蓝色阴影：本次观测 12日20时–13日04时</span></div>
 <label for="rate-time">观测时间（北京时间） <output id="rate-time-label"></output></label>
 <input id="rate-time" type="range" min="0" max="7200" step="15" value="2955">
 <div class="rate-readings"><div><small>辐射点高度</small><output id="rate-alt"></output></div><div><small>理想 ZHR</small><output id="rate-zhr"></output></div><div><small>预计可见数 / 小时</small><output id="rate-visible"></output></div><div><small>太阳 / 月球高度</small><output id="rate-sun-moon"></output></div></div>
@@ -856,10 +859,26 @@
   <details class="event" id="geminids-2026">
     <summary>2026 年双子座流星雨观测指南</summary>
     <div>
-      <h3>12 月 12 日晚至 13 日凌晨 · 观测指南</h3>
+      <h3>12 月 12 日晚至 13 日凌晨 · <span data-site-name>北京</span>观测指南</h3>
       <p>预计极大在北京时间 14 日 22 时，参考峰值 ZHR 150。我们在预计极大前两晚观测。12 日是娥眉月，具体月落时间请查看按观测地点计算的详页。</p>
       <p>晚 10 点可参考详页实时计算的方位与高度，用北河二找辐射点。午夜后它继续升高，冬夜久坐记得带隔冷垫和相机备用电池。</p>
-      <p><a href="observations/2026-geminids.html#brief">看星图，选观看方向</a> · <a href="observations/2026-geminids.html#radiant-altitude">查逐时高度</a> · <a href="observations/2026-geminids.html#activity">看 ZHR 曲线和当夜放大图</a></p>
+      <p class="muted">本次观测地点：<strong data-site-name>北京</strong>（<span data-site-coords>39.90° N · 116.40° E</span>）。</p><p><a href="observations/2026-geminids.html#brief">看星图，选观看方向</a> · <a href="observations/2026-geminids.html#radiant-altitude">查逐时高度</a> · <a href="observations/2026-geminids.html#activity">看 ZHR 曲线和当夜放大图</a></p>
+      <figure class="rate-tool rate-forecast" id="geminids-current-forecast" data-rate-forecast="event-">
+<h3>双子座流星雨 · 多日观测预测</h3>
+<p>天顶每小时出现率（ZHR）是理想条件下的标准流量，并不等于现场所见。下面用 2026 年双子座流星雨说明辐射点高度、流量、昼夜与月光的共同影响。</p>
+<div class="rate-settings">
+<p class="rate-location">观测位置：<strong data-site-name>北京</strong> · <span data-site-coords>39.90° N · 116.40° E</span></p><div class="season-actions rate-windows" role="group" aria-label="预测时间范围"><button type="button" data-rate-window="all" aria-pressed="true">多日总览</button><button type="button" data-rate-window="tonight" aria-pressed="false">本次观测夜</button></div>
+<label>无月肉眼极限星等 <output id="event-rate-lm-label">6.0</output><input id="event-rate-lm" type="range" min="3" max="6.5" step=".1" value="6"></label>
+<label>有月时极限星等 <output id="event-rate-moon-lm-label">5.5</output><input id="event-rate-moon-lm" type="range" min="3" max="6.5" step=".1" value="5.5"></label>
+</div>
+<svg id="event-rate-forecast-svg" viewBox="0 0 420 300" role="img" aria-label="2026年12月12日至17日双子座流星雨示意预测，绿色为预计每小时可见数，橙色为辐射点高度"></svg>
+<div class="rate-legend"><span style="color:#90d4bd">━━ 可见流星数（估算）</span><span style="color:#e8af85">━━ 辐射点高度</span><span>┅┅ 理想 ZHR</span><span>浅灰：白昼 / 暮光</span><span style="color:#a0a7c2">紫灰：夜间月亮在地平线上</span><span style="color:#9ecae1">蓝色阴影：本次观测 12日20时–13日04时</span></div>
+<label for="event-rate-time">观测时间（北京时间） <output id="event-rate-time-label"></output></label>
+<input id="event-rate-time" type="range" min="0" max="7200" step="15" value="1320">
+<div class="rate-readings"><div><small>辐射点高度</small><output id="event-rate-alt"></output></div><div><small>理想 ZHR</small><output id="event-rate-zhr"></output></div><div><small>预计可见数 / 小时</small><output id="event-rate-visible"></output></div><div><small>太阳 / 月球高度</small><output id="event-rate-sun-moon"></output></div></div>
+<p class="rate-best" id="event-rate-best"></p>
+<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经 112°、赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
+</figure>
     </div>
   </details>
 <details class="event" id="perseids-2026">
@@ -892,58 +911,6 @@
 </main>
 <footer class="guide-footer"><a href="#top">返回页首 ↑</a><span class="ref-links"><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a><a href="https://science.nasa.gov/solar-system/meteors-meteorites/">NASA 流星与陨石</a></span></footer>
 <script>
-  (() => {
-    const $=id=>document.getElementById(id), r=Math.PI/180, eps=23.44*r;
-    const start=Date.UTC(2026,11,11,16), peak=Date.UTC(2026,11,14,14), newMoon=Date.UTC(2026,11,9,0,51);
-    const norm=v=>(v%360+360)%360, clip=v=>Math.max(-1,Math.min(1,v));
-    const eq=L=>[norm(Math.atan2(Math.cos(eps)*Math.sin(L*r),Math.cos(L*r))/r),Math.asin(Math.sin(eps)*Math.sin(L*r))/r];
-    const altitude=(ra,dec,lst,lat)=>Math.asin(clip(Math.sin(lat*r)*Math.sin(dec*r)+Math.cos(lat*r)*Math.cos(dec*r)*Math.cos((lst-ra)*r)))/r;
-    function sample(min){
-      const ms=start+min*60000, d=(ms-Date.UTC(2000,0,1,12))/86400000;
-      const selected=$('rate-site').value;const {lat,lon}=selected==='default'?window.StarSite.current:(()=>{const [lat,lon]=selected.split(',').map(Number);return {lat,lon};})();
-      const lst=norm(280.46061837+360.98564736629*d+lon);
-      const L=norm(280.46+.9856474*d+1.915*Math.sin((357.528+.9856003*d)*r)+.020*Math.sin(2*(357.528+.9856003*d)*r));
-      const sun=eq(L),elong=360*(ms-newMoon)/86400000/29.53059,moon=eq(L+elong);
-      const sh=altitude(...sun,lst,lat),mh=altitude(...moon,lst,lat),h=altitude(112,33,lst,lat);
-      const delta=(ms-peak)/86400000,zhr=150*Math.pow(10,-Math.abs(delta)*(delta<0?.32:.90));
-      const lm=mh>0?Math.min(+$('rate-lm').value,+$('rate-moon-lm').value):+$('rate-lm').value;
-      const visible=sh<=-18?zhr*Math.max(0,Math.sin(h*r))/Math.pow(2.6,6.5-lm):0;
-      return {min,h,sh,mh,zhr,visible};
-    }
-    const date=min=>{const t=new Date(start+min*60000+8*3600000);return (t.getUTCMonth()+1)+'月'+t.getUTCDate()+'日 '+String(t.getUTCHours()).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0');};
-    const X=m=>39+m/7200*343,Y=v=>252-v/150*226,A=v=>252-Math.max(0,v)/90*226;
-    const line=(x1,y1,x2,y2,c,w=1,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
-    const label=(x,y,t,c='#a9bbc9',align='start',size=10)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+align+'" font-size="'+size+'">'+t+'</text>';
-    const rect=(x,y,w,h,c,o)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>';
-    let points=[];
-    function draw(){
-      $('rate-lm-label').value=(+$('rate-lm').value).toFixed(1);$('rate-moon-lm-label').value=(+$('rate-moon-lm').value).toFixed(1);
-      points=Array.from({length:481},(_,i)=>sample(i*15));
-      let svg=rect(0,0,420,300,'#0b1828',1);
-      for(let i=0;i<points.length-1;i++){const p=points[i];if(p.sh>-18)svg+=rect(X(p.min),26,X(p.min+15)-X(p.min)+.15,226,'#d6d4d0',p.sh>0?.19:.08);else if(p.mh>0)svg+=rect(X(p.min),26,X(p.min+15)-X(p.min)+.15,226,'#9c9cc0',.23);}
-      for(const v of [0,30,60,90,120,150])svg+=line(39,Y(v),382,Y(v),'#7991a6',.6,'stroke-dasharray="3 3" opacity=".55"')+label(34,Y(v)+3,v,'#a9bbc9','end');
-      for(const h of [0,30,60,90])svg+=label(386,A(h)+3,h+'°','#e8af85');
-      for(let i=0;i<=5;i++){const x=X(i*1440);svg+=line(x,26,x,252,'#7991a6',.6,'stroke-dasharray="3 3" opacity=".55"')+label(x,269,'12-'+(12+i),'#a9bbc9',i===0?'start':i===5?'end':'middle',9);}
-      svg+=label(39,16,'颗/小时')+label(382,16,'高度','#e8af85','end');
-      const poly=(key,y,c,w,extra='')=>'<polyline points="'+points.map(p=>X(p.min).toFixed(2)+','+y(p[key]).toFixed(2)).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round" '+extra+'/>';
-      svg+=poly('zhr',Y,'#aab7c6',1.1,'stroke-dasharray="4 4" opacity=".8"')+poly('h',A,'#e8af85',1.9)+poly('visible',Y,'#90d4bd',2.3);
-      svg+=label(210,289,'北京时间 · 2026 年 12 月','#a9bbc9','middle');
-      $('rate-forecast-svg').innerHTML=svg+'<g id="rate-cursor"></g>';
-      const best=points.reduce((a,b)=>b.visible>a.visible?b:a);
-      $('rate-best').textContent='本模型最佳时段：'+date(best.min)+'，约 '+Math.round(best.visible)+' 颗/小时（假设晴空）。';
-      update();
-    }
-    function update(){
-      const t=+$('rate-time').value,p=sample(t);
-      $('rate-time-label').value=date(t);$('rate-alt').value=p.h.toFixed(1)+'°';$('rate-zhr').value=Math.round(p.zhr);
-      $('rate-visible').value=Math.round(p.visible)+' 颗';$('rate-sun-moon').value=p.sh.toFixed(0)+'° / '+p.mh.toFixed(0)+'°';
-      $('rate-cursor').innerHTML=line(X(t),26,X(t),252,'#fff1cb',1.1,'stroke-dasharray="3 3"')+'<circle cx="'+X(t)+'" cy="'+Y(p.visible)+'" r="3.4" fill="#90d4bd"/><circle cx="'+X(t)+'" cy="'+A(p.h)+'" r="3" fill="#e8af85"/>';
-    }
-    for(const id of ['rate-site','rate-lm','rate-moon-lm'])$(id).addEventListener('input',draw);
-    $('rate-time').addEventListener('input',update);
-    window.StarSite.subscribe(site=>{$('rate-site').options[0].textContent=site.name+'（默认）';$('rate-site').value='default';draw();});
-  })();
-
   const topicGroups = [
     ['seasons'], ['night-sky','basics'], ['meteors','radiant'], ['photo'], ['observations']
   ];
