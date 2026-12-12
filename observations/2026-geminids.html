@@ -9,19 +9,21 @@
   <link rel="stylesheet" href="geminids.css">
   <script src="../site-location.js?v=1"></script>
   <script src="../astro.js?v=1"></script>
-  <script src="geminids.js?v=astro-1" defer></script>
+  <script src="geminids.js?v=local-controls-2" defer></script>
   <script src="../geminid-forecast.js?v=astro-1" defer></script>
   <style>
-.gem-linked{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:stretch;min-width:0}
-.gem-linked-body{min-width:0}
-.gem-linked-body>section{padding:clamp(35px,5vw,62px) 0;border-top:1px solid var(--line)}
+.gem-local-group{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:center;min-width:0;gap:0}
+.gem-local-body{min-width:0}
+.gem-local-group .gem-dialpanel{margin:12px 0}
+.gem-local-group .gem-nightline{margin:12px 0}
+.gem-local-controls{padding:10px 0}
 .gem-linked-rail{align-self:center;display:flex;flex-direction:column;gap:7px;padding:4px;position:static}
 .gem-linked-rail span{font-size:.73rem;color:#9ecae1;text-align:center;line-height:1.35}
 .gem-linked-rail button{writing-mode:vertical-rl;text-orientation:upright;min-height:44px;padding:7px 2px;white-space:nowrap;display:flex;align-items:center;justify-content:center;width:100%;font-size:.83rem}
 .gem-linked-rail button[aria-pressed=true]{color:#ffdfaa;border-color:#d1b17b}
 .gem-linked-scope{font-size:.86rem;color:#9ecae1;border-left:2px solid #527c9d;padding-left:.65rem}
-.gem-linked .gem-controls{grid-template-columns:minmax(0,1fr)}
-@media(max-width:650px){.gem-linked{grid-template-columns:minmax(0,1fr) 44px}.gem-linked-rail{padding:3px}.gem-linked-rail button{font-size:.78rem}}
+.gem-local-group .gem-controls{grid-template-columns:minmax(0,1fr)}
+@media(max-width:650px){.gem-local-group{grid-template-columns:minmax(0,1fr) 44px}.gem-linked-rail{padding:3px}.gem-linked-rail button{font-size:.78rem}}
 </style>
 <style>
 .rate-forecast{min-width:0;padding:clamp(10px,2.3vw,20px)}
@@ -62,11 +64,11 @@
       </dl>
       <button type="button" data-site-locate>使用当前位置</button> <small data-site-status role="status">默认北京，授权后自动更新。</small>
     </div>
-    <div class="gem-linked"><div class="gem-linked-body"><section id="brief" aria-labelledby="sky-title">
+    <section id="brief" aria-labelledby="sky-title">
       <div class="gem-title"><p class="gem-kicker">认方向</p><h2 id="sky-title">这一刻，双子座在哪边？</h2></div>
-      <p class="gem-linked-scope">三图联动：① 当晚星空、② 月光与观测时间轴、③ 辐射点高度曲线。右侧播放会同步更新三幅图。</p>
+      <p class="gem-linked-scope">三图联动：① 当晚星空、② 月光与观测时间轴、③ 辐射点高度曲线。两组就近控件共享时刻，播放或拖动都会同步更新三幅图。</p>
       <p>拖动时间，查看<span data-site-name>北京</span>上空的辐射点。图按指南针摆放，北在上、东在右；外圈是地平线，越靠中心就要抬头越高。</p>
-      <div class="gem-dialpanel">
+      <div class="gem-local-group"><div class="gem-local-body"><div class="gem-dialpanel">
         <div class="gem-skyframe">
           <svg id="local-sky" viewBox="0 0 380 380" role="img" aria-labelledby="local-sky-title local-sky-desc">
             <title id="local-sky-title">观测地点整夜辐射点方位图</title>
@@ -107,6 +109,7 @@
           
         </div>
       </div>
+      </div><aside class="gem-linked-rail" role="group" aria-label="星图播放"><button type="button" id="sky-play" data-sky-play aria-pressed="false">播放一夜</button></aside></div>
       <details class="gem-details"><summary>为什么有两个蓝圈？一定要朝南看吗？</summary>
         <p>先认金圈，它标出双子座流星的轨迹反向延长后汇聚的方向。正朝那里飞来的颗粒，运动方向接近你的视线，光迹看起来短。把目光移开几十度，同样长的发光路径通常能在天空中划出更长的一道。</p>
         <p>试着把手臂伸直，抬高约四拳（40°），再保持这个仰角水平转身。通常有两个方向，视线与金圈的夹角都约为 50°，图上便各画一个蓝圈。这里的 50° 是两条视线在天空中的夹角。南边有路灯、另一侧更暗时，就看更暗的那侧。蓝圈之外也能看到流星。</p>
@@ -126,7 +129,7 @@
     <section aria-labelledby="moon-title">
       <div class="gem-title"><p class="gem-kicker">选时间</p><h2 id="moon-title">月落以后，什么时候看？</h2></div>
       <p>12 月 9 日 08:51 是新月。下面按当前观测地点估算月光与天文黑夜，并以固定时间窗口演示辐射点的变化。</p>
-      <figure class="gem-nightline">
+      <div class="gem-local-group"><div class="gem-local-body"><figure class="gem-nightline">
         <svg viewBox="0 0 340 130" role="img" aria-label="月光和天文黑夜时间轴，按地点更新；22时到次日2时为参考窗口">
           <g font-size="10" fill="#b2c4ca"><text x="5" y="22">月光</text><text x="5" y="53">夜色</text><text x="5" y="84">观测</text></g>
           <g stroke="#324552"><path d="M45 19H327M45 50H327M45 81H327"/></g>
@@ -136,7 +139,7 @@
           <g font-size="10" fill="#aec1ca" text-anchor="middle"><text x="45" y="110">17 时</text><text x="122" y="110">20 时</text><text x="173" y="110">22 时</text><text x="224.5" y="110">零时</text><text x="276" y="110">2 时</text><text x="327" y="110">4 时</text></g>
           <path id="night-cursor" d="M173.2 10V96" stroke="#fff" stroke-dasharray="2 4" stroke-opacity=".7"/>
         </svg>
-        <figcaption>全部为北京时间。月光和天文黑夜为几何近似计算，月亮轨道采用简化模型，不计折射、地形与天气。<span id="site-night-summary"></span> 虚线跟随上方时刻。</figcaption>
+        <figcaption>全部为北京时间。月光和天文黑夜为几何近似计算，月亮轨道采用简化模型，不计折射、地形与天气。<span id="site-night-summary"></span> 虚线跟随共享观测时刻。</figcaption>
       </figure>
       <figure class="gem-nightline" id="radiant-altitude" aria-labelledby="altitude-heading">
         <div class="gem-altitude-head">
@@ -163,13 +166,14 @@
         </svg>
         <figcaption>蓝色阴影为原计划参考窗口（22:00–02:00），不代表所有地点的最佳时段。曲线按<span data-site-name>北京</span>的坐标计算。曲线只画地平线以上的部分，滑块读数也会显示地平线以下的负高度。</figcaption>
       </figure>
+      <div class="gem-controls gem-local-controls"><label for="sky-time-alt">共享观测时刻 · <output id="sky-time-alt-label">22:00</output></label><input type="range" id="sky-time-alt" min="0" max="480" step="5" value="120"><div class="gem-scale"><span>20:00</span><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span></div></div>
+      </div><aside class="gem-linked-rail" role="group" aria-label="时间轴和高度图播放"><button type="button" id="sky-play-alt" data-sky-play aria-pressed="false">播放一夜</button></aside></div>
       <div class="gem-height-explanation">
           <h3>辐射点越高，为什么更容易看到流星？</h3>
           <p>同一时刻、同样的天空条件下，辐射点越高，目视通常能数到更多流星。ZHR 已折算到辐射点位于天顶的标准条件，因此辐射点随地球自转升高时，单凭高度变化不会让 ZHR 升高。</p>
           <p>只考虑高度时，可用「ZHR × sin（高度角）」粗略估算目视每小时流量。假设同一场流星雨在两个时刻的 ZHR 都是 100，高度从 40° 升到 81°，估算值会从约 64 增至约 99 颗/小时。当晚实际看到多少，还受流星雨本身的活动、云、月光和光污染影响。</p>
       </div>
     </section>
-    </div><aside class="gem-linked-rail" role="group" aria-label="三图联动"><span>三图<br>联动</span><button type="button" id="sky-play" aria-pressed="false">播放一夜</button></aside></div>
     <section id="activity" aria-labelledby="rate-title">
       <div class="gem-title"><p class="gem-kicker">读流量</p><h2 id="rate-title">12 日晚离极大有多远？</h2></div>
       <p>IMO 给出的活动期为 12 月 4—20 日，预计极大中心在 14 日 22 时左右，典型峰值 ZHR 为 150。ZHR 将观测统一折算到辐射点在天顶、视野无遮挡、肉眼能看见 6.5 等星的条件。现场数量还取决于辐射点高度、云、灯光和有效观测时长。</p>

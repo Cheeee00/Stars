@@ -13,7 +13,8 @@
   const center = 190;
   const radius = 145;
   const slider = get('sky-time');
-  const play = get('sky-play');
+  const secondSlider=get('sky-time-alt');
+  const plays=Array.from(document.querySelectorAll('[data-sky-play]'));
 
   function ground(ra,dec,jd){return window.StarAstro.ground(ra,dec,(jd-2440587.5)*86400000,window.StarSite.current);}
   function radiantAt(minutes){return window.StarAstro.radiant(Date.UTC(2026,11,12,12)+minutes*60000,window.StarSite.current);}
@@ -118,6 +119,7 @@
 
   function render() {
     const minutes = Number(slider.value);
+    secondSlider.value=String(minutes);
     const radiant = radiantAt(minutes);
     const [x, y] = plot(radiant);
     get('radiant-marker').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
@@ -137,6 +139,8 @@
     get('sky-clock').value = clock;
     get('dial-date').textContent = dayName + ' · 北京时间';
     slider.setAttribute('aria-valuetext', dayName + ' ' + clock);
+    secondSlider.setAttribute('aria-valuetext',dayName+' '+clock);
+    get('sky-time-alt-label').value=clock;
     const bearing = directionName(radiant.az);
     get('dial-bearing').textContent = bearing + ' ' + Math.round(radiant.az) + '°';
     get('dial-altitude').textContent = Math.round(radiant.alt) + '°';
@@ -159,22 +163,21 @@
   function pause() {
     window.clearInterval(timer);
     timer = undefined;
-    play.textContent = '播放一夜';
-    play.setAttribute('aria-pressed', 'false');
+    plays.forEach(play=>{play.textContent='播放一夜';play.setAttribute('aria-pressed','false');});
   }
-  play.addEventListener('click', () => {
+  plays.forEach(play=>play.addEventListener('click', () => {
     if (timer !== undefined) { pause(); return; }
     if (Number(slider.value) === 480) slider.value = '0';
     render();
-    play.textContent = '暂停播放';
-    play.setAttribute('aria-pressed', 'true');
+    plays.forEach(play=>{play.textContent='暂停播放';play.setAttribute('aria-pressed','true');});
     timer = window.setInterval(() => {
       slider.stepUp();
       render();
       if (Number(slider.value) >= 480) pause();
     }, 160);
-  });
+  }));
   slider.addEventListener('input', () => { pause(); render(); });
+  secondSlider.addEventListener('input',()=>{pause();slider.value=secondSlider.value;render();});
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('pagehide', pause);
   window.StarSite.subscribe(site=>{updateTracks();updateNight();updateTable();render();});
