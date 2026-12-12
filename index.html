@@ -241,7 +241,7 @@
           <button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button>
         </div>
         <div class="season-actions" role="group" aria-label="定位观测地点"><button type="button" id="sg-locate">使用当前位置</button></div>
-        <p class="muted" id="sg-location-status" role="status" aria-live="polite">默认北京（北纬 39.90°）。定位仅用于本页计算。</p>
+        <p class="muted" id="sg-location-status" role="status" aria-live="polite">默认北京（北纬 39.90°），定位成功后默认使用当前位置。定位仅用于本页计算。</p>
         <hr class="sg-divider">
         <div class="sg-row"><label for="sg-day">轴二：一年中的时间</label><output id="sg-day-value" for="sg-day">6 月 21 日</output></div>
         <input id="sg-day" type="range" min="1" max="365" step="1" value="172">
@@ -256,7 +256,7 @@
         <div><small>太阳赤纬</small><output id="sg-dec">+23.44°</output></div>
         <div><small>正午太阳方向</small><output id="sg-sun-direction">偏南</output></div>
       </div>
-      <div class="sg-control"><button id="sg-geometry-reset" type="button">恢复北京默认位置</button></div>
+      <div class="sg-control"><button id="sg-geometry-reset" type="button">恢复默认位置</button></div>
       <figcaption>太阳赤纬采用黄赤交角 23.44° 的简化周年运动模型；北极星近似为北天极。负高度角表示位于地平线以下。</figcaption>
     </div>
   </figure>
@@ -303,7 +303,7 @@
       <div><small>春秋分</small><output id="sg-equinox"></output></div>
       <div><small>冬至</small><output id="sg-winter"></output></div>
     </div>
-    <div class="sg-control"><button id="sg-reset" type="button">恢复北京纬度及参考线</button></div>
+    <div class="sg-control"><button id="sg-reset" type="button">恢复默认纬度及参考线</button></div>
     <hr class="sg-divider">
     <h4 class="sg-angle-title">全年方向夹角与黄赤交角</h4>
     <div class="sg-chart"><svg id="sg-angle-chart" viewBox="0 0 430 235" role="img" aria-label="全年太阳光传播夹角和太阳视方向夹角，以及固定黄赤交角的上下限"></svg></div>
@@ -710,8 +710,8 @@
   const seasons = [[79,'春分'],[172,'夏至'],[266,'秋分'],[356,'冬至']];
   const refs = Array.from(document.querySelectorAll('[data-sg-ref]'));
   const blue='#81c9ef', gold='#f2c477', purple='#d0a9ef', ink='#d5e3ef', muted='#9ab3cd';
-  const defaultLat=39.90;
-  let lat=defaultLat, day=172;
+  const beijingLat=39.90;
+  let defaultLat=beijingLat, defaultLocated=false, lat=defaultLat, day=172;
   const dec = d => {
     const i=nodes.findIndex((p,i)=>i<nodes.length-1 && d>=p[0] && d<=nodes[i+1][0]);
     const a=nodes[i], b=nodes[i+1];
@@ -850,8 +850,12 @@
     locationRequest++;
     locateButton.disabled=false;
     lat=value;
-    locationStatus.textContent=label||('手动选择北纬 '+fmt(value)+'。');
+    locationStatus.textContent=(label||('手动选择北纬 '+fmt(value)+'。'))+' 默认位置：'+defaultDescription()+'。';
     paint();
+  }
+  function defaultDescription(){return (defaultLocated?'当前位置':'北京')+'（北纬 '+fmt(defaultLat)+'）';}
+  function resetLocation(){
+    manualLatitude(defaultLat,'已恢复默认位置。');
   }
   function locate(){
     attempted=true;
@@ -869,14 +873,16 @@
         if(!Number.isFinite(value)||value<0||value>90){
           locationStatus.textContent='当前演示仅支持北半球；未应用定位，保留当前纬度。';return;
         }
-        lat=Math.round(value*100)/100;
-        locationStatus.textContent='已使用当前位置：北纬 '+fmt(lat)+'（浏览器定位；不上传位置）。';
+        defaultLat=Math.round(value*100)/100;
+        defaultLocated=true;
+        lat=defaultLat;
+        locationStatus.textContent='默认位置已设为当前位置：北纬 '+fmt(lat)+'（浏览器定位；不上传位置）。';
         paint();
       },error=>{
         if(!finish())return;
         const reason=({1:'定位权限未获授权',2:'暂时无法获取位置',3:'定位超时'})[error.code]||'定位失败';
         locationStatus.textContent=reason+'，保留当前纬度；可再次点击使用当前位置。';
-      },{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+      },{enableHighAccuracy:false,timeout:10000,maximumAge:0});
     }catch(e){if(finish())locationStatus.textContent='浏览器限制了定位，保留当前纬度。';}
   }
   locateButton.addEventListener('click',locate);
@@ -892,22 +898,14 @@
     const [a,d]=b.dataset.sgStar.split(',').map(Number);
     starRA.value=String(a);starDec.value=String(d);chart();
   }));
-  $('sg-geometry-reset').addEventListener('click',()=>{day=172;manualLatitude(defaultLat,'已恢复默认北京（北纬 39.90°）。');});
-  $('sg-reset').addEventListener('click',()=>{refs.forEach(r=>r.checked=true);manualLatitude(defaultLat,'已恢复默认北京（北纬 39.90°）。');});
+  $('sg-geometry-reset').addEventListener('click',()=>{day=172;resetLocation();});
+  $('sg-reset').addEventListener('click',()=>{refs.forEach(r=>r.checked=true);resetLocation();});
   paint();
-  // Request once when this specific diagram first becomes visible, not on unrelated pages.
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(entry=>entry.isIntersecting)){
-        observer.disconnect();
-        if(!attempted&&!manuallyChosen)locate();
-      }
-    });
-    observer.observe(root);
-  }else{
-    const maybeLocate=()=>{if(!attempted&&!manuallyChosen&&!root.closest('section').hidden)locate();};
-    window.addEventListener('hashchange',maybeLocate);maybeLocate();
-  }
+  // On every fresh page load, automatically request location when the seasonal topic is opened.
+  // Browser remembers the user's permission; do not store or upload the coordinates.
+  const maybeLocate=()=>{if(!attempted&&!manuallyChosen&&!root.closest('section').hidden)locate();};
+  window.addEventListener('hashchange',maybeLocate);
+  maybeLocate();
 })();
 </script>
 
