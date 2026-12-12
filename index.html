@@ -180,6 +180,39 @@
  #meteor-formation .mt-formation-linked .mt-view svg{max-height: min(28vh,205px);width:100%}
 }
 </style>
+<style>
+#night-sky .night-local-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 1.25rem .6rem}
+#night-sky .night-local-controls button{font-size:.83rem;white-space:nowrap;padding:7px 2px;min-height:38px}
+#night-sky .night-local-controls button[aria-pressed=true]{background:#3a352c;border-color:#d1b17b;color:#ffdd9e}
+.photo-live-group{border:1px solid var(--photo-edge);border-radius:11px;background:#101d2b;overflow:hidden;margin:1rem 0}
+.photo-live-controls{padding:8px 10px;border-bottom:1px solid var(--photo-edge)}
+.photo-live-time{display:flex;align-items:center;gap:10px}
+.photo-live-time #ph-clock-play{white-space:nowrap;flex:none;font-size:.83rem;min-height:42px;border-color:#93b9c1}
+.photo-live-time .photo-transport{flex:1;min-width:0;margin:0}
+.photo-live-time .photo-transport label{font-size:.8rem;line-height:1.2}
+.photo-live-time input{margin:0;min-height:20px}
+.photo-live-jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+.photo-live-jumps button{padding:4px 1px;font-size:.75rem;white-space:nowrap}
+.photo-live-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.photo-live-views .photo-view{border:0;border-radius:0;margin:0;min-width:0}
+.photo-live-views .photo-view+.photo-view{border-left:1px solid var(--photo-edge)}
+.photo-live-views .photo-view figcaption,.photo-live-views .photo-shot{padding:4px 9px;line-height:1.3;gap:4px;flex-wrap:wrap}
+.photo-live-views .photo-view figcaption strong{font-size:.83rem}
+.photo-live-views .photo-view figcaption output,.photo-live-views .photo-shot{font-size:.73rem}
+.photo-live-views .photo-view svg{width:100%;height:auto;display:block}
+.photo-shutter-detail{margin:.7rem 0}
+.chapter-end-nav{display:flex;justify-content:space-between;align-items:stretch;gap:10px;margin-top:2rem}
+.chapter-end-nav a{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--panel);color:var(--ink);font-weight:600;font-size:.93rem}
+.chapter-end-nav .chapter-next{text-align:right;color:#f1c582;border-color:#b99c68}
+.chapter-next small{font-size:.75rem;font-weight:400}
+@media(max-width:650px){
+ #night-sky .night-local-controls{padding-inline:.8rem}
+ .photo-live-views{grid-template-columns:minmax(0,1fr)}
+ .photo-live-views .photo-view+.photo-view{border-left:0;border-top:1px solid var(--photo-edge)}
+ .photo-live-views .photo-view svg{max-height:min(15vh,115px)}
+ .photo-live-views .photo-view figcaption,.photo-live-views .photo-shot{padding:3px 8px}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -385,6 +418,7 @@
     </div>
   </details>
 </div><aside class="viz-rail viz-solar-rail" role="group" aria-label="共享位置与日期"><span class="viz-rail-title">共享位置与日期</span><div class="viz-rail-dual"><div class="viz-rail-sub"><span>纬度<br>①②</span><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button><button type="button" id="sg-locate" title="使用当前位置" aria-label="使用当前位置">定位</button><button id="sg-geometry-reset" type="button" title="恢复默认位置" aria-label="恢复默认位置">复位</button></div><div class="viz-rail-sub"><span>日期<br>①②③</span><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div></div><div class="viz-rail-sub"><span>② 恒星</span><div class="viz-star-only viz-rail-dual"><button type="button" data-sg-star="18.6156,38.7837">织女星</button><button type="button" data-sg-star="2.5303,89.2641">北极星</button><button type="button" data-sg-star="17.761,-29.008">银心</button><button type="button" data-sg-star="6.7525,-16.7161">天狼星</button></div><button id="sg-reset" type="button" title="恢复默认纬度及参考线" aria-label="恢复默认纬度及参考线">恢复参考线</button></div></aside></div>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#night-sky" class="chapter-next">进入下一章<small>黑夜与观测 →</small></a></nav>
 </section>
 <section id="meteors" class="meteor-lesson" aria-labelledby="mt-title">
   <div class="section-head">
@@ -503,6 +537,7 @@
     
   </div>
   <p class="mt-body-note">双子座群的辐射点在北河二附近，因此用双子座命名。看得越靠近辐射点，流星运动沿视线的分量往往越大，天空中的可见轨迹也往往越短。认准方向后，让目光移到旁边宽阔、少灯光的天空去等。</p>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#photo" class="chapter-next">进入下一章<small>星空摄影 →</small></a></nav>
 </section>
 
 <section id="night-sky" aria-labelledby="night-title">
@@ -515,12 +550,13 @@
     <p>北半球夏至，太阳赤纬 δ = +ε = +23.44°。在当地太阳午夜，最低高度角 h<sub>min</sub> = φ + ε − 90°。</p>
     <p>天文黑夜要求太阳高度低于 −18°。令 h<sub>min</sub> = −18°，得到临界纬度 <strong style="color:#81c9ef">φ = 90° − ε − 18° = 48.56° N</strong>。达到这一纬度时，夏至的天文黑夜时长为零；纬度越高，夏季没有天文黑夜的日期通常越多。</p>
   </div>
-  <div class="viz-linked "><div class="viz-body"><figure class="season-lab" id="night-daily">
+  <figure class="season-lab" id="night-daily">
     <h3><span class="viz-figure-number" aria-hidden="true">①</span> 夏至日 · 太阳高度角与天文黑夜</h3>
     <div class="sg-control">
       <div class="sg-row"><label for="night-lat">观测者纬度</label><output id="night-lat-value">41.67° N</output></div>
       <input type="range" id="night-lat" min="0" max="90" step=".01" value="41.67">
     </div>
+    <div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="41.67" title="沽源 41.67°" aria-label="沽源 41.67°">沽源</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></div>
     <div class="night-chart"><svg id="night-daily-svg" viewBox="0 0 360 352" role="img" aria-label="夏至24小时太阳高度与暮光分区"></svg></div>
     <div class="sg-stats">
       <div><small>午夜太阳高度角</small><output id="night-min" class="sg-gold"></output></div>
@@ -554,9 +590,10 @@
   </figure>
   <figure class="season-lab" id="night-length">
     <h3><span class="viz-figure-number" aria-hidden="true">②</span> 不同纬度的夏至天文黑夜时长</h3>
+    <div class="sg-control"><div class="sg-row"><label for="night-length-lat">观测者纬度</label><output id="night-length-lat-value">41.67° N</output></div><input type="range" id="night-length-lat" min="0" max="90" step=".01" value="41.67"></div><div class="night-local-controls" role="group" aria-label="选择观测纬度"><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="41.67" title="沽源 41.67°" aria-label="沽源 41.67°">沽源</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></div>
     <div class="night-chart"><svg id="night-length-svg" viewBox="0 0 360 248" role="img" aria-label="纬度与夏至天文黑夜时长曲线，48.56度以上为零"></svg></div>
-    <figcaption>横轴为北纬，纵轴为天文黑夜时长。蓝色阴影区域表示夏至没有天文黑夜的纬度；金色点联动上方纬度滑块。近新月时这个时长近似可用于估计无月观星时间，其他月相仍须核对月出月落。</figcaption>
-  </figure></div><aside class="viz-rail " role="group" aria-label="①②联动"><span class="viz-rail-title">①②联动</span><button type="button" data-night-lat="0">赤道</button><button type="button" data-night-lat="41.67" title="沽源 41.67°" aria-label="沽源 41.67°">沽源</button><button type="button" data-night-lat="48.56" title="天文黑夜分界 48.56°" aria-label="天文黑夜分界 48.56°">48.56°</button><button type="button" data-night-lat="53" title="漠河（约53°）" aria-label="漠河（约53°）">漠河</button><button type="button" data-night-lat="66.56" title="北极圈 66.56°" aria-label="北极圈 66.56°">北极圈</button><button type="button" data-night-lat="90">北极</button></aside></div>
+    <figcaption>横轴为北纬，纵轴为天文黑夜时长。蓝色阴影区域表示夏至没有天文黑夜的纬度；金色点随本图的纬度滑块与快捷按钮变化，两张交互图共享同一纬度，但各自就近操作。近新月时这个时长近似可用于估计无月观星时间，其他月相仍须核对月出月落。</figcaption>
+  </figure>
 
 </section>
 
@@ -589,6 +626,7 @@
       <figcaption>假设 ZHR 为 100，用 100 × sin（高度角）演示辐射点高度一项的影响。现场数量还受云、月光、视野和观测时长影响。</figcaption>
     </figure>
   </div>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#meteors" class="chapter-next">进入下一章<small>流星原理 →</small></a></nav>
 </section>
 <section id="photo" class="photo-chapter">
   <header class="section-head">
@@ -642,8 +680,9 @@
   <article class="photo-block">
     <h3>两小时：白天的流云与夜晚的星空</h3>
     <p>白天光线充足，拍完一张后可以等云走一段再拍。夜间星光微弱，常用较长曝光收集光线，连拍还能覆盖更多流星出现的瞬间。拖动同一条两小时时间轴，比较云层与恒星运动、曝光次数，以及夜间照片累积后的星轨。播放是加速演示，不是实际时间速度。</p>
-    <p class="viz-scope-note">① 白天流云 + ② 夜间星空 + ③ 累积星轨：共享同一条时间轴，播放和跳转会同时更新三幅图。</p><div class="viz-linked viz-photo-three"><div class="viz-body"><div class="photo-scenes">
-      <figure class="photo-view">
+    <p class="viz-scope-note">① 白天流云 + ② 夜间星空 + ③ 累积星轨：共享同一条时间轴，播放和跳转会同时更新三幅图。</p><div class="photo-live-group" id="photo-live-group">
+  <div class="photo-live-controls"><div class="photo-live-time"><button type="button" id="ph-clock-play" aria-pressed="false">播放两小时</button><div class="photo-transport"><label>现场时间 <output id="ph-clock-label">0 秒</output><input id="ph-clock" type="range" min="0" max="7200" step="1" value="0"></label></div></div><div class="photo-live-jumps" role="group" aria-label="三图共享时间节点"><button type="button" data-ph-clock="0">开始</button><button type="button" data-ph-clock="1800">30 分钟</button><button type="button" data-ph-clock="3600">1 小时</button><button type="button" data-ph-clock="7200">2 小时</button></div></div>
+  <div class="photo-live-views"><figure class="photo-view">
         <figcaption><strong><span class="viz-figure-number" aria-hidden="true">①</span> 白天 · 流云</strong><output id="ph-day-state">等待中</output></figcaption>
         <svg viewBox="0 0 400 130" role="img" aria-label="白昼云层掠过山脊" id="ph-clouds">
           <defs><linearGradient id="ph-dawn" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#487aa1"/><stop offset="1" stop-color="#eed9b7"/></linearGradient></defs>
@@ -652,11 +691,10 @@
           <path d="M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0" fill="#718c9a"/>
           <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#3b5864"/>
         </svg>
-        <svg id="ph-day-track" viewBox="0 0 400 46" role="img" aria-label="白天相机在共同时间轴上的曝光区间"></svg>
+        
         <div class="photo-shot"><span id="ph-day-recipe">曝光 0.01 秒 · 间隙 5 秒</span><b id="ph-day-frames">已拍 0 张</b></div>
-        <div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-day-window"></output></div><svg id="ph-day-zoom" viewBox="0 0 400 64" role="img" aria-label="白天单张曝光和等待间隙放大图"></svg>
-      </figure>
-      <figure class="photo-view">
+        
+      </figure><figure class="photo-view">
         <figcaption><strong><span class="viz-figure-number" aria-hidden="true">②</span> 夜间 · 星空</strong><output id="ph-night-state">曝光中</output></figcaption>
         <svg viewBox="0 0 400 130" role="img" aria-label="夜色中的同一座山与北方星空">
           <defs><linearGradient id="ph-night" x2="0" y2="1"><stop stop-color="#0b1634"/><stop offset="1" stop-color="#41486a"/></linearGradient></defs>
@@ -664,20 +702,17 @@
           <path d="M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0" fill="#263650"/>
           <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#142335"/>
         </svg>
-        <svg id="ph-night-track" viewBox="0 0 400 46" role="img" aria-label="夜间相机在共同时间轴上的曝光区间"></svg>
+        
         <div class="photo-shot"><span id="ph-night-recipe">曝光 20 秒 · 间隙 1 秒</span><b id="ph-night-frames">已拍 0 张</b></div>
-        <div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-night-window"></output></div><svg id="ph-night-zoom" viewBox="0 0 400 64" role="img" aria-label="夜间单张曝光、照片边界与等待间隙放大图"></svg>
-      </figure>
-    </div><figure class="photo-view" style="margin:1rem 0">
-      <figcaption><strong><span class="viz-figure-number" aria-hidden="true">③</span> 夜间 · 同一组照片取亮堆栈（星轨）</strong><output id="ph-clock-stack-state">0 张 · 0°</output></figcaption>
+        
+      </figure><figure class="photo-view">
+      <figcaption><strong><span class="viz-figure-number" aria-hidden="true">③</span> 累积星轨</strong><output id="ph-clock-stack-state">0 张 · 0°</output></figcaption>
       <svg id="ph-clock-stack" viewBox="0 0 400 130" role="img" aria-label="与上方夜间星空相同视场，按已完成曝光累积星轨"></svg>
-      <div class="photo-shot"><span>固定地景 · 每张照片依次取亮叠加</span><b id="ph-clock-stack-exposure">累计曝光 0 秒</b></div>
-    </figure></div><aside class="viz-rail " role="group" aria-label="三图联动"><span class="viz-rail-title">三图联动</span><button type="button" id="ph-clock-play" aria-pressed="false">播放两小时</button><button type="button" data-ph-clock="0">开始</button><button type="button" data-ph-clock="1800">30 分钟</button><button type="button" data-ph-clock="3600">1 小时</button><button type="button" data-ph-clock="7200">2 小时</button></aside></div>
-    <div class="photo-transport"><label>现场时间 <output id="ph-clock-label">0 秒</output><input id="ph-clock" type="range" min="0" max="7200" step="1" value="0"></label></div>
-    
-    <small>总览以 2 小时为尺度，细密曝光可能合并显示。局部图显示当前时刻附近的 60 秒：色块为曝光，暗色为实际间隙，细边线为照片边界（即便间隙设为 0 也保留边线）。极短曝光以最小可见宽度标记，不代表曝光被延长。</small>
-    
-    <small>以北天极附近为示意视场，恒星按恒星日 86164 秒匀速转动，两小时约 30.08°。流云速度是示意（取决于风速、云高和视场）；云团循环进入画面，而非把一分钟的运动直接放大。星轨断点由实际快门空档产生，短至 1 秒的断点在手机上可能低于像素分辨率。</small>
+      <div class="photo-shot"><span>取亮堆栈</span><b id="ph-clock-stack-exposure">累计曝光 0 秒</b></div>
+    </figure></div>
+</div>
+<details class="photo-calc photo-shutter-inspector"><summary>展开曝光时间轴 · 每张照片与 60 秒局部放大</summary><div class="photo-calc-body"><p>这里与上方三幅图使用同一时间轴和拍摄参数。可在播放或拖动时查看每一张照片的曝光边界。</p><div class="photo-view photo-shutter-detail"><figcaption><strong>白天 · 曝光分帧</strong></figcaption><svg id="ph-day-track" viewBox="0 0 400 46" role="img" aria-label="白天相机在共同时间轴上的曝光区间"></svg><div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-day-window"></output></div><svg id="ph-day-zoom" viewBox="0 0 400 64" role="img" aria-label="白天单张曝光和等待间隙放大图"></svg></div><div class="photo-view photo-shutter-detail"><figcaption><strong>夜间 · 曝光分帧</strong></figcaption><svg id="ph-night-track" viewBox="0 0 400 46" role="img" aria-label="夜间相机在共同时间轴上的曝光区间"></svg><div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-night-window"></output></div><svg id="ph-night-zoom" viewBox="0 0 400 64" role="img" aria-label="夜间单张曝光、照片边界与等待间隙放大图"></svg></div><small>总览以 2 小时为尺度，细密曝光可能合并显示。局部图显示当前时刻附近的 60 秒：色块为曝光，暗色为实际间隙，细边线为照片边界（即便间隙设为 0 也保留边线）。极短曝光以最小可见宽度标记，不代表曝光被延长。</small></div></details>
+<small>以北天极附近为示意视场，恒星按恒星日 86164 秒匀速转动，两小时约 30.08°。流云速度是示意（取决于风速、云高和视场）；云团循环进入画面，而非把一分钟的运动直接放大。星轨断点由实际快门空档产生，短至 1 秒的断点在手机上可能低于像素分辨率。</small>
 
     <details class="photo-calc" open>
       <summary>同样拍成 10 秒视频，现场要等多久？</summary>
@@ -729,6 +764,7 @@
     <div><dt>星空延时</dt><dd>按时序统一调色、连续播放，云和星空随时间移动。</dd></div>
     <div><dt>星轨照片</dt><dd>固定机位，以地景为基准逐张取亮，累积出恒星在天空走过的轨迹。</dd></div>
   </dl>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#observations" class="chapter-next">进入下一章<small>实地观测场次 →</small></a></nav>
 </section>
 <section id="observations" aria-labelledby="observations-title">
   <div class="section-head"><h2 id="observations-title">观测场次</h2><p>展开一场，查看当晚的时间、月光和寻星方向。</p></div>
@@ -766,6 +802,7 @@
     <p><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a> · <a href="https://www.timeanddate.com/moon/phases/china/zhangjiakou?year=2026">张家口月相</a> · <a href="https://science.nasa.gov/solar-system/meteors-meteorites/perseids/">NASA 英仙座资料</a></p>
   </div>
 </details>
+<nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#seasons" class="chapter-next">回到第一章<small>四季星空 →</small></a></nav>
 </section>
 </main>
 <footer class="guide-footer"><a href="#top">返回页首 ↑</a><span class="ref-links"><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 流星雨年历</a><a href="https://science.nasa.gov/solar-system/meteors-meteorites/">NASA 流星与陨石</a></span></footer>
@@ -1090,15 +1127,15 @@
     $('night-length-svg').innerHTML=svg;
   }
   function paint(){
-    latInput.value=String(lat);
-    $('night-lat-value').value=fmt(lat)+'° N';
+    latInput.value=$('night-length-lat').value=String(lat);
+    $('night-lat-value').value=$('night-length-lat-value').value=fmt(lat)+'° N';
     $('night-min').value=fmt(altitude(lat,eps,0))+'°';
     $('night-duration').value=fmt(duration(lat,eps))+' h';
     $('night-winter-duration').value=fmt(duration(lat,-eps))+' h';
     document.querySelectorAll('[data-night-lat]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.nightLat===lat)));
     daily();annual();
   }
-  latInput.addEventListener('input',()=>{lat=+latInput.value;paint();});
+  for(const input of [latInput,$('night-length-lat')])input.addEventListener('input',()=>{lat=+input.value;paint();});
   winter.addEventListener('change',daily);
   document.querySelectorAll('[data-night-lat]').forEach(b=>b.addEventListener('click',()=>{lat=+b.dataset.nightLat;paint();}));
   globe();paint();
