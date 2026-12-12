@@ -697,12 +697,11 @@
     <p>每张曝光多久、两张之间等多久、最后以多快的速度播放，分别决定了照片的样子、拍到哪些瞬间，以及成片有多长。下面通过原有交互演示依次解释。</p>
   </div>
 
-  <article class="photo-block">
+  <article class="photo-block" id="photo-timeline">
     <h3>两小时：白天的流云与夜晚的星空</h3>
     <p>白天光线充足，拍完一张后可以等云走一段再拍。夜间星光微弱，常用较长曝光收集光线，连拍还能覆盖更多流星出现的瞬间。拖动同一条两小时时间轴，比较云层与恒星运动、曝光次数，以及夜间照片累积后的星轨。播放是加速演示，不是实际时间速度。</p>
-    <p class="viz-scope-note">① 白天流云 + ② 夜间星空 + ③ 累积星轨：共享同一条时间轴，播放和跳转会同时更新三幅图。</p><div class="photo-live-group" id="photo-live-group">
-  <div class="photo-live-controls"><div class="photo-transport"><label>现场时间 <output id="ph-clock-label">0 秒</output><input id="ph-clock" type="range" min="0" max="7200" step="1" value="0"></label></div></div>
-  <div class="photo-live-views"><figure class="photo-view">
+    <p class="viz-scope-note">① 白天流云 + ② 夜间星空 + ③ 累积星轨：共享同一条时间轴，播放和跳转会同时更新三幅图。</p><div class="viz-linked viz-photo-three"><div class="viz-body"><div class="photo-scenes">
+      <figure class="photo-view">
         <figcaption><strong><span class="viz-figure-number" aria-hidden="true">①</span> 白天 · 流云</strong><output id="ph-day-state">等待中</output></figcaption>
         <svg viewBox="0 0 400 130" role="img" aria-label="白昼云层掠过山脊" id="ph-clouds">
           <defs><linearGradient id="ph-dawn" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#487aa1"/><stop offset="1" stop-color="#eed9b7"/></linearGradient></defs>
@@ -711,10 +710,11 @@
           <path d="M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0" fill="#718c9a"/>
           <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#3b5864"/>
         </svg>
-        
+        <svg id="ph-day-track" viewBox="0 0 400 46" role="img" aria-label="白天相机在共同时间轴上的曝光区间"></svg>
         <div class="photo-shot"><span id="ph-day-recipe">曝光 0.01 秒 · 间隙 5 秒</span><b id="ph-day-frames">已拍 0 张</b></div>
-        
-      </figure><figure class="photo-view">
+        <div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-day-window"></output></div><svg id="ph-day-zoom" viewBox="0 0 400 64" role="img" aria-label="白天单张曝光和等待间隙放大图"></svg>
+      </figure>
+      <figure class="photo-view">
         <figcaption><strong><span class="viz-figure-number" aria-hidden="true">②</span> 夜间 · 星空</strong><output id="ph-night-state">曝光中</output></figcaption>
         <svg viewBox="0 0 400 130" role="img" aria-label="夜色中的同一座山与北方星空">
           <defs><linearGradient id="ph-night" x2="0" y2="1"><stop stop-color="#0b1634"/><stop offset="1" stop-color="#41486a"/></linearGradient></defs>
@@ -722,18 +722,20 @@
           <path d="M0 90l53-23 47 19 64-37 47 31 39-16 51 25 54-38 45 24v55H0" fill="#263650"/>
           <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#142335"/>
         </svg>
-        
+        <svg id="ph-night-track" viewBox="0 0 400 46" role="img" aria-label="夜间相机在共同时间轴上的曝光区间"></svg>
         <div class="photo-shot"><span id="ph-night-recipe">曝光 20 秒 · 间隙 1 秒</span><b id="ph-night-frames">已拍 0 张</b></div>
-        
-      </figure><figure class="photo-view">
-      <figcaption><strong><span class="viz-figure-number" aria-hidden="true">③</span> 累积星轨</strong><output id="ph-clock-stack-state">0 张 · 0°</output></figcaption>
+        <div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-night-window"></output></div><svg id="ph-night-zoom" viewBox="0 0 400 64" role="img" aria-label="夜间单张曝光、照片边界与等待间隙放大图"></svg>
+      </figure>
+    </div><figure class="photo-view" style="margin:1rem 0">
+      <figcaption><strong><span class="viz-figure-number" aria-hidden="true">③</span> 夜间 · 同一组照片取亮堆栈（星轨）</strong><output id="ph-clock-stack-state">0 张 · 0°</output></figcaption>
       <svg id="ph-clock-stack" viewBox="0 0 400 130" role="img" aria-label="与上方夜间星空相同视场，按已完成曝光累积星轨"></svg>
-      <div class="photo-shot"><span>取亮堆栈</span><b id="ph-clock-stack-exposure">累计曝光 0 秒</b></div>
-    </figure></div>
-  <aside class="photo-live-rail" role="group" aria-label="三幅图共享播放和时间节点"><span class="photo-live-rail-title">三图<br>联动</span><button type="button" id="ph-clock-play" aria-pressed="false">播放两小时</button><button type="button" data-ph-clock="0" aria-label="开始" title="开始">开始</button><button type="button" data-ph-clock="1800" aria-label="30 分钟" title="30 分钟">半小时</button><button type="button" data-ph-clock="3600" aria-label="1 小时" title="1 小时">一小时</button><button type="button" data-ph-clock="7200" aria-label="2 小时" title="2 小时">两小时</button></aside>
-</div>
-<details class="photo-calc photo-shutter-inspector"><summary>展开曝光时间轴 · 每张照片与 60 秒局部放大</summary><div class="photo-calc-body"><p>这里与上方三幅图使用同一时间轴和拍摄参数。可在播放或拖动时查看每一张照片的曝光边界。</p><div class="photo-view photo-shutter-detail"><figcaption><strong>白天 · 曝光分帧</strong></figcaption><svg id="ph-day-track" viewBox="0 0 400 46" role="img" aria-label="白天相机在共同时间轴上的曝光区间"></svg><div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-day-window"></output></div><svg id="ph-day-zoom" viewBox="0 0 400 64" role="img" aria-label="白天单张曝光和等待间隙放大图"></svg></div><div class="photo-view photo-shutter-detail"><figcaption><strong>夜间 · 曝光分帧</strong></figcaption><svg id="ph-night-track" viewBox="0 0 400 46" role="img" aria-label="夜间相机在共同时间轴上的曝光区间"></svg><div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-night-window"></output></div><svg id="ph-night-zoom" viewBox="0 0 400 64" role="img" aria-label="夜间单张曝光、照片边界与等待间隙放大图"></svg></div><small>总览以 2 小时为尺度，细密曝光可能合并显示。局部图显示当前时刻附近的 60 秒：色块为曝光，暗色为实际间隙，细边线为照片边界（即便间隙设为 0 也保留边线）。极短曝光以最小可见宽度标记，不代表曝光被延长。</small></div></details>
-<small>以北天极附近为示意视场，恒星按恒星日 86164 秒匀速转动，两小时约 30.08°。流云速度是示意（取决于风速、云高和视场）；云团循环进入画面，而非把一分钟的运动直接放大。星轨断点由实际快门空档产生，短至 1 秒的断点在手机上可能低于像素分辨率。</small>
+      <div class="photo-shot"><span>固定地景 · 每张照片依次取亮叠加</span><b id="ph-clock-stack-exposure">累计曝光 0 秒</b></div>
+    </figure></div><aside class="viz-rail " role="group" aria-label="三图联动"><span class="viz-rail-title">三图联动</span><button type="button" id="ph-clock-play" aria-pressed="false">播放两小时</button><button type="button" data-ph-clock="0">开始</button><button type="button" data-ph-clock="1800">30 分钟</button><button type="button" data-ph-clock="3600">1 小时</button><button type="button" data-ph-clock="7200">2 小时</button></aside></div>
+    <div class="photo-transport"><label>现场时间 <output id="ph-clock-label">0 秒</output><input id="ph-clock" type="range" min="0" max="7200" step="1" value="0"></label></div>
+    
+    <small>总览以 2 小时为尺度，细密曝光可能合并显示。局部图显示当前时刻附近的 60 秒：色块为曝光，暗色为实际间隙，细边线为照片边界（即便间隙设为 0 也保留边线）。极短曝光以最小可见宽度标记，不代表曝光被延长。</small>
+    
+    <small>以北天极附近为示意视场，恒星按恒星日 86164 秒匀速转动，两小时约 30.08°。流云速度是示意（取决于风速、云高和视场）；云团循环进入画面，而非把一分钟的运动直接放大。星轨断点由实际快门空档产生，短至 1 秒的断点在手机上可能低于像素分辨率。</small>
 
     <details class="photo-calc" open>
       <summary>同样拍成 10 秒视频，现场要等多久？</summary>
