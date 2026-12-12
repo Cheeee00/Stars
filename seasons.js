@@ -133,7 +133,7 @@
     label.setAttribute('y', Math.max(57, Math.min(245, anchor.y - 7)));
     const localSeason=(latitude<0?['秋','冬','春','夏']:['春','夏','秋','冬'])[seasonIndex];
     byId('season-explanation').textContent = '当地为'+localSeason+'季。以下星群是北半球中纬度的季节性参考，实际可见性以星图为准。'+description;
-    for (const btn of seasonButtons) btn.setAttribute('aria-pressed',String(+btn.dataset.seasonDay === day));
+    for (const btn of seasonButtons) {const d=+btn.dataset.seasonDay;btn.textContent=(latitude<0?{79:'秋分',172:'冬至',266:'春分',356:'夏至'}:{79:'春分',172:'夏至',266:'秋分',356:'冬至'})[d];btn.setAttribute('aria-pressed',String(d === day));}
   }
   let timer;
   function stop() {

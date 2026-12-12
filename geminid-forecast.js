@@ -36,13 +36,16 @@
       svg+=label(210,289,'北京时间 · 2026 年 12 月','#a9bbc9','middle');
       $('rate-forecast-svg').innerHTML=svg+'<g id="'+prefix+'rate-cursor"></g>';
       const best=points.reduce((a,b)=>b.visible>a.visible?b:a);
-      $('rate-best').textContent=(from===0?'多日范围模型峰值：':'本次观测窗口模型峰值：')+date(best.min)+'，约 '+Math.round(best.visible)+' 颗/小时（假设晴空）。';
+      const hasDark=points.some(p=>p.sh<=-18),hasRadiant=points.some(p=>p.h>0);
+      $('rate-best').textContent=best.visible<=0
+        ? '该时段不具备本模型设定的观测条件：'+(!hasDark?'没有天文黑夜。':!hasRadiant?'辐射点始终在地平线以下。':'天文黑夜与辐射点升起的时段不重叠。')
+        : (from===0?'多日范围模型峰值：':'本次观测窗口模型峰值：')+date(best.min)+'，'+(best.visible<.5?'不足 1':'约 '+Math.round(best.visible))+' 颗/小时（假设晴空）。';
       update();
     }
     function update(){
       const t=+$('rate-time').value,p=sample(t);
       $('rate-time-label').value=date(t);$('rate-alt').value=p.h.toFixed(1)+'°';$('rate-zhr').value=Math.round(p.zhr);
-      $('rate-visible').value=Math.round(p.visible)+' 颗';$('rate-sun-moon').value=p.sh.toFixed(0)+'° / '+p.mh.toFixed(0)+'°';
+      $('rate-visible').value=(p.visible>0&&p.visible<.5?'不足 1':Math.round(p.visible))+' 颗';$('rate-sun-moon').value=p.sh.toFixed(0)+'° / '+p.mh.toFixed(0)+'°';
       $('rate-cursor').innerHTML=line(X(t),26,X(t),252,'#fff1cb',1.1,'stroke-dasharray="3 3"')+'<circle cx="'+X(t)+'" cy="'+Y(p.visible)+'" r="3.4" fill="#90d4bd"/><circle cx="'+X(t)+'" cy="'+A(p.h)+'" r="3" fill="#e8af85"/>';
     }
     for(const id of ['rate-lm','rate-moon-lm'])$(id).addEventListener('input',draw);

@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="photo.css">
   <script src="site-location.js?v=1"></script>
   <script src="astro.js?v=1"></script>
-  <script src="seasons.js?v=site-2" defer></script>
+  <script src="seasons.js?v=site-3" defer></script>
   <script src="meteors.js" defer></script>
   <script src="photo.js?v=compact-metrics-2" defer></script>
-  <script src="geminid-forecast.js?v=night-2" defer></script>
+  <script src="geminid-forecast.js?v=conditions-3" defer></script>
 
   <style>
     #solar-geometry,#solar-year { margin-top:1.25rem; }
@@ -482,9 +482,9 @@
       <label><input type="checkbox" data-sg-ref="90" checked><i></i>北极 90°</label>
     </div>
     <div class="sg-stats">
-      <div><small>夏至</small><output id="sg-summer" class="sg-gold"></output></div>
+      <div><small>当地夏至</small><output id="sg-summer" class="sg-gold"></output></div>
       <div><small>春秋分</small><output id="sg-equinox"></output></div>
-      <div><small>冬至</small><output id="sg-winter"></output></div>
+      <div><small>当地冬至</small><output id="sg-winter"></output></div>
     </div>
     
     <div class="sg-control"><div class="season-actions solar-inline-actions" role="group" aria-label="日期预设"><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div><div class="season-actions solar-inline-actions" role="group" aria-label="恢复默认"><button id="sg-reset" type="button" title="恢复默认纬度及参考线" aria-label="恢复默认纬度及参考线">恢复参考线</button></div></div><figcaption>各图共享相关参数；竖向标记为上图所选日期。高度公式 h=90°−|纬度−太阳赤纬|。采用 2026 年四节气代表日期分段插值的太阳黄经模型，并由黄赤交角 23.44° 计算赤纬，非精密星历。赤道在春秋分太阳最高，北回归线在夏至太阳直射，北极圈是理想几何极夜分界。</figcaption>
@@ -996,7 +996,7 @@
     // The north label is kept inside the original viewBox at very high latitudes.
     const n=point(lat+90,106),south=point(lat-90,124);
     svg+=text(Math.max(12,n[0]),n[1]+4,'北','#d5e3ef','middle',11)+text(south[0],south[1]+4,'南','#d5e3ef','middle',11);
-    svg+=line([x,y],[x,35],'#81c9ef',2,mark('pa2'))+text(x+9,25,'北极星方向','#81c9ef');
+    svg+=line([x,y],[x,35],'#81c9ef',2,mark('pa2')+(lat<0?' stroke-dasharray="4 3"':''))+text(x+9,25,lat<0?'北极星（地平线下）':'北极星方向','#81c9ef');
     svg+=line([x,y],point(delta,135),'#f2c477',2.2,mark('sa2')+(h<0?' stroke-dasharray="5 4"':''));
     const sun=point(delta,135);
     svg+=text(sun[0],sun[1]-12,'太阳方向','#f2c477','end',12);
@@ -1088,10 +1088,10 @@
     $('sg-day-value').value=(date.getUTCMonth()+1)+' 月 '+date.getUTCDate()+' 日';
     $('sg-polar').value=fmt(lat); $('sg-sun-alt').value=fmt(h);
     $('sg-dec').value=signed(delta); $('sg-sun-direction').value=Math.abs(lat-delta)<.01?'天顶':h<0?'地平线以下':delta>lat?'偏北':'偏南'; $('sg-view-angle').value=fmt(90-delta); $('sg-ray-angle').value=fmt(90+delta);
-    $('sg-summer').value=fmt(altitude(lat,172)); $('sg-equinox').value=fmt(altitude(lat,79)); $('sg-winter').value=fmt(altitude(lat,356));
+    $('sg-summer').value=fmt(altitude(lat,lat<0?356:172)); $('sg-equinox').value=fmt(altitude(lat,79)); $('sg-winter').value=fmt(altitude(lat,lat<0?172:356));
     document.querySelectorAll('[data-sg-lat]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgLat===lat)));
     document.querySelectorAll('[data-sg-default]').forEach(b=>{b.textContent=window.StarSite.current.name+'（默认）';b.setAttribute('aria-pressed',String(lat===defaultLat));});
-    document.querySelectorAll('[data-sg-day]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sgDay===day)));
+    document.querySelectorAll('[data-sg-day]').forEach(b=>{const d=+b.dataset.sgDay;b.textContent=(lat<0?{79:'秋分',172:'冬至',266:'春分',356:'夏至'}:{79:'春分',172:'夏至',266:'秋分',356:'冬至'})[d];b.setAttribute('aria-pressed',String(d===day));});
     earth(delta,h); directions(delta); chart();
   }
   const locateButton=$('sg-locate'), locationStatus=$('sg-location-status');
