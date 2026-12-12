@@ -182,6 +182,7 @@
       track.cursor.setAttribute('d','M'+track.x(time)+' 2v20');
       write(name+'-state',time>=clockMax?'结束':active?'曝光中':'等待中');
       write(name+'-frames','已拍 '+n.toLocaleString('zh-CN')+' 张');
+      write(name+'-accum','累计曝光 '+duration(n*track.exposure));
       write(name+'-window',zoomTrack(get(name+'-zoom'),time,track.exposure,track.gap,track.color));
       if(name==='night')drawClockStack(n,track.exposure,track.gap);
     }
