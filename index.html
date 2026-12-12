@@ -233,6 +233,38 @@
  #photo-live-group .photo-live-rail{padding:3px;gap:4px}
 }
 </style>
+<style>
+/* Independent local rails, with only one visible column for each chart. */
+.solar-local-group{grid-template-columns:minmax(0,1fr) 48px;align-items:center;margin:0 0 16px}
+.solar-local-group .season-lab{margin:0}
+.solar-local-rail{align-self:center;gap:4px;padding:3px}
+.solar-local-rail .viz-rail-title{font-size:.67rem}
+.solar-local-rail button{font-size:.76rem;padding:4px 1px;min-height:36px}
+.solar-button-group{margin:0;min-width:0}
+.solar-button-group summary{list-style:none;cursor:pointer;text-align:center;font-size:.72rem;color:#9ecae1;border:1px solid #435665;border-radius:5px;padding:4px 0;line-height:1.3}
+.solar-button-group summary::-webkit-details-marker{display:none}
+.solar-button-group summary::after{content:' +'}
+.solar-button-group[open] summary::after{content:' −'}
+.solar-button-group>div{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.solar-local-group:has(#sg-star-parameters[hidden]) .solar-star-group{display:none}
+.photo-compact-scrub .photo-transport{margin:.5rem 0}
+#photo-timeline #photo-live-group.photo-compact-three{display:grid;grid-template-columns:minmax(0,1fr) 48px;grid-template-rows:auto;align-items:center;overflow:hidden}
+#photo-timeline .photo-compact-three .viz-body{min-width:0}
+#photo-timeline .photo-compact-three .photo-scenes{gap:3px;margin:0;grid-template-columns:minmax(0,1fr)}
+#photo-timeline .photo-compact-three .photo-view{margin:0;border:0;border-radius:0;border-bottom:1px solid var(--photo-edge)}
+#photo-timeline .photo-compact-three .photo-view figcaption,#photo-timeline .photo-compact-three .photo-shot{padding:2px 7px;font-size:.72rem;line-height:1.2;gap:3px}
+#photo-timeline .photo-compact-three .photo-view figcaption strong{font-size:.83rem}
+#photo-timeline .photo-compact-three .photo-view figcaption output{font-size:.72rem}
+#photo-timeline .photo-compact-three .photo-view svg:not([id$="-track"]):not([id$="-zoom"]){max-height:min(13vh,96px);width:100%}
+#photo-timeline .photo-compact-three svg[id$="-track"]{height:23px;width:100%}
+#photo-timeline .photo-compact-three svg[id$="-zoom"]{height:31px;width:100%}
+#photo-timeline .photo-compact-three .photo-accum{font-size:.7rem;color:var(--photo-gold);flex-basis:100%;line-height:1.2}
+#photo-timeline .photo-compact-three .photo-zoom-label{font-size:.67rem}
+#photo-timeline .photo-compact-three .viz-rail{align-self:center;gap:4px}
+#photo-timeline .photo-compact-three .viz-rail button{font-size:.74rem;min-height:36px;padding:4px 1px}
+#photo .viz-form-reset button{writing-mode:horizontal-tb;text-orientation:mixed;padding:7px 14px;min-height:40px}
+@media(max-width:650px){.solar-local-group{grid-template-columns:minmax(0,1fr) 42px}.solar-local-group .sg-control,.solar-local-group .sg-stats{padding-inline:.65rem}#photo-timeline #photo-live-group.photo-compact-three{grid-template-columns:minmax(0,1fr) 42px}}
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -354,7 +386,7 @@
     <p>点“冬至”，图中金线连接六颗亮星：五车二、北河三、南河三、天狼星、参宿七和毕宿五。猎户座的参宿四在六边形里面。冬天也能看到较淡的银河；冬夜长，亮星醒目，实际透明度仍取决于云雾、湿度和光污染。</p>
   </details>
 
-  <div class="viz-linked viz-solar-group"><div class="viz-body"><figure class="season-lab" id="solar-geometry" aria-labelledby="sg-title">
+  <div class="viz-linked solar-local-group"><div class="viz-body"><figure class="season-lab" id="solar-geometry" aria-labelledby="sg-title">
     <h3 id="sg-title"><span class="viz-figure-number" aria-hidden="true">①</span> 太阳与北极星的高度角关系</h3>
     <div class="sg-original">
       <svg id="sg-earth" viewBox="0 0 360 350" role="img" aria-label="地球剖面、当地地平线与太阳及北极星高度角"></svg>
@@ -379,8 +411,7 @@
       
       <figcaption>太阳赤纬采用黄赤交角 23.44° 的简化周年运动模型；北极星近似为北天极。负高度角表示位于地平线以下。</figcaption>
     </div>
-  </figure>
-  <figure class="season-lab" id="solar-year" aria-labelledby="sy-title">
+  </figure></div><aside class="viz-rail solar-local-rail" role="group" aria-label="位置与日期"><span class="viz-rail-title">①<br>位置与日期</span><details class="solar-button-group " open><summary>纬度</summary><div><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button><button type="button" id="sg-locate" title="使用当前位置" aria-label="使用当前位置">定位</button><button id="sg-geometry-reset" type="button" title="恢复默认位置" aria-label="恢复默认位置">复位</button></div></details><details class="solar-button-group "><summary>日期</summary><div><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div></details></aside></div><div class="viz-linked solar-local-group"><div class="viz-body"><figure class="season-lab" id="solar-year" aria-labelledby="sy-title">
     <h3 id="sy-title"><span class="viz-figure-number" aria-hidden="true">②</span> 不同纬度的四季正午太阳高度</h3>
     <div class="sg-control">
       <div class="sg-row"><label for="sg-year-lat">观测地点纬度</label><output id="sg-year-lat-value" for="sg-year-lat">39.90° N</output></div>
@@ -419,13 +450,12 @@
       <div><small>冬至</small><output id="sg-winter"></output></div>
     </div>
     
-    <hr class="sg-divider">
-    <h4 class="sg-angle-title"><span class="viz-figure-number" aria-hidden="true">③</span> 全年方向夹角与黄赤交角</h4>
+    <figcaption>各图共享相关参数；竖向标记为上图所选日期。高度公式 h=90°−|纬度−太阳赤纬|。采用 2026 年四节气代表日期分段插值的太阳黄经模型，并由黄赤交角 23.44° 计算赤纬，非精密星历。赤道在春秋分太阳最高，北回归线在夏至太阳直射，北极圈是理想几何极夜分界。</figcaption>
+  </figure></div><aside class="viz-rail solar-local-rail" role="group" aria-label="年度高度"><span class="viz-rail-title">②<br>年度高度</span><details class="solar-button-group " open><summary>纬度</summary><div><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button></div></details><details class="solar-button-group "><summary>日期</summary><div><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div></details><details class="solar-button-group solar-star-group"><summary>恒星</summary><div><button type="button" data-sg-star="18.6156,38.7837">织女星</button><button type="button" data-sg-star="2.5303,89.2641">北极星</button><button type="button" data-sg-star="17.761,-29.008">银心</button><button type="button" data-sg-star="6.7525,-16.7161">天狼星</button></div></details><button id="sg-reset" type="button" title="恢复默认纬度及参考线" aria-label="恢复默认纬度及参考线">恢复参考线</button></aside></div><div class="viz-linked solar-local-group"><div class="viz-body"><figure class="season-lab" id="solar-angle-year">
+    <h3 class="sg-angle-title"><span class="viz-figure-number" aria-hidden="true">③</span> 全年方向夹角与黄赤交角</h3>
     <div class="sg-chart"><svg id="sg-angle-chart" viewBox="0 0 430 235" role="img" aria-label="全年太阳光传播夹角和太阳视方向夹角，以及固定黄赤交角的上下限"></svg></div>
     <div class="sg-legend"><span class="sg-purple">━━ 光线传播方向：90°+δ</span><span class="sg-gold">┅┅ 朝向太阳：90°−δ</span></div>
-    <figcaption>两个图共享纬度和日期；竖向标记为上图所选日期。高度公式 h=90°−|纬度−太阳赤纬|。采用 2026 年四节气代表日期分段插值的太阳黄经模型，并由黄赤交角 23.44° 计算赤纬，非精密星历。赤道在春秋分太阳最高，北回归线在夏至太阳直射，北极圈是理想几何极夜分界。</figcaption>
-  </figure>
-  <details class="season-notes" id="solar-direction-angles">
+    <figcaption>日期与前两图同步。黄赤交角固定为 23.44°，曲线表示太阳方向与北天极方向的夹角随日期的变化。</figcaption></figure></div><aside class="viz-rail solar-local-rail" role="group" aria-label="日期"><span class="viz-rail-title">③<br>日期</span><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></aside></div><details class="season-notes" id="solar-direction-angles">
     <summary>太阳与北极星方向夹角、黄赤交角</summary>
     <div class="sg-original sg-view">
       <svg id="sg-directions" viewBox="0 0 360 328" role="img" aria-label="北向自转轴与朝向太阳方向、太阳光传播方向的两个互补角"></svg>
@@ -437,7 +467,6 @@
       <p class="sg-intro">夏至光线传播夹角为 90°+ε=113.44°，冬至为 90°−ε=66.56°，春秋分为 90°。朝向太阳与光线传播方向相反。固定的黄赤交角不是随季节变化的太阳赤纬。日期与上图同步。</p>
     </div>
   </details>
-</div><aside class="viz-rail viz-solar-rail" role="group" aria-label="共享位置与日期"><span class="viz-rail-title">共享位置与日期</span><div class="viz-rail-dual"><div class="viz-rail-sub"><span>纬度<br>①②</span><button type="button" data-sg-lat="0">赤道</button><button type="button" data-sg-lat="39.90">北京</button><button type="button" data-sg-lat="41.67">沽源</button><button type="button" data-sg-lat="90">北极</button><button type="button" id="sg-locate" title="使用当前位置" aria-label="使用当前位置">定位</button><button id="sg-geometry-reset" type="button" title="恢复默认位置" aria-label="恢复默认位置">复位</button></div><div class="viz-rail-sub"><span>日期<br>①②③</span><button type="button" data-sg-day="79">春分</button><button type="button" data-sg-day="172">夏至</button><button type="button" data-sg-day="266">秋分</button><button type="button" data-sg-day="356">冬至</button></div></div><div class="viz-rail-sub"><span>② 恒星</span><div class="viz-star-only viz-rail-dual"><button type="button" data-sg-star="18.6156,38.7837">织女星</button><button type="button" data-sg-star="2.5303,89.2641">北极星</button><button type="button" data-sg-star="17.761,-29.008">银心</button><button type="button" data-sg-star="6.7525,-16.7161">天狼星</button></div><button id="sg-reset" type="button" title="恢复默认纬度及参考线" aria-label="恢复默认纬度及参考线">恢复参考线</button></div></aside></div>
 <nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#top">← 返回首页</a><a href="#night-sky" class="chapter-next">进入下一章<small>黑夜与观测 →</small></a></nav>
 </section>
 <section id="meteors" class="meteor-lesson" aria-labelledby="mt-title">
@@ -700,7 +729,7 @@
   <article class="photo-block" id="photo-timeline">
     <h3>两小时：白天的流云与夜晚的星空</h3>
     <p>白天光线充足，拍完一张后可以等云走一段再拍。夜间星光微弱，常用较长曝光收集光线，连拍还能覆盖更多流星出现的瞬间。拖动同一条两小时时间轴，比较云层与恒星运动、曝光次数，以及夜间照片累积后的星轨。播放是加速演示，不是实际时间速度。</p>
-    <p class="viz-scope-note">① 白天流云 + ② 夜间星空 + ③ 累积星轨：共享同一条时间轴，播放和跳转会同时更新三幅图。</p><div class="viz-linked viz-photo-three"><div class="viz-body"><div class="photo-scenes">
+    <p class="viz-scope-note">① 白天流云 + ② 夜间星空 + ③ 累积星轨：共享同一条时间轴，播放和跳转会同时更新三幅图。</p><div class="photo-compact-scrub"><div class="photo-transport"><label>现场时间 <output id="ph-clock-label">0 秒</output><input id="ph-clock" type="range" min="0" max="7200" step="1" value="0"></label></div></div><div class="viz-linked viz-photo-three photo-compact-three" id="photo-live-group"><div class="viz-body"><div class="photo-scenes">
       <figure class="photo-view">
         <figcaption><strong><span class="viz-figure-number" aria-hidden="true">①</span> 白天 · 流云</strong><output id="ph-day-state">等待中</output></figcaption>
         <svg viewBox="0 0 400 130" role="img" aria-label="白昼云层掠过山脊" id="ph-clouds">
@@ -711,8 +740,8 @@
           <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#3b5864"/>
         </svg>
         <svg id="ph-day-track" viewBox="0 0 400 46" role="img" aria-label="白天相机在共同时间轴上的曝光区间"></svg>
-        <div class="photo-shot"><span id="ph-day-recipe">曝光 0.01 秒 · 间隙 5 秒</span><b id="ph-day-frames">已拍 0 张</b></div>
-        <div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-day-window"></output></div><svg id="ph-day-zoom" viewBox="0 0 400 64" role="img" aria-label="白天单张曝光和等待间隙放大图"></svg>
+        <div class="photo-shot"><span id="ph-day-recipe">曝光 0.01 秒 · 间隙 5 秒</span><b id="ph-day-frames">已拍 0 张</b><small id="ph-day-accum" class="photo-accum">累计曝光 0 秒</small></div>
+        <div class="photo-shot photo-zoom-label"><span>60秒局部</span><output id="ph-day-window"></output></div><svg id="ph-day-zoom" viewBox="0 0 400 64" role="img" aria-label="白天单张曝光和等待间隙放大图"></svg>
       </figure>
       <figure class="photo-view">
         <figcaption><strong><span class="viz-figure-number" aria-hidden="true">②</span> 夜间 · 星空</strong><output id="ph-night-state">曝光中</output></figcaption>
@@ -723,15 +752,15 @@
           <path d="M0 110l62-25 63 24 48-12 52 10 75-19 55 12 45-17v47H0" fill="#142335"/>
         </svg>
         <svg id="ph-night-track" viewBox="0 0 400 46" role="img" aria-label="夜间相机在共同时间轴上的曝光区间"></svg>
-        <div class="photo-shot"><span id="ph-night-recipe">曝光 20 秒 · 间隙 1 秒</span><b id="ph-night-frames">已拍 0 张</b></div>
-        <div class="photo-shot"><span>局部快门放大 · 60 秒</span><output id="ph-night-window"></output></div><svg id="ph-night-zoom" viewBox="0 0 400 64" role="img" aria-label="夜间单张曝光、照片边界与等待间隙放大图"></svg>
+        <div class="photo-shot"><span id="ph-night-recipe">曝光 20 秒 · 间隙 1 秒</span><b id="ph-night-frames">已拍 0 张</b><small id="ph-night-accum" class="photo-accum">累计曝光 0 秒</small></div>
+        <div class="photo-shot photo-zoom-label"><span>60秒局部</span><output id="ph-night-window"></output></div><svg id="ph-night-zoom" viewBox="0 0 400 64" role="img" aria-label="夜间单张曝光、照片边界与等待间隙放大图"></svg>
       </figure>
-    </div><figure class="photo-view" style="margin:1rem 0">
-      <figcaption><strong><span class="viz-figure-number" aria-hidden="true">③</span> 夜间 · 同一组照片取亮堆栈（星轨）</strong><output id="ph-clock-stack-state">0 张 · 0°</output></figcaption>
+    </div><figure class="photo-view photo-stack-compact">
+      <figcaption><strong><span class="viz-figure-number" aria-hidden="true">③</span> 累积星轨</strong><output id="ph-clock-stack-state">0 张 · 0°</output></figcaption>
       <svg id="ph-clock-stack" viewBox="0 0 400 130" role="img" aria-label="与上方夜间星空相同视场，按已完成曝光累积星轨"></svg>
-      <div class="photo-shot"><span>固定地景 · 每张照片依次取亮叠加</span><b id="ph-clock-stack-exposure">累计曝光 0 秒</b></div>
-    </figure></div><aside class="viz-rail " role="group" aria-label="三图联动"><span class="viz-rail-title">三图联动</span><button type="button" id="ph-clock-play" aria-pressed="false">播放两小时</button><button type="button" data-ph-clock="0">开始</button><button type="button" data-ph-clock="1800">30 分钟</button><button type="button" data-ph-clock="3600">1 小时</button><button type="button" data-ph-clock="7200">2 小时</button></aside></div>
-    <div class="photo-transport"><label>现场时间 <output id="ph-clock-label">0 秒</output><input id="ph-clock" type="range" min="0" max="7200" step="1" value="0"></label></div>
+      <div class="photo-shot"><span>取亮堆栈</span><b id="ph-clock-stack-exposure">累计曝光 0 秒</b></div>
+    </figure></div><aside class="viz-rail " role="group" aria-label="三图联动"><span class="viz-rail-title">三图联动</span><button type="button" id="ph-clock-play" aria-pressed="false">播放两小时</button><button type="button" data-ph-clock="0">开始</button><button type="button" data-ph-clock="1800">半小时</button><button type="button" data-ph-clock="3600">一小时</button><button type="button" data-ph-clock="7200">两小时</button></aside></div>
+    
     
     <small>总览以 2 小时为尺度，细密曝光可能合并显示。局部图显示当前时刻附近的 60 秒：色块为曝光，暗色为实际间隙，细边线为照片边界（即便间隙设为 0 也保留边线）。极短曝光以最小可见宽度标记，不代表曝光被延长。</small>
     
@@ -1162,6 +1191,16 @@
   winter.addEventListener('change',daily);
   document.querySelectorAll('[data-night-lat]').forEach(b=>b.addEventListener('click',()=>{lat=+b.dataset.nightLat;paint();}));
   globe();paint();
+})();
+</script>
+<script>
+(()=>{const root=document.getElementById('photo-timeline');if(!root)return;
+for(const n of ['day','night']){
+ const count=document.getElementById('ph-'+n+'-frames'),recipe=document.getElementById('ph-'+n+'-recipe'),out=document.getElementById('ph-'+n+'-accum');
+ function update(){const frames=Number((count.textContent.match(/[\d,]+/)||['0'])[0].replace(/,/g,'')),exp=Number((recipe.textContent.match(/曝光\s*([\d.]+)/)||['','0'])[1]);const total=Math.round(frames*exp*1000)/1000;
+ const h=Math.floor(total/3600),m=Math.floor(total/60)%60,sec=Number((total%60).toFixed(3));out.textContent='累计曝光 '+[h?h+'小时':'',m?m+'分':'',sec||!total?sec+'秒':''].filter(Boolean).join(' ');}
+ const observer=new MutationObserver(update);observer.observe(count,{childList:true,characterData:true,subtree:true});observer.observe(recipe,{childList:true,characterData:true,subtree:true});update();
+}
 })();
 </script>
 </body>
