@@ -7,8 +7,8 @@
   const playButton = byId('season-play');
   const seasonButtons = Array.from(root.querySelectorAll('[data-season-day]'));
   const radians = Math.PI / 180;
-  const latitude = 41.67 * radians;
-  const longitude = 115.68;
+  let latitude = window.StarSite.current.lat * radians;
+  let longitude = window.StarSite.current.lon;
   const hexagon = ['capella','pollux','procyon','sirius','rigel','aldebaran'];
   const triangle = ['vega','deneb','altair'];
 
@@ -101,7 +101,7 @@
   const label = svg('text', { fill:'#eed0a0', 'font-size':12, 'text-anchor':'middle', stroke:'#0b1828', 'stroke-width':3, 'paint-order':'stroke' },starLayer);
   const readings = [
     ['春夜里，狮子座和室女座逐渐成为午夜天空的主角，远离银河平面的天区适合寻找星系。','轩辕十四','regulus'],
-    ['夏夜朝向人马座一侧。银心在沽源的南方低空，南面地平线开阔时更容易看清。','银心',null],
+    ['夏夜朝向人马座一侧。银心的高度和方位取决于观测位置，请参考星图。','银心',null],
     ['秋夜可以从飞马座四边形认起；银河依然横过天空，明亮的核心区已越来越早落下。','飞马座四边形','scheat'],
     ['冬夜朝向银河系外围。图中金线连接冬季大六边形；沿猎户座腰带向东南，可以找到天狼星。','天狼星','sirius']
   ];
@@ -155,5 +155,5 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => { if (!entries[0].isIntersecting) stop(); }).observe(root);
   }
-  paint();
+  window.StarSite.subscribe(site=>{latitude=site.lat*radians;longitude=site.lon;paint();});
 })();
