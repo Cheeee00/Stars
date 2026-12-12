@@ -159,6 +159,27 @@
  .viz-solar-group .sg-chart {padding-inline:.3rem}
 }
 </style>
+<style>
+#meteor-formation .mt-formation-scrub{padding:7px 12px;border-bottom:1px solid #354958}
+#meteor-formation .mt-formation-scrub label{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#b9cbd1}
+#meteor-formation .mt-formation-scrub input{flex:1;min-width:0;accent-color:#efc78b}
+#meteor-formation .mt-formation-linked{grid-template-columns:minmax(0,1fr) 46px;align-items:center}
+#meteor-formation .mt-formation-linked .mt-view{padding:9px}
+#meteor-formation .mt-formation-linked .mt-view h3{font-size:.95rem;margin:0 0 5px}
+#meteor-formation .mt-formation-linked .viz-rail{align-self:center;position:static;gap:4px}
+#meteor-formation .mt-formation-linked .viz-rail-title{display:none}
+#meteor-formation .mt-formation-linked .viz-rail button{min-height:40px;padding:4px 1px;font-size:.75rem;line-height:1.1}
+#meteor-formation #mt-play{order:-1;border-color:#93b9c1}
+#meteor-formation .mt-console{padding:9px 12px}
+#meteor-formation .mt-console p{margin:0;font-size:.84rem;line-height:1.6}
+#meteor-formation .mt-formation-details{margin-top:7px;font-size:.82rem;color:#b3c4cb}
+#meteor-formation .mt-formation-details p{margin:.5rem 0}
+@media(max-width:660px){
+ #meteor-formation .mt-formation-linked{grid-template-columns:minmax(0,1fr) 42px}
+ #meteor-formation .mt-formation-linked .mt-view{padding:7px 5px 7px 9px}
+ #meteor-formation .mt-formation-linked .mt-view svg{max-height: min(28vh,205px);width:100%}
+}
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#basics">跳到正文</a>
@@ -370,8 +391,9 @@
     <h2 id="mt-title">一场流星雨，怎样从太空来到眼前？</h2>
     <p>地球绕太阳一圈，也会回到一些熟悉的交会处。当它穿过母体天体留下的颗粒群，一段时间内便有更多流星体进入大气层。我们在地面看到的，是最后那一瞬的光。</p>
   </div>
-  <div class="mt-lab">
-    <div class="viz-linked "><div class="viz-body"><div class="mt-pair">
+  <div class="mt-lab" id="meteor-formation">
+    <div class="mt-formation-scrub"><label>过程进度<input id="mt-phase" type="range" min="0" max="100" step=".1" value="0"></label></div>
+    <div class="viz-linked mt-formation-linked"><div class="viz-body"><div class="mt-pair">
       <figure class="mt-view">
         <h3>太阳系里的交会</h3>
         <svg viewBox="0 0 400 252" role="img" aria-label="示意太阳、地球公转轨道以及地球穿过流星体带的交会点">
@@ -394,7 +416,7 @@
           <g id="mt-parent"><path d="m-5 -1 2 -4 4 -1 5 4 -1 5 -6 2 -4 -3z" fill="#c4ab90" stroke="#efcf9c"/><text x="-11" y="5" text-anchor="end">母体</text></g>
           <g id="mt-earth"><circle r="8" fill="url(#mt-world)" stroke="#abcdd9" stroke-width=".8"/><text y="-13" text-anchor="middle">地球</text></g>
         </svg>
-        <figcaption>蓝色虚线是地球轨道，暖色颗粒构成流星体带。「交会处」是地球穿过颗粒带的一段，母体当时可能在轨道的另一头。</figcaption>
+        
       </figure>
       <figure class="mt-view">
         <h3>放大一颗流星体</h3>
@@ -417,16 +439,16 @@
             <path d="M-76 0 Q-28 -2 0 -1 L0 1 Q-25 2 -76 0Z" fill="url(#mt-glint)"/><circle r="14" fill="url(#mt-fire)"/><circle r="2" fill="#fffae8"/>
           </g>
         </svg>
-        <figcaption>流星体高速进入大气，受热烧蚀，周围气体与烧蚀物质发光。画面放慢了短暂的发光过程。</figcaption>
+        
       </figure>
     </div></div><aside class="viz-rail " role="group" aria-label="两图联动"><span class="viz-rail-title">两图联动</span>
         <button type="button" data-mt-stage="0">释放颗粒</button><button type="button" data-mt-stage="1">颗粒分散</button><button type="button" data-mt-stage="2">地球交会</button><button type="button" data-mt-stage="3">大气发光</button>
       <button id="mt-play" type="button" aria-pressed="false">播放过程</button></aside></div>
     <div class="mt-console">
       
-      <div class="mt-transport">
-        <label>过程进度<input id="mt-phase" type="range" min="0" max="100" step=".1" value="0"></label></div>
+      
       <p id="mt-phase-note">彗星接近太阳时，升华的气体可以带出尘埃，留下沿相近轨道运行的微小颗粒。</p>
+      <details class="mt-formation-details"><summary>两张图的说明</summary><p><strong>太阳系里的交会：</strong>蓝色虚线是地球轨道，暖色颗粒构成流星体带。「交会处」是地球穿过颗粒带的一段，母体当时可能在轨道的另一头。</p><p><strong>放大一颗流星体：</strong>流星体高速进入大气，受热烧蚀，周围气体与烧蚀物质发光。画面放慢了短暂的发光过程。</p></details>
     </div>
   </div>
   <p class="mt-body-note">留在太空的颗粒叫<strong>流星体</strong>，进入大气后看到的光迹叫<strong>流星</strong>。少数较大的碎片能落地，才称为<strong>陨石</strong>。普通流星雨里的小颗粒大多在高空耗尽。</p>
