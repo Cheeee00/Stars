@@ -31,6 +31,7 @@ Cloudflare Pages 项目为 `stars`，生产分支为 `guide/observation-pages`�
 | [`guide.css`](guide.css) | 共用排版、导航、卡片、折叠区和窄屏样式 |
 | [`seasons.js`](seasons.js) / [`seasons.css`](seasons.css) | 地球公转和当前观测地点全天星图联动。播放或拖动日期，比较南北方向、银河带和代表星群 |
 | [`site-location.js`](site-location.js) | 共享位置：默认北京，浏览器定位成功后全站使用当前位置 |
+| [`astro.js`](astro.js) | 双子座辐射点、太阳和月球共享低精度教学星历 |
 | [`geminid-forecast.js`](geminid-forecast.js) | 复用双子座辐射点高度、估计流星数与 ZHR 曲线，支持多日总览及本次观测夜放大 |
 | [`meteors.js`](meteors.js) / [`meteors.css`](meteors.css) | 依次演示颗粒释放、分散、地球穿越颗粒带和大气发光。另一组图切换侧视与地面仰视，显示轨迹反向延长线 |
 | [`photo.js`](photo.js) / [`photo.css`](photo.css) | 白天流云与夜间星空共用曝光时间轴，包含拍摄用时、帧率、占空比、延时／星轨对照，以及曝光空档会漏掉流星的模拟 |
@@ -81,3 +82,14 @@ WRANGLER_SEND_METRICS=false npx --yes wrangler@4.169.1 pages deploy "$release_di
 1. 微信提供的文件名为 `3f3491d6a0d5a09814ea13ff46146835.txt`。仓库根目录已保存该文件，正文为微信给出的 40 字节校验文本。保持原文件名和原字节，不加 BOM、末尾换行或 HTML。
 2. 文件已随 [`f268ecf`](https://github.com/Cheeee00/Stars/commit/f268ecffd1dfcc336c822eb631e532f20aace8b7) 发布到主站。匿名公网请求已验证返回 `HTTP 200`、`text/plain`，且响应与仓库文件逐字节一致。复查时比较正文，单看 200 无法判断是否意外读到了首页。[微信验证文件公网地址](https://stars.orange0323.dpdns.org/3f3491d6a0d5a09814ea13ff46146835.txt)
 3. **待确认事项**。在原微信页面点「已部署，开始验证」，验证通过后继续提交恢复申请。当前交接只确认文件已部署且可读，微信端验证、申请提交和恢复结果尚未确认。审核期间保留文件。如果微信重新生成校验文件，按新页面的文件名和内容更新并重新部署，再从主域名验证。
+
+## 浏览器回归验收
+
+修改 HTML、CSS、JS 或回归测试后，GitHub Actions 自动执行 Mobile regression；本地可使用 Node.js 22 和 Chromium：
+
+```bash
+npm install --no-save --no-package-lock playwright-core@1.51.1
+CHROME_PATH=/usr/bin/google-chrome node tests/mobile-regression.mjs
+```
+
+测试真实 Chromium 引擎（手机视口仿真，不是实体手机），覆盖五章导航、定位拒绝/授权/恢复、曝光读数、同屏布局、独立详页双控件和无有效观测条件。工作流另行逐字节比对两站关键文件；Cloudflare 不一致不代表浏览器代码测试失败，但表示发布未同步，必须独立处理。2026-12-12 本轮验收：[通过的回归与线上对比日志](https://github.com/Cheeee00/Stars/actions/runs/48938907541)。
