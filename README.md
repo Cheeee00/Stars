@@ -1,6 +1,6 @@
 # Stars · 流星雨观测手册
 
-Stars 是给第一次看流星雨的朋友用的中文科普网站。首页从四季星空讲到流星雨如何形成、如何辨认辐射点、如何挑观测时间以及怎样拍摄。页面底部按场次折叠，收录了 **2026 年 12 月 12 日晚至 13 日凌晨的双子座流星雨沽源实地计划**和 **2026 年英仙座流星雨教学示例**。双子座有独立详页，方便现场直接查方位和时段。
+Stars 是给第一次看流星雨的朋友用的中文科普网站。首页从四季星空讲到流星雨如何形成、如何辨认辐射点、如何挑观测时间以及怎样拍摄。页面底部按场次折叠，收录了 **2026 年 12 月 12 日晚至 13 日凌晨的双子座流星雨观测指南**和 **2026 年英仙座流星雨教学示例**。双子座有独立详页，方便现场直接查方位和时段。
 
 ## 访问入口与当前状态
 
@@ -31,6 +31,7 @@ Cloudflare Pages 项目为 `stars`，生产分支为 `guide/observation-pages`�
 | [`guide.css`](guide.css) | 共用排版、导航、卡片、折叠区和窄屏样式 |
 | [`seasons.js`](seasons.js) / [`seasons.css`](seasons.css) | 地球公转和当前观测地点全天星图联动。播放或拖动日期，比较南北方向、银河带和代表星群 |
 | [`site-location.js`](site-location.js) | 共享位置：默认北京，浏览器定位成功后全站使用当前位置 |
+| [`geminid-forecast.js`](geminid-forecast.js) | 复用双子座辐射点高度、估计流星数与 ZHR 曲线，支持多日总览及本次观测夜放大 |
 | [`meteors.js`](meteors.js) / [`meteors.css`](meteors.css) | 依次演示颗粒释放、分散、地球穿越颗粒带和大气发光。另一组图切换侧视与地面仰视，显示轨迹反向延长线 |
 | [`photo.js`](photo.js) / [`photo.css`](photo.css) | 白天流云与夜间星空共用曝光时间轴，包含拍摄用时、帧率、占空比、延时／星轨对照，以及曝光空档会漏掉流星的模拟 |
 | [`observations/2026-geminids.html`](observations/2026-geminids.html) / [`geminids.js`](observations/geminids.js) / [`geminids.css`](observations/geminids.css) | 双子座详页。地平星图随共享观测地点及北京时间更新方位角、高度角与推荐视野，并联动当夜时间轴 |
@@ -61,7 +62,7 @@ release_dir="$(mktemp -d)"
 trap 'rm -rf "$release_dir"' EXIT
 verification_file=3f3491d6a0d5a09814ea13ff46146835.txt
 
-git archive HEAD index.html site-location.js guide.css seasons.css seasons.js meteors.css meteors.js \
+git archive HEAD index.html site-location.js geminid-forecast.js guide.css seasons.css seasons.js meteors.css meteors.js \
   photo.css photo.js observations "$verification_file" |
   tar -x -C "$release_dir"
 
