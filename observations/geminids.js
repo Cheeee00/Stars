@@ -9,31 +9,14 @@
   const get = (id) => document.getElementById(id);
   const svgNS = 'http://www.w3.org/2000/svg';
   const rad = Math.PI / 180;
-  let latitude = window.StarSite.current.lat * rad;
-  let longitude = window.StarSite.current.lon;
   const firstJD = Date.UTC(2026, 11, 12, 12) / 86400000 + 2440587.5;
   const center = 190;
   const radius = 145;
   const slider = get('sky-time');
   const play = get('sky-play');
 
-  function ground(positionRA, positionDec, julianDay) {
-    const stellarTime = 280.46061837 + 360.98564736629 * (julianDay - 2451545) + longitude;
-    const hourAngle = ((stellarTime - positionRA) % 360) * rad;
-    const dec = positionDec * rad;
-    const altitude = Math.asin(Math.sin(latitude) * Math.sin(dec)
-      + Math.cos(latitude) * Math.cos(dec) * Math.cos(hourAngle)) / rad;
-    const azimuth = Math.atan2(-Math.sin(hourAngle),
-      Math.tan(dec) * Math.cos(latitude) - Math.sin(latitude) * Math.cos(hourAngle)) / rad;
-    return { az: (azimuth + 360) % 360, alt: altitude };
-  }
-
-  function radiantAt(minutes) {
-    const julianDay = firstJD + minutes / 1440;
-    // Table 6 gives 108° on Dec 10 and 113° on Dec 15, evaluated at 00:00 UTC.
-    const ra = 108 + julianDay - (Date.UTC(2026, 11, 10) / 86400000 + 2440587.5);
-    return ground(ra, 33, julianDay);
-  }
+  function ground(ra,dec,jd){return window.StarAstro.ground(ra,dec,(jd-2440587.5)*86400000,window.StarSite.current);}
+  function radiantAt(minutes){return window.StarAstro.radiant(Date.UTC(2026,11,12,12)+minutes*60000,window.StarSite.current);}
 
   function plot({ az, alt }) {
     const distance = (90 - alt) / 90 * radius;
@@ -67,14 +50,8 @@
     get('altitude-curve').setAttribute('d',path(altitudeTrack));
   }
   function updateNight(){
-    const eps=23.44*rad,newMoon=Date.UTC(2026,11,9,0,51),start=Date.UTC(2026,11,12,9);
-    const eq=L=>[Math.atan2(Math.cos(eps)*Math.sin(L*rad),Math.cos(L*rad))/rad,Math.asin(Math.sin(eps)*Math.sin(L*rad))/rad];
-    function sample(t){
-      const ms=start+t*60000,d=(ms-Date.UTC(2000,0,1,12))/86400000,jd=ms/86400000+2440587.5;
-      const L=280.46+.9856474*d+1.915*Math.sin((357.528+.9856003*d)*rad)+.020*Math.sin(2*(357.528+.9856003*d)*rad);
-      const sun=ground(...eq(L),jd).alt,moon=ground(...eq(L+360*(ms-newMoon)/86400000/29.53059),jd).alt;
-      return {sun,moon};
-    }
+    const start=Date.UTC(2026,11,12,9);
+    function sample(t){const p=window.StarAstro.sky(start+t*60000,window.StarSite.current);return {sun:p.sun.alt,moon:p.moon.alt};}
     const x=t=>45+t/660*282;
     const track=(key,y,test)=>{let d='',open=false;for(let t=0;t<=660;t+=1){const yes=test(sample(t)[key]);if(yes&&!open){d+='M'+x(t).toFixed(2)+' '+y;open=true;}if(open&&(!yes||t===660)){d+='H'+x(t).toFixed(2);open=false;}}return d;};
     get('site-moon-track').setAttribute('d',track('moon',19,h=>h>0));get('site-dark-track').setAttribute('d',track('sun',50,h=>h<-18));
@@ -200,5 +177,5 @@
   slider.addEventListener('input', () => { pause(); render(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   window.addEventListener('pagehide', pause);
-  window.StarSite.subscribe(site=>{latitude=site.lat*rad;longitude=site.lon;updateTracks();updateNight();updateTable();render();});
+  window.StarSite.subscribe(site=>{updateTracks();updateNight();updateTable();render();});
 })();

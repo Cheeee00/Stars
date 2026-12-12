@@ -8,8 +8,9 @@
   <link rel="stylesheet" href="../guide.css">
   <link rel="stylesheet" href="geminids.css">
   <script src="../site-location.js?v=1"></script>
-  <script src="geminids.js?v=gaze-2" defer></script>
-  <script src="../geminid-forecast.js?v=20261212-1" defer></script>
+  <script src="../astro.js?v=1"></script>
+  <script src="geminids.js?v=astro-1" defer></script>
+  <script src="../geminid-forecast.js?v=astro-1" defer></script>
   <style>
 .gem-linked{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:stretch;min-width:0}
 .gem-linked-body{min-width:0}
@@ -186,7 +187,7 @@
 <input id="event-rate-time" type="range" min="0" max="7200" step="15" value="1320">
 <div class="rate-readings"><div><small>辐射点高度</small><output id="event-rate-alt"></output></div><div><small>理想 ZHR</small><output id="event-rate-zhr"></output></div><div><small>预计可见数 / 小时</small><output id="event-rate-visible"></output></div><div><small>太阳 / 月球高度</small><output id="event-rate-sun-moon"></output></div></div>
 <p class="rate-best" id="event-rate-best"></p>
-<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经 112°、赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
+<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经按 IMO 表 6 的 12 月 10 日 108°、15 日 113° 线性近似（延伸到 17 日），赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
 </figure>
       <figure class="gem-plot"><a href="geminids-zhr.png"><img src="geminids-zhr.png" alt="ZHR 随北京时间变化的曲线。上图展示 12 月 7 至 21 日，下图放大 12 日晚至 13 日凌晨。蓝线连接 2004 年历史观测点，金色星号标出 2026 年预计极大 ZHR 150。"></a>
         <figcaption>横轴为北京时间，纵轴为天顶每小时出现率（ZHR）。蓝线连接 2004 年全球目视观测的采样点，竖线为误差。金色星号单独标出 2026 年预报极大，阴影标出本次从 12 日 20:00 到 13 日 04:00 的观测夜，下图放大这段时间。两年按北京时间的月、日对齐。可点图放大。<a href="https://academic.oup.com/view-large/25807331">历史数据表</a> · <a href="https://www.imo.net/files/meteor-shower/cal2026.pdf">IMO 2026 年历</a></figcaption>

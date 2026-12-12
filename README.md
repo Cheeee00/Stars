@@ -62,7 +62,7 @@ release_dir="$(mktemp -d)"
 trap 'rm -rf "$release_dir"' EXIT
 verification_file=3f3491d6a0d5a09814ea13ff46146835.txt
 
-git archive HEAD index.html site-location.js geminid-forecast.js guide.css seasons.css seasons.js meteors.css meteors.js \
+git archive HEAD index.html site-location.js astro.js geminid-forecast.js guide.css seasons.css seasons.js meteors.css meteors.js \
   photo.css photo.js observations "$verification_file" |
   tar -x -C "$release_dir"
 

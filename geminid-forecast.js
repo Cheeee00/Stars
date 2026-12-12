@@ -2,19 +2,12 @@
     const roots=document.querySelectorAll('[data-rate-forecast]');
   for(const root of roots){
     const prefix=root.dataset.rateForecast;
-    const $=id=>root.querySelector('#'+prefix+id), r=Math.PI/180, eps=23.44*r;
+    const $=id=>root.querySelector('#'+prefix+id), r=Math.PI/180;
     let from=0,to=7200;
-    const start=Date.UTC(2026,11,11,16), peak=Date.UTC(2026,11,14,14), newMoon=Date.UTC(2026,11,9,0,51);
-    const norm=v=>(v%360+360)%360, clip=v=>Math.max(-1,Math.min(1,v));
-    const eq=L=>[norm(Math.atan2(Math.cos(eps)*Math.sin(L*r),Math.cos(L*r))/r),Math.asin(Math.sin(eps)*Math.sin(L*r))/r];
-    const altitude=(ra,dec,lst,lat)=>Math.asin(clip(Math.sin(lat*r)*Math.sin(dec*r)+Math.cos(lat*r)*Math.cos(dec*r)*Math.cos((lst-ra)*r)))/r;
+    const start=Date.UTC(2026,11,11,16), peak=Date.UTC(2026,11,14,14);
     function sample(min){
-      const ms=start+min*60000, d=(ms-Date.UTC(2000,0,1,12))/86400000;
-      const {lat,lon}=window.StarSite.current;
-      const lst=norm(280.46061837+360.98564736629*d+lon);
-      const L=norm(280.46+.9856474*d+1.915*Math.sin((357.528+.9856003*d)*r)+.020*Math.sin(2*(357.528+.9856003*d)*r));
-      const sun=eq(L),elong=360*(ms-newMoon)/86400000/29.53059,moon=eq(L+elong);
-      const sh=altitude(...sun,lst,lat),mh=altitude(...moon,lst,lat),h=altitude(112,33,lst,lat);
+      const ms=start+min*60000,site=window.StarSite.current;
+      const sky=window.StarAstro.sky(ms,site),sh=sky.sun.alt,mh=sky.moon.alt,h=window.StarAstro.radiant(ms,site).alt;
       const delta=(ms-peak)/86400000,zhr=150*Math.pow(10,-Math.abs(delta)*(delta<0?.32:.90));
       const lm=mh>0?Math.min(+$('rate-lm').value,+$('rate-moon-lm').value):+$('rate-lm').value;
       const visible=sh<=-18?zhr*Math.max(0,Math.sin(h*r))/Math.pow(2.6,6.5-lm):0;

@@ -10,10 +10,11 @@
   <link rel="stylesheet" href="meteors.css">
   <link rel="stylesheet" href="photo.css">
   <script src="site-location.js?v=1"></script>
+  <script src="astro.js?v=1"></script>
   <script src="seasons.js?v=site-1" defer></script>
   <script src="meteors.js" defer></script>
   <script src="photo.js?v=2h-frames-1" defer></script>
-  <script src="geminid-forecast.js?v=20261212-1" defer></script>
+  <script src="geminid-forecast.js?v=astro-1" defer></script>
 
   <style>
     #solar-geometry,#solar-year { margin-top:1.25rem; }
@@ -708,7 +709,7 @@
 <input id="rate-time" type="range" min="0" max="7200" step="15" value="2955">
 <div class="rate-readings"><div><small>辐射点高度</small><output id="rate-alt"></output></div><div><small>理想 ZHR</small><output id="rate-zhr"></output></div><div><small>预计可见数 / 小时</small><output id="rate-visible"></output></div><div><small>太阳 / 月球高度</small><output id="rate-sun-moon"></output></div></div>
 <p class="rate-best" id="rate-best"></p>
-<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经 112°、赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
+<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经按 IMO 表 6 的 12 月 10 日 108°、15 日 113° 线性近似（延伸到 17 日），赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
 </figure>
   </div>
 <nav class="chapter-end-nav" aria-label="本章结束导航"><a href="#seasons" class="chapter-prev" aria-label="上一页：四季星空">上一页</a><a href="#top" class="chapter-home-link">返回主页</a><a href="#meteors" class="chapter-next" aria-label="下一页：流星原理">下一页</a></nav>
@@ -877,7 +878,7 @@
 <input id="event-rate-time" type="range" min="0" max="7200" step="15" value="1320">
 <div class="rate-readings"><div><small>辐射点高度</small><output id="event-rate-alt"></output></div><div><small>理想 ZHR</small><output id="event-rate-zhr"></output></div><div><small>预计可见数 / 小时</small><output id="event-rate-visible"></output></div><div><small>太阳 / 月球高度</small><output id="event-rate-sun-moon"></output></div></div>
 <p class="rate-best" id="event-rate-best"></p>
-<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经 112°、赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
+<figcaption>北京时间。IMO 2026 年历：12 月 14 日约 22:00 极大，ZHR 150，辐射点赤经按 IMO 表 6 的 12 月 10 日 108°、15 日 113° 线性近似（延伸到 17 日），赤纬 +33°，亮度分布指数 r=2.6。曲线是教学估算，并非天文通预测数据：活动曲线采用示意性非对称指数模型，太阳和月亮位置采用低精度几何近似，月光影响由用户设定极限星等表示，未接入天气、地形或实时光污染。仅在太阳低于 −18° 时显示预计可见数。<a href="https://www.imo.net/calendar/">IMO 年历</a> · <a href="https://www.timeanddate.com/moon/phases/timezone/utc">2026 月相</a></figcaption>
 </figure>
     </div>
   </details>
