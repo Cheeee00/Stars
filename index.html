@@ -74,44 +74,39 @@
 </style>
 
   <style>
-    /* Only the first seasonal demonstration: reserve a right rail so controls never cover the SVG. */
+    /* Static narrow right rail, vertically centered against the two diagrams only. */
     .season-lab.season-side-demo {
       display:grid;
-      grid-template-columns:minmax(0,1fr) 90px;
+      grid-template-columns:minmax(0,1fr) 48px;
       grid-template-rows:auto auto auto auto;
-      overflow:visible;
+      overflow:hidden;
     }
     .season-side-demo > h3 {grid-column:1/-1;grid-row:1;}
     .season-side-demo > .season-views {grid-column:1;grid-row:2;min-width:0;}
-    .season-side-demo > .season-inputs {grid-column:1;grid-row:3;min-width:0;}
+    .season-side-demo > .season-inputs {grid-column:1/-1;grid-row:3;min-width:0;}
     .season-side-demo > figcaption {grid-column:1/-1;grid-row:4;}
     .season-side-demo > .season-side-controls {
-      grid-column:2;grid-row:2/4;align-self:start;
-      position:sticky;top:clamp(72px,26vh,168px);
-      display:flex;flex-flow:column nowrap;gap:6px;
-      margin:8px 5px;padding:5px;
-      border:1px solid #33485c;border-radius:9px;background:#101e2af5;
-      z-index:2;
+      grid-column:2;grid-row:2;align-self:center;justify-self:center;
+      position:static;
+      display:flex;flex-flow:column nowrap;align-items:center;gap:5px;
+      width:100%;margin:0;padding:4px;
     }
     .season-side-demo .season-side-controls button {
-      width:100%;min-height:42px;padding:5px 2px;white-space:nowrap;
-      line-height:1.25;font-size:.85rem;
+      writing-mode:vertical-rl;text-orientation:upright;
+      display:flex;align-items:center;justify-content:center;
+      width:100%;height:auto;min-height:44px;
+      padding:6px 2px;white-space:nowrap;line-height:1.15;
+      font-size:.85rem;letter-spacing:.05em;
     }
     .season-side-demo .season-side-controls button[aria-pressed="true"] {
       background:#3a352c;border-color:#d1b17b;color:#ffdd9e;
     }
-    .season-side-demo #season-play {margin-top:3px;font-size:.75rem;}
+    .season-side-demo #season-play {margin-top:3px;}
     @media(max-width:650px){
-      .season-lab.season-side-demo {grid-template-columns:minmax(0,1fr) 64px;}
-      .season-side-demo > .season-side-controls {margin:6px 3px;padding:3px;gap:5px;top:clamp(68px,25vh,144px);}
-      .season-side-demo .season-side-controls button {font-size:.8rem;min-height:40px;padding:5px 1px;}
-      .season-side-demo #season-play {font-size:.72rem;white-space:normal;min-height:44px;}
+      .season-lab.season-side-demo {grid-template-columns:minmax(0,1fr) 42px;}
+      .season-side-demo > .season-side-controls {padding:3px;gap:5px;}
+      .season-side-demo .season-side-controls button {font-size:.8rem;padding:5px 1px;}
       .season-side-demo .season-view h4 {margin-inline:.6rem;}
-      .season-side-demo .season-inputs {padding-inline:.6rem;}
-    }
-    @media(max-height:420px){
-      .season-side-demo > .season-side-controls {top:64px;gap:3px;}
-      .season-side-demo .season-side-controls button {min-height:32px;padding-block:4px;}
     }
   </style>
 </head>
